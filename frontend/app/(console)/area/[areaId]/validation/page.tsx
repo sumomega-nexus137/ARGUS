@@ -60,7 +60,7 @@ function useAuthImage(url: string | null) {
 }
 
 export default function ValidationPage() {
-  const { areaId, area, fmt } = useAreaCtx();
+  const { areaId, area, fmt, human } = useAreaCtx();
   const tv = useTranslations("validation");
   const ti = useTranslations("issues");
   const tps = useTranslations("planStatus");
@@ -136,10 +136,10 @@ export default function ValidationPage() {
       <Panel title={tv("afterAction")}>
         {aar.data ? (
           <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-2">
-            <AarList title={tv("missed")} items={aar.data.missed_windows.map((m) => `${m.task} · ${fmt(m.deadline)} · ${m.issues.map((i) => tr(ti, i)).join(", ")}`)} none={tv("none")} tone="crit" />
-            <AarList title={tv("delayed")} items={aar.data.delayed_tasks.map((d) => `${d.task}${d.delay_min ? ` ${tv("delayMin", { n: d.delay_min })}` : ""}`)} none={tv("none")} />
-            <AarList title={tv("routeFailures")} items={aar.data.route_failures.map((r) => `${r.road_id} → ${r.tasks_rerouted_or_blocked.join(", ") || "—"}`)} none={tv("none")} />
-            <AarList title={tv("unavailableResources")} items={aar.data.unavailable_resources.map((r) => `${r.id || r.resource} ${r.status || ""}`)} none={tv("none")} />
+            <AarList title={tv("missed")} items={aar.data.missed_windows.map((m) => `${human.task(m.task)} · ${fmt(m.deadline)} · ${m.issues.map((i) => tr(ti, i)).join(", ")}`)} none={tv("none")} tone="crit" />
+            <AarList title={tv("delayed")} items={aar.data.delayed_tasks.map((d) => `${human.task(d.task)}${d.delay_min ? ` ${tv("delayMin", { n: d.delay_min })}` : ""}`)} none={tv("none")} />
+            <AarList title={tv("routeFailures")} items={aar.data.route_failures.map((r) => `${human.road(r.road_id)} → ${r.tasks_rerouted_or_blocked.map(human.task).join(", ") || "—"}`)} none={tv("none")} />
+            <AarList title={tv("unavailableResources")} items={aar.data.unavailable_resources.map((r) => `${human.resource(String(r.id || r.resource))} ${r.status || ""}`)} none={tv("none")} />
             <AarList title={tv("versions")} items={aar.data.plan_versions.map((p) => `${p.plan} v${p.version} · ${tr(tps, p.status)} · ${tr(tor, p.origin)}${p.approved_by ? ` · ${p.approved_by}` : ""}`)} none={tv("none")} />
             <AarList title={tv("modelErrors")} items={aar.data.forecast_errors.map((e) => `${e.station_id} v${e.version} ${e.member}: ${tv("bias")} ${e.bias_cm ?? "—"} · ${tv("mae")} ${e.mae_cm ?? "—"} (n=${e.n})`)} none={tv("none")} />
           </div>

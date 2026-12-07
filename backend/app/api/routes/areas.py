@@ -191,6 +191,15 @@ def get_layer(layer: str, area: OperationalArea = Depends(area_or_404), db: Sess
                              "X-Static-Version": str((area.config or {}).get("static_version", 1))})
 
 
+@router.get("/{area_id}/names")
+def display_names(area: OperationalArea = Depends(area_or_404), db: Session = Depends(get_db),
+                  _: User = Depends(current_user)) -> dict:
+    """Human display names for road, resource, task and sector codes (codes stay the identifiers)."""
+    from app.services.naming import area_names
+
+    return clean(area_names(db, area))
+
+
 @router.get("/{area_id}/freshness")
 def freshness(area: OperationalArea = Depends(area_or_404), db: Session = Depends(get_db),
               _: User = Depends(current_user)) -> dict:

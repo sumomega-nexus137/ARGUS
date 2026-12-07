@@ -5,6 +5,7 @@ import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "use-intl";
 
+import { useAreaCtx } from "@/components/area/AreaContext";
 import { Badge, Button, StatusBadge } from "@/components/ui/primitives";
 import { countdown } from "@/lib/format";
 import type { PlanHealth } from "@/lib/types";
@@ -18,6 +19,7 @@ export function HealthBanner({ health, fmt, siteName, planLabel, defaultOpen = f
   const tp = useTranslations("plan");
   const tc = useTranslations("common");
   const tw = useTranslations("windows");
+  const { human } = useAreaCtx();
   const [open, setOpen] = useState(defaultOpen);
   const bad = health.status !== "PLAN_VALID";
   // when the plan turns AT RISK while the banner is on screen (e.g. BASE → HIGH escalation), show WHY at once
@@ -36,12 +38,12 @@ export function HealthBanner({ health, fmt, siteName, planLabel, defaultOpen = f
         </div>
         {health.next_critical_decision && (
           <div className="text-right">
-            <span className="text-[9.5px] font-bold uppercase tracking-wider text-muted">{tw("nextDecision")} · {health.next_critical_decision.task} </span>
+            <span className="text-[9.5px] font-bold uppercase tracking-wider text-muted">{tw("nextDecision")} · {human.task(health.next_critical_decision.task)} </span>
             <span className="tabular font-mono text-base font-extrabold text-warn">{countdown(health.next_critical_decision.minutes)}</span>
           </div>
         )}
       </div>
-      {health.headline && <p className="mt-1.5 text-sm font-semibold text-crit">{th(health.headline.type, health.headline.params as Record<string, string>)}</p>}
+      {health.headline && <p className="mt-1.5 text-sm font-semibold text-crit">{th(health.headline.type, human.params(health.headline.params))}</p>}
       {health.chains.length > 0 && (
         <div className="mt-2">
           <Button size="sm" variant={open ? "default" : "danger"} icon={HelpCircle} onClick={() => setOpen((o) => !o)}>

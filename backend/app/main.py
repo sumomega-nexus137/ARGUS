@@ -59,6 +59,9 @@ async def lifespan(app: FastAPI):  # type: ignore[no-untyped-def]
         log.info("database ready (seeded=%s)", seeded)
     except Exception:
         log.exception("database initialisation failed — API will report degraded health")
+    from app.services.naming import refresh_all_stored_names
+
+    refresh_all_stored_names()
     if get_settings().warmup:
         import threading
 

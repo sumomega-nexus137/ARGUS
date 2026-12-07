@@ -85,7 +85,7 @@ export function RegionMap({ areas, labels, onSelect }: { areas: AreaOverview[]; 
         d.className = "argus-marker";
         d.setAttribute("aria-label", labels[a.id] || a.id);
         const color = TONE_VAR[toneOf(a.status)];
-        d.innerHTML = `<div style="display:flex;align-items:center;gap:6px;background:var(--color-panel);border:1.5px solid ${color};border-radius:5px;padding:3px 8px;color:var(--color-ink);box-shadow:0 2px 6px rgba(0,0,0,.18);font:600 12px 'Inter Variable',Inter,Segoe UI,sans-serif;white-space:nowrap"><span style="width:9px;height:9px;border-radius:50%;background:${color};box-shadow:0 0 8px ${color}"></span>${labels[a.id] || a.id}</div>`;
+        d.innerHTML = `<div style="display:flex;align-items:center;gap:6px;background:var(--color-panel);border:1.5px solid ${color};border-radius:5px;padding:3px 8px;color:var(--color-ink);box-shadow:0 2px 6px rgba(0,0,0,.18);font:600 12px 'Onest Variable',Onest,Segoe UI,sans-serif;white-space:nowrap"><span style="width:9px;height:9px;border-radius:50%;background:${color};box-shadow:0 0 8px ${color}"></span>${labels[a.id] || a.id}</div>`;
         d.onclick = () => onSelect(a.id);
         return new maplibregl.Marker({ element: d }).setLngLat(a.center).addTo(m);
       });

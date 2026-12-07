@@ -207,7 +207,7 @@
   },
   "health": {
     "PLAN_VALID": "PLAN VALID",
-    "PLAN_AT_RISK": "PLAN AT RISK",
+    "PLAN_AT_RISK": "PLAN MAY NOT MAKE IT",
     "NO_ACTIVE_PLAN": "NO ACTIVE PLAN"
   },
   "origin": {
@@ -297,7 +297,7 @@
       "OBSERVED_STAGE": "Observed stage {stage} cm",
       "FORECAST_PEAK": "Forecast peak {stage} cm",
       "PLAN_AT_RISK": "Plan {plan} at risk",
-      "WINDOW_CLOSING": "Task {task}: window closes in {minutes} min"
+      "WINDOW_CLOSING": "“{task}”: {minutes} min to the deadline"
     },
     "archetype": {
       "RIVERINE_FLOODPLAIN": "Riverine floodplain · historical validation site",
@@ -395,9 +395,9 @@
   "scenario": {
     "title": "Scenario",
     "version": "Version",
-    "member": "Ensemble member",
-    "members": "Members",
-    "selection": "Member selection",
+    "member": "Scenario variant",
+    "members": "Scenario variants",
+    "selection": "Scenario variant selection",
     "method": {
       "ISSUANCE_DEFAULT": "Median member at forecast issuance",
       "OBSERVATION_CONDITIONING": "Conditioned on authoritative observations",
@@ -409,7 +409,7 @@
     "provider": "Provider",
     "referenceTime": "Reference time",
     "created": "Created",
-    "selectMember": "Select member",
+    "selectMember": "Choose variant",
     "selectNote": "Justification",
     "manualLock": "Lock manual selection",
     "conditionNow": "Re-condition on observations",
@@ -434,18 +434,18 @@
     "hindsight": "recorded after exercise time",
     "officialDatumNote": "Official public reports (gov.kz). Local gauge datum and exact times are not established — listed, not plotted against the scenario stage proxy and not used for conditioning.",
     "memberLabel": {
-      "LOW": "LOW — sensitivity member",
-      "BASE": "BASE — calibrated member",
-      "HIGH": "HIGH — stress member"
+      "LOW": "Lower than expected (LOW) — sensitivity variant",
+      "BASE": "Expected (BASE) — calibrated variant",
+      "HIGH": "Reasonable worst case (HIGH) — stress variant"
     },
     "providerKind": {
       "raster_manifest": "Precomputed depth rasters from the real-data pack (hybrid terrain-susceptibility + stage proxy)",
       "synthetic_stage_hand": "Static stage–HAND approximation (SIMULATION)"
     },
     "memberLabelSim": {
-      "LOW": "LOW — exercise (low)",
-      "BASE": "BASE — exercise (base)",
-      "HIGH": "HIGH — exercise (high)"
+      "LOW": "Lower than expected (LOW) — exercise",
+      "BASE": "Expected (BASE) — exercise",
+      "HIGH": "Reasonable worst case (HIGH) — exercise"
     }
   },
   "impact": {
@@ -493,7 +493,7 @@
   "windows": {
     "title": "Action windows",
     "nextDecision": "NEXT CRITICAL DECISION",
-    "nextDecisionTask": "Task {task} — depart by {time}",
+    "nextDecisionTask": "“{task}” — depart by {time}",
     "noPending": "No pending decision within the forecast horizon",
     "roads": "Road closure countdown",
     "sectors": "Access to sectors",
@@ -641,8 +641,8 @@
     "sector": "Sector",
     "availableOf": "Available: {type}",
     "why": "WHY?",
-    "exerciseHigh": "EXERCISE: ESCALATE TO HIGH",
-    "exerciseBase": "RETURN EXERCISE TO BASE"
+    "exerciseHigh": "EXERCISE: WATER ABOVE FORECAST",
+    "exerciseBase": "BACK TO THE EXPECTED CASE"
   },
   "policy": {
     "LIFE_SAFETY": "Life safety",
@@ -652,8 +652,8 @@
   },
   "stress": {
     "title": "Stress test",
-    "robustness": "Robustness",
-    "robustnessValue": "Feasible in {feasible} of {total} evaluated scenarios",
+    "robustness": "Plan reliability",
+    "robustnessValue": "The plan holds in {feasible} of {total} checks",
     "scenario": "Perturbation",
     "result": "Result",
     "failed": "Failed tasks",
@@ -675,11 +675,11 @@
     "infeasible": "Infeasible",
     "notRun": "Stress test not run yet",
     "matrix": "Perturbation × task matrix",
-    "notProbability": "Robustness counts evaluated scenarios; it is not a probability of success.",
+    "notProbability": "Reliability is the share of checks in which the plan holds; it is not a probability of success.",
     "duration": "{n} scenarios in {s} s",
     "outdated": "Data changed after this stress test — re-run it to reflect the current situation.",
     "baseline": "Current conditions",
-    "member": "Forecast member {member}",
+    "member": "Variant: {member}",
     "mostCritical": "Most fragile task",
     "computed": "Computed",
     "atRiskN": "{n} at risk",
@@ -703,7 +703,7 @@
     "minSlack": "Min slack",
     "pumps": "Pumps",
     "crews": "Crews",
-    "robustness": "Robustness",
+    "robustness": "Plan reliability",
     "excluded": "Not scheduled",
     "excludedReason": {
       "WINDOW_ALREADY_MISSED": "window already missed",
@@ -724,7 +724,7 @@
     "threatened": "Threatened facilities: {list}",
     "resourceExplain": "{crew} is qualified ({types}); vehicle {vehicle}",
     "alternativeCrew": "{crew} ({subtype}) could arrive at {time}",
-    "busyWith": "assigned to {task}",
+    "busyWith": "assigned to “{task}”",
     "noAlternative": "No other qualified crew is available",
     "nowExplain": "Window closes at {deadline} ({reason}); latest safe departure {latest}.",
     "roadClosesAt": "{road} expected closed at {time}",
@@ -766,48 +766,48 @@
     "notRun": "Resource gap not analysed yet"
   },
   "causal": {
-    "SCENARIO_CHANGED": "FLOOD SCENARIO CHANGED · {from_member} → {to_member}",
-    "HIGHER_WATER_LEVEL": "HIGHER WATER LEVEL · {from_member} → {to_member}",
-    "EARLIER_PEAK": "FLOOD PEAK {minutes} MIN EARLIER",
-    "ROAD_CLOSURE_ADVANCED": "ROAD {road} CLOSURE {minutes} MIN EARLIER",
-    "ROAD_CLOSES_EARLIER": "ROAD {road} CLOSES EARLIER · {from} → {to}",
-    "ROAD_CLOSED_FIELD": "ROAD {road} CLOSED BY FIELD REPORT",
-    "ROAD_UNAVAILABLE_ASSUMED": "ROAD {road} UNAVAILABLE (assumption)",
-    "ROAD_CLOSED_AT": "ROAD {road} CLOSED AT {at}",
-    "RESOURCE_LOSES_ACCESS": "{resource} LOSES ACCESS",
-    "RESOURCE_UNAVAILABLE": "{resource} UNAVAILABLE",
-    "CREW_DELAYED": "CREW {resource} DELAYED {minutes} MIN",
-    "DEPENDENCY_FAILED": "PREREQUISITE TASK {task} FAILED",
-    "CAPABILITY_MISSING": "REQUIRED RESOURCES MISSING",
-    "CONSTRAINT_VIOLATION": "HUMAN CONSTRAINT VIOLATED",
-    "RESOURCE_CONFLICT": "RESOURCE CONFLICT",
-    "SITE_FLOODS_EARLIER": "SITE FLOODS EARLIER · {from} → {to}",
-    "ACCESS_LOST_EARLIER": "ACCESS LOST EARLIER · {from} → {to}",
-    "PROTECTED_ROAD_CLOSES_EARLIER": "PROTECTED ROAD CLOSES EARLIER · {from} → {to}",
-    "DEADLINE_EARLIER": "ACTION WINDOW CLOSES EARLIER · {from} → {to}",
-    "SITE_FLOODS_AT": "SITE FLOODS AT {at}",
-    "ACCESS_LOST_AT": "ACCESS LOST AT {at}",
-    "PROTECTED_ROAD_CLOSES_AT": "PROTECTED ROAD CLOSES AT {at}",
-    "DEADLINE_AT": "ACTION WINDOW CLOSES AT {at}",
-    "DETOUR": "{resource} MUST DETOUR · +{extra_min} MIN",
-    "TASK_MISSES_WINDOW": "TASK {task} MISSES ACTION WINDOW",
-    "TASK_NO_ROUTE": "TASK {task}: NO FEASIBLE ROUTE",
-    "TASK_LACKS_RESOURCES": "TASK {task} LACKS RESOURCES",
-    "TASK_BLOCKED_BY_DEPENDENCY": "TASK {task} BLOCKED BY DEPENDENCY",
-    "TASK_RESOURCE_CONFLICT": "TASK {task}: RESOURCE CONFLICT",
-    "TASK_VIOLATES_CONSTRAINT": "TASK {task} VIOLATES A HUMAN CONSTRAINT",
-    "TASK_AT_RISK": "TASK {task} AT RISK · SLACK {slack_min} MIN",
-    "TASK_FAILS": "TASK {task} FAILS",
+    "SCENARIO_CHANGED": "Flood scenario changed: {from_member} → {to_member}",
+    "HIGHER_WATER_LEVEL": "Water above forecast: {from_member} → {to_member}",
+    "EARLIER_PEAK": "Flood peak {minutes} min earlier",
+    "ROAD_CLOSURE_ADVANCED": "{road} closes {minutes} min earlier",
+    "ROAD_CLOSES_EARLIER": "{road} closes earlier: {from} → {to}",
+    "ROAD_CLOSED_FIELD": "{road} closed (field report)",
+    "ROAD_UNAVAILABLE_ASSUMED": "{road}: impassable (assumption)",
+    "ROAD_CLOSED_AT": "{road}: closed at {at}",
+    "RESOURCE_LOSES_ACCESS": "{resource} cannot get through",
+    "RESOURCE_UNAVAILABLE": "Unavailable: {resource}",
+    "CREW_DELAYED": "{minutes} min delay: {resource}",
+    "DEPENDENCY_FAILED": "Previous task not done: {task}",
+    "CAPABILITY_MISSING": "Required crews or equipment missing",
+    "CONSTRAINT_VIOLATION": "Commander's constraint violated",
+    "RESOURCE_CONFLICT": "The same equipment is needed in two places at once",
+    "SITE_FLOODS_EARLIER": "Work site floods earlier: {from} → {to}",
+    "ACCESS_LOST_EARLIER": "Access is lost earlier: {from} → {to}",
+    "PROTECTED_ROAD_CLOSES_EARLIER": "Protected road closes earlier: {from} → {to}",
+    "DEADLINE_EARLIER": "Deadline comes earlier: {from} → {to}",
+    "SITE_FLOODS_AT": "Work site floods at {at}",
+    "ACCESS_LOST_AT": "Access is lost at {at}",
+    "PROTECTED_ROAD_CLOSES_AT": "Protected road closes at {at}",
+    "DEADLINE_AT": "Deadline: {at}",
+    "DETOUR": "Detour: {resource} · +{extra_min} min",
+    "TASK_MISSES_WINDOW": "“{task}” misses its deadline",
+    "TASK_NO_ROUTE": "“{task}”: no passable route",
+    "TASK_LACKS_RESOURCES": "“{task}”: not enough crews or equipment",
+    "TASK_BLOCKED_BY_DEPENDENCY": "“{task}” waits for an unfinished task",
+    "TASK_RESOURCE_CONFLICT": "“{task}”: equipment busy elsewhere",
+    "TASK_VIOLATES_CONSTRAINT": "“{task}” violates a commander's constraint",
+    "TASK_AT_RISK": "“{task}” at risk: {slack_min} min to spare",
+    "TASK_FAILS": "“{task}” cannot be done",
     "beyondHorizon": "beyond horizon"
   },
   "headline": {
-    "ROAD_CLOSES_EARLIER": "Road {road} is expected to become unavailable earlier than assumed.",
-    "ROAD_CLOSED_FIELD": "Road {road} has been closed by a field report.",
-    "ROAD_UNAVAILABLE_ASSUMED": "Road {road} is assumed unavailable.",
+    "ROAD_CLOSES_EARLIER": "“{road}” is expected to become impassable earlier than planned.",
+    "ROAD_CLOSED_FIELD": "“{road}” is closed according to a field report.",
+    "ROAD_UNAVAILABLE_ASSUMED": "“{road}” is treated as impassable.",
     "SITE_FLOODS_EARLIER": "A task site is expected to flood earlier than assumed.",
     "ACCESS_LOST_EARLIER": "Access to a task site is expected to be lost earlier than assumed.",
-    "RESOURCE_UNAVAILABLE": "Resource {resource} is unavailable.",
-    "CREW_DELAYED": "Crew {resource} is delayed."
+    "RESOURCE_UNAVAILABLE": "Unavailable: {resource}.",
+    "CREW_DELAYED": "Delayed: {resource}."
   },
   "issues": {
     "NO_ROUTE": "No feasible route",
@@ -859,7 +859,7 @@
     },
     "outcome": {
       "PLAN_VALID": "PLAN VALID",
-      "PLAN_AT_RISK": "PLAN AT RISK",
+      "PLAN_AT_RISK": "PLAN MAY NOT MAKE IT",
       "NO_ACTIVE_PLAN": "NO ACTIVE PLAN"
     },
     "road": "Road",
@@ -871,7 +871,7 @@
     "report": "Report",
     "pump": "Pump",
     "crewLbl": "Crew",
-    "member": "Forecast member",
+    "member": "Forecast variant",
     "openPlan": "Open in Plan",
     "reported": "Reported. Recomputed: {outcome}",
     "trigger": {
@@ -1271,7 +1271,7 @@
     "unsupported_format": "Unsupported file format",
     "too_many_rows": "Too many rows",
     "import_not_in_preview": "The import was already confirmed or cancelled",
-    "member_already_active": "This member is already active",
+    "member_already_active": "This variant is already active",
     "no_active_plan": "There is no active plan",
     "invalid_count": "Invalid count",
     "outside_area": "Location is outside the operational area",
@@ -1806,5 +1806,10 @@
     "SATELLITE": "Satellite",
     "OFFLINE": "Offline",
     "DEMO": "Demo"
+  },
+  "memberShort": {
+    "LOW": "lower than expected",
+    "BASE": "expected",
+    "HIGH": "reasonable worst case"
   }
 }

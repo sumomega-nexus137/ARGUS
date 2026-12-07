@@ -63,8 +63,9 @@ export function OpsMap() {
   const tb = useTranslations("buildingUse");
   const popupRef = useRef<ML.Popup | null>(null);
   // latest per-frame state for event handlers registered once
-  const live = useRef({ access, t, fmt: ctx.fmt, tmap, tr, tf, tb });
-  live.current = { access, t, fmt: ctx.fmt, tmap, tr, tf, tb };
+  const human = ctx.human;
+  const live = useRef({ access, t, fmt: ctx.fmt, tmap, tr, tf, tb, human });
+  live.current = { access, t, fmt: ctx.fmt, tmap, tr, tf, tb, human };
   const areaReady = !!area;
   const centerRef = useRef<[number, number] | null>(null);
   if (area) centerRef.current = area.center;
@@ -198,7 +199,7 @@ export function OpsMap() {
     m.on("click", "roads-line", (e) => {
       const f = e.features?.[0];
       if (!f) return;
-      const { access: acc, t: tt, fmt, tmap: T, tr: TR } = live.current;
+      const { access: acc, t: tt, fmt, tmap: T, tr: TR, human: H } = live.current;
       const p = f.properties as Record<string, unknown>;
       const edge = acc?.edges[String(p.id)];
       const road = acc?.roads.find((r) => r.road_id === p.road_id);
@@ -207,7 +208,8 @@ export function OpsMap() {
       if (road?.state === "CLOSES_IN" && road.closes_in_min !== null) rows.push(row(T("popup.closesIn"), countdown(road.closes_in_min)));
       rows.push(row(T("popup.length"), `${Math.round(Number(p.length_m))} ${T("popup.m")}`));
       rows.push(row(T("popup.roadId"), `${p.road_id} · ${p.id}`));
-      popup.setLngLat(e.lngLat).setHTML(card(T("popup.road"), pickName(parse(p.names), localeRef.current, String(p.road_id)), rows, T("popup.osmSource"))).addTo(m);
+      const title = H.ready ? H.road(String(p.road_id)) : pickName(parse(p.names), localeRef.current, String(p.road_id));
+      popup.setLngLat(e.lngLat).setHTML(card(T("popup.road"), title, rows, T("popup.osmSource"))).addTo(m);
     });
     m.on("click", "buildings", (e) => {
       const f = e.features?.[0];
@@ -417,13 +419,14 @@ export function OpsMap() {
     rebuild("bridges", (layers.bridges?.features || []).map((f) => {
       const p = f.properties as { id: string; segment_ids: string[]; names: Record<string, string> };
       const st = access?.edges[p.segment_ids?.[0]]?.state || "OPEN";
-      const elm = featureMarker({ kind: "BRIDGE", label: p.id, tone: toneOf(st === "OPEN" ? "OPEN" : st), showLabel: true, ariaLabel: `${tmap("bridge")} ${p.id}`,
+      const bname = human.ready ? human.bridge(p.id) : pickName(p.names, locale, p.id);
+      const elm = featureMarker({ kind: "BRIDGE", label: bname, tone: toneOf(st === "OPEN" ? "OPEN" : st), showLabel: true, ariaLabel: bname,
         priority: st === "OPEN" ? 120 : 260, minZoom: st === "OPEN" ? 13.5 : 0 });
       const ll = f.geometry.coordinates as [number, number];
       elm.addEventListener("click", (ev) => {
         ev.stopPropagation();
         const T = live.current.tmap;
-        popupRef.current?.setLngLat(ll).setHTML(`<div class="argus-pop"><div class="argus-pop-kind">${esc(T("bridge"))}</div><div class="argus-pop-title">${esc(pickName(p.names, localeRef.current, p.id))}</div><div class="argus-pop-row"><span>${esc(T("popup.state", { time: live.current.fmt(live.current.t) }))}</span><b>${esc(live.current.tr.has(st) ? live.current.tr(st) : st)}</b></div><div class="argus-pop-note">${esc(T("popup.bridgeNote"))}</div></div>`).addTo(mapRef.current as ML.Map);
+        popupRef.current?.setLngLat(ll).setHTML(`<div class="argus-pop"><div class="argus-pop-kind">${esc(T("bridge"))}</div><div class="argus-pop-title">${esc(bname)}</div><div class="argus-pop-row"><span>${esc(T("popup.state", { time: live.current.fmt(live.current.t) }))}</span><b>${esc(live.current.tr.has(st) ? live.current.tr(st) : st)}</b></div><div class="argus-pop-note">${esc(T("popup.bridgeNote"))}</div></div>`).addTo(mapRef.current as ML.Map);
       });
       return make(elm, ll, "left");
     }));
@@ -444,7 +447,7 @@ export function OpsMap() {
       const tone = toneOf(rs.state);
       const cls = LABELED_CLASSES[v.cls] || { p: 10, z: 15.3 };
       const active = rs.state !== "OPEN";
-      return make(roadLabel({ id: rid, name: v.named ? pickName(v.names, locale, rid) : undefined, state: rs.state, stateText: tr(rs.state),
+      return make(roadLabel({ id: rid, name: v.named ? pickName(v.names, locale, rid) : human.ready ? human.road(rid) : undefined, state: rs.state, stateText: tr(rs.state),
         countdown: rs.state === "CLOSES_IN" ? countdown(rs.closes_in_min) : undefined, tone,
         priority: cls.p + (active ? 200 : 0) + (v.named ? 5 : 0), minZoom: active ? 0 : cls.z }), lineMid(v.coords));
     }));
@@ -455,10 +458,10 @@ export function OpsMap() {
       const cx = ring.reduce((s, c) => s + c[0], 0) / ring.length;
       const cy = ring.reduce((s, c) => s + c[1], 0) / ring.length;
       const d = document.createElement("div");
-      d.innerHTML = `<div style="font:700 11px 'Inter Variable',Inter,Segoe UI,sans-serif;color:var(--color-ink-2);opacity:.85;text-shadow:0 0 3px var(--map-label-halo),0 0 2px var(--map-label-halo)">${pickName(p.names, locale)}</div>`;
+      d.innerHTML = `<div style="font:700 11px 'Onest Variable',Onest,Segoe UI,sans-serif;color:var(--color-ink-2);opacity:.85;text-shadow:0 0 3px var(--map-label-halo),0 0 2px var(--map-label-halo)">${pickName(p.names, locale)}</div>`;
       return make(d, [cx, cy]);
     }));
-  }, [ready, layers, lay.facilities, lay.sites, lay.labels, lay.sectors, facilityStates, roadStates, access, locale, rebuild, tr, tf, tk, tmap, facilityPopup]);
+  }, [ready, layers, lay.facilities, lay.sites, lay.labels, lay.sectors, facilityStates, roadStates, access, locale, rebuild, tr, tf, tk, tmap, facilityPopup, human]);
 
   useEffect(() => {
     const m = mapRef.current;

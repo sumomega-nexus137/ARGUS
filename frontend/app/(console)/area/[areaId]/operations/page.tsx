@@ -9,18 +9,19 @@ import { useTranslations } from "use-intl";
 import { useAreaCtx } from "@/components/area/AreaContext";
 import { ScreenHeader } from "@/components/common/ScreenHeader";
 import { HealthBanner } from "@/components/plan/HealthBanner";
-import { Badge, Button, Empty, ErrorState, Field, InlineNote, inputCls, Loading, Panel, StatusBadge, Tabs } from "@/components/ui/primitives";
+import { Badge, Button, Code, Empty, ErrorState, Field, InlineNote, inputCls, Loading, Panel, StatusBadge, Tabs } from "@/components/ui/primitives";
 import { post } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { hhmm } from "@/lib/format";
 import { useInvalidateArea, useOperations } from "@/lib/queries";
+import type { Human } from "@/lib/names";
 import { useNames } from "@/lib/useNames";
 
 const TASK_STATUSES = ["PENDING", "EN_ROUTE", "WORKING", "DONE", "FAILED", "BLOCKED", "RESOURCE_UNAVAILABLE"];
 type EventType = "ROAD_CLOSED" | "PUMP_FAILED" | "CREW_DELAYED" | "FORECAST_CHANGED";
 
 export default function OperationsPage() {
-  const { areaId, area, scenario, layers, fmt, clearOverlays } = useAreaCtx();
+  const { areaId, area, scenario, layers, fmt, clearOverlays, human } = useAreaCtx();
   const to = useTranslations("ops");
   const taa = useTranslations("auditAction");
   const tu = useTranslations("units");
@@ -102,9 +103,9 @@ export default function OperationsPage() {
                   const ev = evalBy.get(t.code);
                   return (
                     <tr key={t.id} className="border-t border-line/60">
-                      <td className="py-1.5 font-mono font-bold">{t.code}</td>
+                      <td className="py-1.5"><Code className="text-[10.5px] font-bold text-ink-2">{t.code}</Code></td>
                       <td><div className="font-semibold">{names.action(t.template_id)}</div><div className="text-[10.5px] text-muted">{names.site(t.site_id)}</div></td>
-                      <td className="font-mono text-[10.5px]">{t.resource_ids.join(" ")}</td>
+                      <td className="max-w-[200px] text-[10.5px] leading-snug">{t.resource_ids.map((id) => <div key={id} className="truncate" title={id}>{human.resource(id)}</div>)}</td>
                       <td className="tabular">{fmt(ev?.latest_departure)}</td>
                       <td className="tabular">{fmt(ev?.arrival)}</td>
                       <td><StatusBadge ns="evalStatus" code={ev?.status} icon={false} /></td>
@@ -123,7 +124,7 @@ export default function OperationsPage() {
         </Panel>
       )}
 
-      {can("field_update") && <EventInjector areaId={areaId} roads={(layers.roads?.features || []).map((f) => String(f.properties.road_id ?? f.properties.id))}
+      {can("field_update") && <EventInjector areaId={areaId} human={human} roads={(layers.roads?.features || []).map((f) => String(f.properties.road_id ?? f.properties.id))}
         resources={d.resources} members={scenario?.members.map((m) => m.id) || []} canForecast={can("plan_edit")} onDone={(o) => { setMsg(to("reported", { outcome: to.has(`outcome.${o}`) ? to(`outcome.${o}`) : o })); invalidate(areaId); }} />}
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
@@ -143,9 +144,9 @@ export default function OperationsPage() {
         <Panel title={to("resources")}>
           <div className="grid grid-cols-2 gap-1 text-[11px] sm:grid-cols-3">
             {d.resources.map((r) => (
-              <div key={r.id} className="flex justify-between gap-1 rounded-[7px] border border-line px-1.5 py-0.5">
-                <span className="font-mono font-bold">{r.id}</span>
-                <span className={r.status === "AVAILABLE" ? "text-ink-2" : "text-crit"}>{r.status !== "AVAILABLE" ? r.status : r.assigned_task ? to("assigned", { task: r.assigned_task }) : to("free")}{r.delay_min ? ` +${r.delay_min}′` : ""}</span>
+              <div key={r.id} className="rounded-[7px] border border-line px-1.5 py-0.5" title={r.id}>
+                <div className="truncate font-semibold">{human.resource(r.id)}</div>
+                <div className={r.status === "AVAILABLE" ? "truncate text-ink-2" : "truncate text-crit"}>{r.status !== "AVAILABLE" ? r.status : r.assigned_task ? to("assigned", { task: human.task(r.assigned_task) }) : to("free")}{r.delay_min ? ` +${r.delay_min}′` : ""}</div>
               </div>
             ))}
           </div>
@@ -171,8 +172,8 @@ export default function OperationsPage() {
   );
 }
 
-function EventInjector({ areaId, roads, resources, members, canForecast, onDone }: {
-  areaId: string; roads: string[]; resources: { id: string; type: string }[]; members: string[]; canForecast: boolean; onDone: (outcome: string) => void;
+function EventInjector({ areaId, human, roads, resources, members, canForecast, onDone }: {
+  areaId: string; human: Human; roads: string[]; resources: { id: string; type: string }[]; members: string[]; canForecast: boolean; onDone: (outcome: string) => void;
 }) {
   const to = useTranslations("ops");
   const [type, setType] = useState<EventType>("ROAD_CLOSED");
@@ -181,7 +182,7 @@ function EventInjector({ areaId, roads, resources, members, canForecast, onDone 
   const [delay, setDelay] = useState("30");
   const [member, setMember] = useState("");
   const [note, setNote] = useState("");
-  const uniqRoads = Array.from(new Set(roads)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const uniqRoads = Array.from(new Set(roads)).sort((a, b) => human.road(a).localeCompare(human.road(b)));
   const m = useMutation({
     mutationFn: async () => {
       let r: { pipeline?: { outcome?: string; plan_status?: string } };
@@ -200,19 +201,19 @@ function EventInjector({ areaId, roads, resources, members, canForecast, onDone 
       <Tabs<EventType> value={type} onChange={setType} tabs={types.map((t) => ({ id: t, label: to(`eventTypes.${t}`) }))} />
       <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
         {type === "ROAD_CLOSED" && (
-          <Field label={to("road")}><select className={inputCls} value={road} onChange={(e) => setRoad(e.target.value)}><option value="">—</option>{uniqRoads.map((r) => <option key={r}>{r}</option>)}</select></Field>
+          <Field label={to("road")}><select className={inputCls} value={road} onChange={(e) => setRoad(e.target.value)}><option value="">—</option>{uniqRoads.map((r) => <option key={r} value={r}>{human.road(r)} · {r}</option>)}</select></Field>
         )}
         {(type === "PUMP_FAILED" || type === "CREW_DELAYED") && (
           <Field label={type === "PUMP_FAILED" ? to("pump") : to("crewLbl")}>
             <select className={inputCls} value={res} onChange={(e) => setRes(e.target.value)}>
               <option value="">—</option>
-              {resources.filter((r) => r.type === (type === "PUMP_FAILED" ? "PUMP" : "CREW")).map((r) => <option key={r.id}>{r.id}</option>)}
+              {resources.filter((r) => r.type === (type === "PUMP_FAILED" ? "PUMP" : "CREW")).map((r) => <option key={r.id} value={r.id}>{human.resource(r.id)}</option>)}
             </select>
           </Field>
         )}
         {type === "CREW_DELAYED" && <Field label={to("delay")}><input type="number" min={0} className={inputCls} value={delay} onChange={(e) => setDelay(e.target.value)} /></Field>}
         {type === "FORECAST_CHANGED" && (
-          <Field label={to("member")}><select className={inputCls} value={member} onChange={(e) => setMember(e.target.value)}><option value="">—</option>{members.map((x) => <option key={x}>{x}</option>)}</select></Field>
+          <Field label={to("member")}><select className={inputCls} value={member} onChange={(e) => setMember(e.target.value)}><option value="">—</option>{members.map((x) => <option key={x} value={x}>{human.member(x)} ({x})</option>)}</select></Field>
         )}
         <Field label={to("note")}><input className={inputCls} value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} /></Field>
       </div>

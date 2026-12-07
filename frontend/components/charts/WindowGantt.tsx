@@ -2,6 +2,7 @@
 
 import { useTranslations } from "use-intl";
 
+import { useAreaCtx } from "@/components/area/AreaContext";
 import { TONE_VAR, toneOf } from "@/lib/status";
 import type { TaskWindowRow } from "@/lib/types";
 
@@ -11,11 +12,13 @@ export function WindowGantt({ tasks, asOf, horizon, closures, fmt, onSelect, sel
   onSelect: (code: string) => void; selected: string | null;
 }) {
   const t = useTranslations("windows");
+  const { human } = useAreaCtx();
   const rows = tasks.filter((x) => x.deadline !== null || x.latest_departure !== null || x.planned_departure !== null);
   const end = Math.min(horizon, Math.max(asOf + 240, ...rows.map((r) => (r.deadline ?? asOf) + 30)));
   const W = 520;
   const rowH = 20;
-  const P = { l: 44, r: 8, t: 18 };
+  const P = { l: 150, r: 8, t: 18 };
+  const short = (s: string) => (s.length > 26 ? `${s.slice(0, 25)}…` : s);
   const H = P.t + rows.length * rowH + 16;
   const X = (m: number) => P.l + ((Math.min(Math.max(m, asOf), end) - asOf) / (end - asOf || 1)) * (W - P.l - P.r);
   const ticks: number[] = [];
@@ -32,8 +35,9 @@ export function WindowGantt({ tasks, asOf, horizon, closures, fmt, onSelect, sel
         ))}
         {Object.entries(closures).filter(([, m]) => m > asOf && m < end).map(([road, m]) => (
           <g key={road}>
+            <title>{human.road(road)}</title>
             <line x1={X(m)} x2={X(m)} y1={P.t - 2} y2={H - 14} stroke="var(--color-crit)" strokeDasharray="3 2" opacity={0.7} />
-            <text x={X(m) + 2} y={H - 4} fontSize={8} fill="var(--color-crit)">{road}</text>
+            <text x={X(m) + 2} y={H - 4} fontSize={8} fill="var(--color-crit)">✕</text>
           </g>
         ))}
         {rows.map((r, i) => {
@@ -42,8 +46,9 @@ export function WindowGantt({ tasks, asOf, horizon, closures, fmt, onSelect, sel
           const color = TONE_VAR[tone];
           return (
             <g key={r.code} onClick={() => onSelect(r.code)} style={{ cursor: "pointer" }}>
+              <title>{human.taskFull(r.code)}</title>
               {selected === r.code && <rect x={0} y={y} width={W} height={rowH} fill="var(--color-water)" opacity={0.08} />}
-              <text x={4} y={y + 13} fontSize={10} fontWeight={700} fill="var(--color-ink)">{r.code}</text>
+              <text x={4} y={y + 13} fontSize={9.5} fontWeight={600} fill="var(--color-ink)">{short(human.task(r.code))}</text>
               {r.deadline !== null && (
                 <rect x={X(asOf)} y={y + 6} width={Math.max(1, X(r.deadline) - X(asOf))} height={8} fill={color} opacity={0.22} rx={1} />
               )}

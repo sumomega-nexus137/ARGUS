@@ -8,7 +8,7 @@ import { useTranslations } from "use-intl";
 import { useAreaCtx } from "@/components/area/AreaContext";
 import { ScreenHeader } from "@/components/common/ScreenHeader";
 import { ImportWizard } from "@/components/data/ImportWizard";
-import { Badge, Button, Empty, ErrorState, Field, InlineNote, inputCls, Loading, Panel, StatusBadge, Tabs } from "@/components/ui/primitives";
+import { Badge, Button, Code, Empty, ErrorState, Field, InlineNote, inputCls, Loading, Panel, StatusBadge, Tabs } from "@/components/ui/primitives";
 import { api, post } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { downloadCsv } from "@/lib/csv";
@@ -219,7 +219,7 @@ function RoadEvents({ areaId }: { areaId: string }) {
   const td = useTranslations("data");
   const trd = useTranslations("road");
   const tver2 = useTranslations("verification");
-  const { area, layers } = useAreaCtx();
+  const { area, layers, human } = useAreaCtx();
   const { can } = useAuth();
   const q = useQuery({ queryKey: ["roadEvents", areaId, area?.data_version], queryFn: () => api<RoadEvent[]>(`/api/areas/${areaId}/road-events`) });
   const roads = Array.from(new Set((layers.roads?.features || []).map((f) => String(f.properties.road_id)))).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
@@ -233,7 +233,7 @@ function RoadEvents({ areaId }: { areaId: string }) {
       {can("field_update") && (
         <Panel title={td("addRoadEvent")}>
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
-            <Field label={td("road")}><select className={inputCls} value={f.road_id} onChange={(e) => setF({ ...f, road_id: e.target.value })}><option value="">—</option>{roads.map((r) => <option key={r}>{r}</option>)}</select></Field>
+            <Field label={td("road")}><select className={inputCls} value={f.road_id} onChange={(e) => setF({ ...f, road_id: e.target.value })}><option value="">—</option>{roads.map((r) => <option key={r} value={r}>{human.road(r)} · {r}</option>)}</select></Field>
             <Field label={td("state")}><select className={inputCls} value={f.state} onChange={(e) => setF({ ...f, state: e.target.value })}>{["CLOSED", "RESTRICTED", "OPEN"].map((s) => <option key={s} value={s}>{trd.has(s) ? trd(s) : s}</option>)}</select></Field>
             <Field label={td("verification")}><select className={inputCls} value={f.verification} onChange={(e) => setF({ ...f, verification: e.target.value })}>{["VERIFIED", "UNVERIFIED"].map((s) => <option key={s} value={s}>{tver2(s)}</option>)}</select></Field>
             <Field label={td("notes")}><input className={inputCls} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></Field>
@@ -250,7 +250,7 @@ function RoadEvents({ areaId }: { areaId: string }) {
       </TableBar>
       {(q.data || []).length === 0 ? <Empty /> : (q.data || []).map((e) => (
         <div key={e.id} className="flex flex-wrap items-center gap-2 border-t border-line/60 py-1 text-xs">
-          <span className="font-mono font-bold">{e.road_id}</span>
+          <span className="font-semibold">{human.road(e.road_id)}</span> <Code>{e.road_id}</Code>
           <Badge tone={e.state === "CLOSED" ? "crit" : e.state === "RESTRICTED" ? "warn" : "ok"} icon={false}>{trd.has(e.state) ? trd(e.state) : e.state}</Badge>
           <span>{e.source} · {tver2.has(e.verification) ? tver2(e.verification) : e.verification} · {e.reported_by} · {dateTime(e.created_at, area.utc_offset_min)}</span>
           {e.notes && <span className="text-muted">— {e.notes}</span>}

@@ -235,7 +235,7 @@ def record_area(rec: Recorder, a: str) -> None:
         rec.get(f"/api/scenarios/{sc['id']}/frames/{t}/extent?member={sc['active_member']}")
     rec.get(f"/api/scenarios/{sc['id']}/stats")
     for p in ("operations", "sites", "resources", "optimization-runs", "observations", "conflicts", "road-events",
-              "freshness", "imports", "history", "hydrograph", "context/live", "validation", "after-action"):
+              "freshness", "imports", "history", "hydrograph", "context/live", "validation", "after-action", "names"):
         rec.get(f"/api/areas/{a}/{p}")
     rec.get(f"/api/actions?area_id={a}")
     for lang in ("kk", "ru", "en"):

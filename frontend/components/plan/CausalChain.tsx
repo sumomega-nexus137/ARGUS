@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { ChevronRight } from "lucide-react";
 import { useTranslations } from "use-intl";
 
+import { useAreaCtx } from "@/components/area/AreaContext";
 import { TONE_CLASS } from "@/lib/status";
 import type { CausalChain as Chain, ChainNode } from "@/lib/types";
 
@@ -11,14 +12,14 @@ const TIME_KEYS = new Set(["from", "to", "at", "departure", "deadline", "latest_
 
 export function useChainText(fmt: (m: number | null | undefined) => string, siteName?: (id: string) => string) {
   const t = useTranslations("causal");
+  const { human } = useAreaCtx();
   return (n: ChainNode): string => {
     const params: Record<string, string | number> = {};
     for (const [k, v] of Object.entries(n.params || {})) {
       if (TIME_KEYS.has(k)) params[k] = typeof v === "number" ? fmt(v) : t("beyondHorizon");
       else if (k === "site" && typeof v === "string") params[k] = siteName ? siteName(v) : v;
       else if (typeof v === "number") params[k] = Math.round(v * 10) / 10;
-      else if (v === null || v === undefined) params[k] = "—";
-      else params[k] = typeof v === "string" ? v : JSON.stringify(v);
+      else params[k] = human.params({ [k]: v })[k]; // road / resource / task / variant codes → names
     }
     // fill placeholders that may be absent in params
     for (const k of ["road", "resource", "task", "site", "minutes", "from_member", "to_member", "extra_min", "slack_min", "at", "from", "to"]) {

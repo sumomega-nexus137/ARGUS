@@ -256,3 +256,30 @@ def tri(en: str | None) -> dict | None:
         return None
     kk, ru = TR.get(en, (en, en))
     return {"kk": kk, "ru": ru, "en": en}
+
+
+ROAD_CLASS_LABEL = {  # OSM highway class → kk / ru / en label for unnamed ways
+    "motorway": ("Автомагистраль", "Автомагистраль", "Motorway"),
+    "trunk": ("Республикалық жол", "Магистральная дорога", "Trunk road"),
+    "primary": ("Негізгі жол", "Главная дорога", "Primary road"),
+    "secondary": ("Екінші деңгейлі жол", "Второстепенная дорога", "Secondary road"),
+    "tertiary": ("Жергілікті жол", "Местная дорога", "Tertiary road"),
+    "unclassified": ("Көше", "Улица", "Street"),
+    "residential": ("Тұрғын көше", "Жилая улица", "Residential street"),
+    "living_street": ("Тұрғын аймақ көшесі", "Жилая зона", "Living street"),
+    "service": ("Қызметтік жол", "Служебный проезд", "Service road"),
+    "other": ("Көше", "Улица", "Street"),
+}
+
+
+FACILITY_TYPE_LABEL = {  # facility type → kk / ru / en label for facilities without an OSM name
+    "HOSPITAL": ("Аурухана", "Больница", "Hospital"),
+    "CLINIC": ("Емхана", "Поликлиника", "Clinic"),
+    "SCHOOL": ("Мектеп", "Школа", "School"),
+    "KINDERGARTEN": ("Балабақша", "Детский сад", "Kindergarten"),
+    "POLICE": ("Полиция", "Полиция", "Police"),
+    "FIRE_STATION": ("Өрт сөндіру бөлімі", "Пожарная часть", "Fire station"),
+    "PHARMACY": ("Дәріхана", "Аптека", "Pharmacy"),
+    "DOCTORS": ("Дәрігерлік пункт", "Врачебный пункт", "Doctors' office"),
+    "DENTIST": ("Стоматология", "Стоматология", "Dentist"),
+}

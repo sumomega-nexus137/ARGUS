@@ -33,7 +33,7 @@ const LIFECYCLE: Record<string, { target: string; perm: string; label: string; v
 };
 
 export default function PlanPage() {
-  const { areaId, area, scenario, fmt, layers, setOverlays, clearOverlays } = useAreaCtx();
+  const { areaId, area, scenario, fmt, layers, setOverlays, clearOverlays, human } = useAreaCtx();
   const tp = useTranslations("plan");
   const tn = useTranslations("nav");
   const tst = useTranslations("stress");
@@ -163,7 +163,8 @@ export default function PlanPage() {
     for (const x of src) {
       const s = names.siteObj(x.site);
       if (!s) continue;
-      pts.push({ id: `pt-${x.code}`, lon: s.lon, lat: s.lat, label: x.code, sub: names.site(x.site), tone: toneOf(x.status) as PointOverlay["tone"] });
+      const tn = human.task(x.code);
+      pts.push({ id: `pt-${x.code}`, lon: s.lon, lat: s.lat, label: tn.length > 24 ? `${tn.slice(0, 23)}…` : tn, sub: names.site(x.site), tone: toneOf(x.status) as PointOverlay["tone"] });
     }
     const code = showAlt ? selAltTask : selTask;
     const segs = showAlt ? alt.tasks.find((t) => t.code === code)?.route_segments || [] : evalTasks?.find((t) => t.code === code)?.route_segments || [];
@@ -173,7 +174,7 @@ export default function PlanPage() {
       routes: segs.length ? [{ id: "task-route", segments: segs, color: "#38bdf8", width: 5 }] : [],
       focus: focusSite ? { lon: focusSite.lon, lat: focusSite.lat } : null,
     });
-  }, [tab, alt, evalTasks, selTask, selAltTask, names, setOverlays]);
+  }, [tab, alt, evalTasks, selTask, selAltTask, names, setOverlays, human]);
 
   const facilityName = (id: string) => {
     const f = layers.facilities?.features.find((x) => x.properties.id === id);
@@ -261,7 +262,7 @@ export default function PlanPage() {
       ]} />
 
       {tab === "tasks" && version && (
-        <Panel title={health.data ? tp("evaluationAt", { time: fmt(health.data.as_of), v: health.data.scenario.version, member: health.data.scenario.member }) : tp("tasks")}>
+        <Panel title={health.data ? tp("evaluationAt", { time: fmt(health.data.as_of), v: health.data.scenario.version, member: human.member(health.data.scenario.member) }) : tp("tasks")}>
           {version.status !== "DRAFT" && canEdit && <p className="mb-2 text-[10.5px] text-muted">{tp("draftOnly")}</p>}
           <TaskTable areaId={areaId} version={version} evalTasks={evalTasks || []} fmt={fmt} utcOffset={area?.utc_offset_min ?? 0}
             referenceTime={health.data?.reference_time || scenario?.reference_time || version.created_at} editable={canEdit && version.status === "DRAFT"}

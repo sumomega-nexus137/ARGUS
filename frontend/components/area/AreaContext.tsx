@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 
 import { relHHMM } from "@/lib/format";
+import { useHuman, type Human } from "@/lib/names";
 import { useAccess, useAccessTimeline, useArea, useImpactTimeline, useLayer, useScenario } from "@/lib/queries";
 import { useUi } from "@/lib/store";
 import type { AccessPayload, AccessTimeline, AreaDetail, FeatureCollection, ImpactTimeline, ScenarioInfo } from "@/lib/types";
@@ -51,6 +52,8 @@ interface Ctx {
   clearOverlays: () => void;
   fmt: (m: number | null | undefined) => string;
   segmentCoords: (segmentIds: string[]) => [number, number][][];
+  /** display names for road / resource / task / sector codes */
+  human: Human;
 }
 
 const AreaCtx = createContext<Ctx | null>(null);
@@ -93,6 +96,7 @@ export function AreaProvider({ areaId, children }: { areaId: string; children: R
     return framesForAccess.reduce((a, b) => (Math.abs(b - cursor) < Math.abs(a - cursor) ? b : a), framesForAccess[0]);
   }, [playing, cursor, framesForAccess]);
   const access = useAccess(areaId, accessT);
+  const human = useHuman(areaId);
   const [overlays, setOv] = useState<MapOverlays>(EMPTY);
 
   const layers = useMemo(() => {
@@ -127,7 +131,7 @@ export function AreaProvider({ areaId, children }: { areaId: string; children: R
   const value: Ctx = {
     areaId, area: area.data, scenario: scenario.data, layers, accessTl: accessTl.data, impactTl: impactTl.data,
     access: access.data, accessLoading: access.isFetching, t, nowMin, frameIndex, overlays, setOverlays, clearOverlays, fmt,
-    segmentCoords,
+    segmentCoords, human,
   };
   return <AreaCtx.Provider value={value}>{children}</AreaCtx.Provider>;
 }

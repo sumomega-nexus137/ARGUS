@@ -140,11 +140,10 @@ def explain_task(ctx: AreaContext, cur: TaskResult, ref: TaskResult | None, cur_
             key = {"SITE_FLOODED": "SITE_FLOODS_EARLIER", "EGRESS_LOST": "ACCESS_LOST_EARLIER",
                    "PROTECTED_ROAD_CLOSES": "PROTECTED_ROAD_CLOSES_EARLIER"}.get(cur.deadline_reason, "DEADLINE_EARLIER")
             nodes.append(ChainNode(key, {"site": cur.site_id, "from": ref.deadline, "to": cur.deadline}, "critical"))
-        elif ref is None or ref.deadline is None:
-            if cur.deadline is not None:
-                key = {"SITE_FLOODED": "SITE_FLOODS_AT", "EGRESS_LOST": "ACCESS_LOST_AT",
-                       "PROTECTED_ROAD_CLOSES": "PROTECTED_ROAD_CLOSES_AT"}.get(cur.deadline_reason, "DEADLINE_AT")
-                nodes.append(ChainNode(key, {"site": cur.site_id, "at": cur.deadline}, "warning"))
+        elif (ref is None or ref.deadline is None) and cur.deadline is not None:
+            key = {"SITE_FLOODED": "SITE_FLOODS_AT", "EGRESS_LOST": "ACCESS_LOST_AT",
+                   "PROTECTED_ROAD_CLOSES": "PROTECTED_ROAD_CLOSES_AT"}.get(cur.deadline_reason, "DEADLINE_AT")
+            nodes.append(ChainNode(key, {"site": cur.site_id, "at": cur.deadline}, "warning"))
         if ref and ref.arrival is not None and cur.arrival is not None and cur.arrival > ref.arrival + 5:
             changed = _road_closure_changes(ref_m, cur_m, ref_segs, t_from, traverse)
             nodes.extend(changed)

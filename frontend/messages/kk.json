@@ -207,7 +207,7 @@
   },
   "health": {
     "PLAN_VALID": "ЖОСПАР ОРЫНДАЛАДЫ",
-    "PLAN_AT_RISK": "ЖОСПАР ҚАУІПТЕ",
+    "PLAN_AT_RISK": "ЖОСПАР ҮЛГЕРМЕУІ МҮМКІН",
     "NO_ACTIVE_PLAN": "БЕЛСЕНДІ ЖОСПАР ЖОҚ"
   },
   "origin": {
@@ -297,7 +297,7 @@
       "OBSERVED_STAGE": "Бақыланған деңгей {stage} см",
       "FORECAST_PEAK": "Болжамды шың {stage} см",
       "PLAN_AT_RISK": "{plan} жоспары қауіпте",
-      "WINDOW_CLOSING": "{task} тапсырмасы: терезе {minutes} минуттан кейін жабылады"
+      "WINDOW_CLOSING": "«{task}»: соңғы мерзімге {minutes} мин қалды"
     },
     "archetype": {
       "RIVERINE_FLOODPLAIN": "Өзен жайылмасы · тарихи валидация нысаны",
@@ -395,9 +395,9 @@
   "scenario": {
     "title": "Сценарий",
     "version": "Нұсқа",
-    "member": "Ансамбль мүшесі",
-    "members": "Ансамбль мүшелері",
-    "selection": "Ансамбль мүшесін таңдау",
+    "member": "Сценарий нұсқасы",
+    "members": "Сценарий нұсқалары",
+    "selection": "Сценарий нұсқасын таңдау",
     "method": {
       "ISSUANCE_DEFAULT": "Болжам шыққан кездегі медиана мүшесі",
       "OBSERVATION_CONDITIONING": "Басым бақылауларға сәйкестендірілген",
@@ -409,7 +409,7 @@
     "provider": "Жеткізуші",
     "referenceTime": "Тірек уақыты",
     "created": "Құрылды",
-    "selectMember": "Мүшені таңдау",
+    "selectMember": "Нұсқаны таңдау",
     "selectNote": "Негіздеме",
     "manualLock": "Қолмен таңдауды бекіту",
     "conditionNow": "Бақылаулар бойынша қайта сәйкестендіру",
@@ -434,18 +434,18 @@
     "hindsight": "жаттығу уақытынан кейін тіркелген",
     "officialDatumNote": "Ресми жария есептер (gov.kz). Жергілікті бекет нөлі мен нақты уақыт анықталмаған — тізім түрінде көрсетіледі, сценарий деңгейінің проксиімен салыстырылмайды және сценарийді таңдауға қолданылмайды.",
     "memberLabel": {
-      "LOW": "LOW — сезімталдық мүшесі",
-      "BASE": "BASE — калибрленген мүше",
-      "HIGH": "HIGH — стресс мүшесі"
+      "LOW": "Күтілгеннен төмен (LOW) — сезімталдық нұсқасы",
+      "BASE": "Күтілетін (BASE) — калибрленген нұсқа",
+      "HIGH": "Ең ауыр ықтимал (HIGH) — стресс-нұсқа"
     },
     "providerKind": {
       "raster_manifest": "Нақты деректер пакетінен алдын ала есептелген тереңдік растрлары (гибрид: жер бедеріне сезімталдық + деңгей проксиі)",
       "synthetic_stage_hand": "Статикалық «деңгей–HAND» жуықтауы (СИМУЛЯЦИЯ)"
     },
     "memberLabelSim": {
-      "LOW": "LOW — жаттығу (төмен)",
-      "BASE": "BASE — жаттығу (негізгі)",
-      "HIGH": "HIGH — жаттығу (жоғары)"
+      "LOW": "Күтілгеннен төмен (LOW) — жаттығу",
+      "BASE": "Күтілетін (BASE) — жаттығу",
+      "HIGH": "Ең ауыр ықтимал (HIGH) — жаттығу"
     }
   },
   "impact": {
@@ -493,7 +493,7 @@
   "windows": {
     "title": "Әрекет терезелері",
     "nextDecision": "КЕЛЕСІ МАҢЫЗДЫ ШЕШІМ",
-    "nextDecisionTask": "{task} тапсырмасы — {time} дейін шығу",
+    "nextDecisionTask": "«{task}» — {time} дейін шығу",
     "noPending": "Болжам көкжиегінде күтудегі шешім жоқ",
     "roads": "Жолдардың жабылуына кері санақ",
     "sectors": "Секторларға қолжетімділік",
@@ -641,8 +641,8 @@
     "sector": "Сектор",
     "availableOf": "Қолжетімді: {type}",
     "why": "НЕГЕ?",
-    "exerciseHigh": "ЖАТТЫҒУ: HIGH СЦЕНАРИЙІ",
-    "exerciseBase": "ЖАТТЫҒУДЫ BASE-КЕ ҚАЙТАРУ"
+    "exerciseHigh": "ЖАТТЫҒУ: СУ БОЛЖАМНАН ЖОҒАРЫ",
+    "exerciseBase": "КҮТІЛЕТІН НҰСҚАҒА ҚАЙТАРУ"
   },
   "policy": {
     "LIFE_SAFETY": "Адамдар қауіпсіздігі",
@@ -652,8 +652,8 @@
   },
   "stress": {
     "title": "Стресс-тест",
-    "robustness": "Орнықтылық",
-    "robustnessValue": "Бағаланған {total} сценарийдің {feasible}-інде орындалады",
+    "robustness": "Жоспардың сенімділігі",
+    "robustnessValue": "{total} тексерудің ішінде жоспар {feasible} рет үлгереді",
     "scenario": "Ауытқу",
     "result": "Нәтиже",
     "failed": "Орындалмайтын тапсырмалар",
@@ -675,11 +675,11 @@
     "infeasible": "Орындалмайды",
     "notRun": "Стресс-тест әлі жүргізілмеген",
     "matrix": "«Ауытқу × тапсырма» матрицасы",
-    "notProbability": "Орнықтылық — бағаланған сценарийлер үлесі, сәттілік ықтималдығы емес.",
+    "notProbability": "Сенімділік — жоспар үлгеретін тексерулердің үлесі; бұл сәттілік ықтималдығы емес.",
     "duration": "{s} с ішінде {n} сценарий",
     "outdated": "Осы стресс-тесттен кейін деректер өзгерді — қайта іске қосыңыз.",
     "baseline": "Ағымдағы жағдай",
-    "member": "Ансамбль мүшесі {member}",
+    "member": "Нұсқа: {member}",
     "mostCritical": "Ең осал міндет",
     "computed": "Есептелді",
     "atRiskN": "{n} қауіпте",
@@ -703,7 +703,7 @@
     "minSlack": "Ең аз қор",
     "pumps": "Сорғылар",
     "crews": "Бригадалар",
-    "robustness": "Орнықтылық",
+    "robustness": "Жоспардың сенімділігі",
     "excluded": "Жоспарланбаған",
     "excludedReason": {
       "WINDOW_ALREADY_MISSED": "терезе өткізіліп қойған",
@@ -724,7 +724,7 @@
     "threatened": "Қауіп төнген нысандар: {list}",
     "resourceExplain": "{crew} талаптарға сай ({types}); көлік {vehicle}",
     "alternativeCrew": "{crew} ({subtype}) {time} келе алады",
-    "busyWith": "{task} тапсырмасына тағайындалған",
+    "busyWith": "«{task}» тапсырмасына тағайындалған",
     "noAlternative": "Басқа сәйкес бригада жоқ",
     "nowExplain": "Терезе {deadline} жабылады ({reason}); ең кеш қауіпсіз шығу {latest}.",
     "roadClosesAt": "{road}: күтілетін жабылу {time}",
@@ -766,48 +766,48 @@
     "notRun": "Ресурс тапшылығы әлі талданған жоқ"
   },
   "causal": {
-    "SCENARIO_CHANGED": "СУ ТАСҚЫНЫ СЦЕНАРИЙІ ӨЗГЕРДІ · {from_member} → {to_member}",
-    "HIGHER_WATER_LEVEL": "СУ ДЕҢГЕЙІ ЖОҒАРЫ · {from_member} → {to_member}",
-    "EARLIER_PEAK": "СУ ТАСҚЫНЫНЫҢ ШЫҢЫ {minutes} МИН ЕРТЕ",
-    "ROAD_CLOSURE_ADVANCED": "{road} ЖОЛЫ {minutes} МИН ЕРТЕ ЖАБЫЛАДЫ",
-    "ROAD_CLOSES_EARLIER": "{road} ЖОЛЫ ЕРТЕРЕК ЖАБЫЛАДЫ · {from} → {to}",
-    "ROAD_CLOSED_FIELD": "{road} ЖОЛЫ ДАЛАЛЫҚ ХАБАРЛАМА БОЙЫНША ЖАБЫЛДЫ",
-    "ROAD_UNAVAILABLE_ASSUMED": "{road} ЖОЛЫ ҚОЛЖЕТІМСІЗ (болжам)",
-    "ROAD_CLOSED_AT": "{road} ЖОЛЫ {at} ЖАБЫЛАДЫ",
-    "RESOURCE_LOSES_ACCESS": "{resource} ҚОЛЖЕТІМДІЛІКТЕН АЙЫРЫЛАДЫ",
-    "RESOURCE_UNAVAILABLE": "{resource} ҚОЛЖЕТІМСІЗ",
-    "CREW_DELAYED": "{resource} БРИГАДАСЫ {minutes} МИН КЕШІГЕДІ",
-    "DEPENDENCY_FAILED": "АЛДЫҢҒЫ {task} ТАПСЫРМАСЫ ОРЫНДАЛМАДЫ",
-    "CAPABILITY_MISSING": "ҚАЖЕТТІ РЕСУРСТАР ЖОҚ",
-    "CONSTRAINT_VIOLATION": "БАСШЫ ШЕКТЕУІ БҰЗЫЛДЫ",
-    "RESOURCE_CONFLICT": "РЕСУРС ҚАЙШЫЛЫҒЫ",
-    "SITE_FLOODS_EARLIER": "ЖҰМЫС ОРНЫН ЕРТЕРЕК СУ БАСАДЫ · {from} → {to}",
-    "ACCESS_LOST_EARLIER": "ҚОЛЖЕТІМДІЛІК ЕРТЕРЕК ЖОҒАЛАДЫ · {from} → {to}",
-    "PROTECTED_ROAD_CLOSES_EARLIER": "ҚОРҒАЛАТЫН ЖОЛ ЕРТЕРЕК ЖАБЫЛАДЫ · {from} → {to}",
-    "DEADLINE_EARLIER": "ӘРЕКЕТ ТЕРЕЗЕСІ ЕРТЕРЕК ЖАБЫЛАДЫ · {from} → {to}",
-    "SITE_FLOODS_AT": "ЖҰМЫС ОРНЫН {at} СУ БАСАДЫ",
-    "ACCESS_LOST_AT": "ҚОЛЖЕТІМДІЛІК {at} ЖОҒАЛАДЫ",
-    "PROTECTED_ROAD_CLOSES_AT": "ҚОРҒАЛАТЫН ЖОЛ {at} ЖАБЫЛАДЫ",
-    "DEADLINE_AT": "ӘРЕКЕТ ТЕРЕЗЕСІ {at} ЖАБЫЛАДЫ",
-    "DETOUR": "{resource} АЙНАЛМА ЖОЛМЕН ЖҮРУГЕ МӘЖБҮР · +{extra_min} МИН",
-    "TASK_MISSES_WINDOW": "{task} ТАПСЫРМАСЫ ӘРЕКЕТ ТЕРЕЗЕСІНЕН ТЫС ҚАЛАДЫ",
-    "TASK_NO_ROUTE": "{task} ТАПСЫРМАСЫ: ЖАРАМДЫ БАҒЫТ ЖОҚ",
-    "TASK_LACKS_RESOURCES": "{task} ТАПСЫРМАСЫНА РЕСУРС ЖЕТПЕЙДІ",
-    "TASK_BLOCKED_BY_DEPENDENCY": "{task} ТАПСЫРМАСЫ ТӘУЕЛДІЛІККЕ БАЙЛАНЫСТЫ БҰҒАТТАЛДЫ",
-    "TASK_RESOURCE_CONFLICT": "{task} ТАПСЫРМАСЫ: РЕСУРС ҚАЙШЫЛЫҒЫ",
-    "TASK_VIOLATES_CONSTRAINT": "{task} ТАПСЫРМАСЫ БАСШЫ ШЕКТЕУІН БҰЗАДЫ",
-    "TASK_AT_RISK": "{task} ТАПСЫРМАСЫ ҚАУІПТЕ · ҚОР {slack_min} МИН",
-    "TASK_FAILS": "{task} ТАПСЫРМАСЫ ОРЫНДАЛМАЙДЫ",
+    "SCENARIO_CHANGED": "Су тасқыны сценарийі өзгерді: {from_member} → {to_member}",
+    "HIGHER_WATER_LEVEL": "Су болжамнан жоғары: {from_member} → {to_member}",
+    "EARLIER_PEAK": "Су тасқынының шыңы {minutes} мин ертерек",
+    "ROAD_CLOSURE_ADVANCED": "{road} {minutes} мин ертерек жабылады",
+    "ROAD_CLOSES_EARLIER": "{road} ертерек жабылады: {from} → {to}",
+    "ROAD_CLOSED_FIELD": "{road} жергілікті хабар бойынша жабық",
+    "ROAD_UNAVAILABLE_ASSUMED": "{road}: өтуге болмайды (болжам)",
+    "ROAD_CLOSED_AT": "{road}: жабылу уақыты {at}",
+    "RESOURCE_LOSES_ACCESS": "{resource} өте алмайды",
+    "RESOURCE_UNAVAILABLE": "Қолжетімсіз: {resource}",
+    "CREW_DELAYED": "{minutes} мин кешігу: {resource}",
+    "DEPENDENCY_FAILED": "Алдыңғы тапсырма орындалмады: {task}",
+    "CAPABILITY_MISSING": "Қажетті техника немесе адам жоқ",
+    "CONSTRAINT_VIOLATION": "Басшының шектеуі бұзылды",
+    "RESOURCE_CONFLICT": "Бір техника бір уақытта екі жерге қажет",
+    "SITE_FLOODS_EARLIER": "Жұмыс орнын су ертерек басады: {from} → {to}",
+    "ACCESS_LOST_EARLIER": "Жету жолы ертерек жабылады: {from} → {to}",
+    "PROTECTED_ROAD_CLOSES_EARLIER": "Қорғалатын жол ертерек жабылады: {from} → {to}",
+    "DEADLINE_EARLIER": "Соңғы мерзім ертерек келеді: {from} → {to}",
+    "SITE_FLOODS_AT": "Жұмыс орнын су басу уақыты: {at}",
+    "ACCESS_LOST_AT": "Жету жолының жабылу уақыты: {at}",
+    "PROTECTED_ROAD_CLOSES_AT": "Қорғалатын жолдың жабылу уақыты: {at}",
+    "DEADLINE_AT": "Соңғы мерзім: {at}",
+    "DETOUR": "Айналма жол: {resource} · +{extra_min} мин",
+    "TASK_MISSES_WINDOW": "«{task}» соңғы мерзімге үлгермейді",
+    "TASK_NO_ROUTE": "«{task}»: өтетін жол жоқ",
+    "TASK_LACKS_RESOURCES": "«{task}»: техника немесе адам жетпейді",
+    "TASK_BLOCKED_BY_DEPENDENCY": "«{task}» орындалмаған тапсырманы күтуде",
+    "TASK_RESOURCE_CONFLICT": "«{task}»: техника басқа жерде бос емес",
+    "TASK_VIOLATES_CONSTRAINT": "«{task}» басшының шектеуін бұзады",
+    "TASK_AT_RISK": "«{task}» қауіпте: қор {slack_min} мин",
+    "TASK_FAILS": "«{task}» орындалмайды",
     "beyondHorizon": "болжам көкжиегінен тыс"
   },
   "headline": {
-    "ROAD_CLOSES_EARLIER": "{road} жолы болжанғаннан ертерек қолжетімсіз болады деп күтілуде.",
-    "ROAD_CLOSED_FIELD": "{road} жолы далалық хабарлама бойынша жабылды.",
-    "ROAD_UNAVAILABLE_ASSUMED": "{road} жолы қолжетімсіз деп есептеледі.",
+    "ROAD_CLOSES_EARLIER": "«{road}» күтілгеннен ертерек жабылуы мүмкін.",
+    "ROAD_CLOSED_FIELD": "«{road}» жергілікті хабар бойынша жабық.",
+    "ROAD_UNAVAILABLE_ASSUMED": "«{road}» арқылы өтуге болмайды деп есептеледі.",
     "SITE_FLOODS_EARLIER": "Жұмыс орнын болжанғаннан ертерек су басады деп күтілуде.",
     "ACCESS_LOST_EARLIER": "Жұмыс орнына қолжетімділік болжанғаннан ертерек жоғалады деп күтілуде.",
-    "RESOURCE_UNAVAILABLE": "{resource} ресурсы қолжетімсіз.",
-    "CREW_DELAYED": "{resource} бригадасы кешігуде."
+    "RESOURCE_UNAVAILABLE": "Қолжетімсіз: {resource}.",
+    "CREW_DELAYED": "Кешігуде: {resource}."
   },
   "issues": {
     "NO_ROUTE": "Жарамды бағыт жоқ",
@@ -859,7 +859,7 @@
     },
     "outcome": {
       "PLAN_VALID": "ЖОСПАР ОРЫНДАЛАДЫ",
-      "PLAN_AT_RISK": "ЖОСПАР ҚАУІПТЕ",
+      "PLAN_AT_RISK": "ЖОСПАР ҮЛГЕРМЕУІ МҮМКІН",
       "NO_ACTIVE_PLAN": "ҚОЛДАНЫСТАҒЫ ЖОСПАР ЖОҚ"
     },
     "road": "Жол",
@@ -871,7 +871,7 @@
     "report": "Хабарлау",
     "pump": "Сорғы",
     "crewLbl": "Бригада",
-    "member": "Болжам ансамблінің мүшесі",
+    "member": "Болжам нұсқасы",
     "openPlan": "«Жоспар» бөлімінде ашу",
     "reported": "Қабылданды. Қайта есептеу: {outcome}",
     "trigger": {
@@ -1271,7 +1271,7 @@
     "unsupported_format": "Файл пішімі қолдау көрсетілмейді",
     "too_many_rows": "Жолдар тым көп",
     "import_not_in_preview": "Импорт расталып немесе тоқтатылып қойған",
-    "member_already_active": "Бұл ансамбль мүшесі қазірдің өзінде белсенді",
+    "member_already_active": "Бұл нұсқа қазір белсенді",
     "no_active_plan": "Қолданыстағы жоспар жоқ",
     "invalid_count": "Саны жарамсыз",
     "outside_area": "Орын операциялық аймақтан тыс",
@@ -1806,5 +1806,10 @@
     "SATELLITE": "Спутник",
     "OFFLINE": "Офлайн",
     "DEMO": "Демо"
+  },
+  "memberShort": {
+    "LOW": "күтілгеннен төмен",
+    "BASE": "күтілетін",
+    "HIGH": "ең ауыр ықтимал"
   }
 }

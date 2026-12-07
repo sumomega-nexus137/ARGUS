@@ -35,7 +35,7 @@ from app.realdata import common as C
 from app.realdata.install import pack_dir, status
 
 log = get_logger("argus.realdata.build")
-BUILDER_VERSION = 16
+BUILDER_VERSION = 17
 # unnamed OSM waterway types in crossing names (kk, ru, en)
 WATER_TYPE_LABEL = {"stream": ("бұлақ", "ручей", "stream"), "river": ("өзен", "река", "river"),
                     "canal": ("канал", "канал", "canal"), "ditch": ("арық", "канава", "ditch"),

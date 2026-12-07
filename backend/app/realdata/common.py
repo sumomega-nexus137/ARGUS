@@ -20,6 +20,8 @@ from pyproj import Transformer
 from shapely.geometry import LineString, Point, box, mapping
 from shapely.ops import linemerge, unary_union
 
+from app.realdata.texts import FACILITY_TYPE_LABEL, ROAD_CLASS_LABEL
+
 # Operational movement speeds by OSM class (km/h) for emergency vehicles in flood conditions.
 # ASSUMPTION (configurable): OSMnx imputes speeds from sparse maxspeed tags (e.g. 88 km/h on
 # unclassified streets), which is unrealistic for flood response; ARGUS caps them by class.
@@ -77,12 +79,33 @@ class Projector:
 
 
 # --------------------------------------------------------------------------------------------- roads
+def osm_way_refs(pack: Path) -> dict[str, str]:
+    """OSM way id → road number (``ref`` tag, e.g. KC-7) from the pack's OSMnx graph; {} when absent."""
+    p = pack / "processed" / "osm_drive.graphml"
+    if not p.exists():
+        return {}
+    import networkx as nx
+
+    out: dict[str, str] = {}
+    for _u, _v, d in nx.read_graphml(p).edges(data=True):
+        ref = clean_str(d.get("ref"))
+        if not ref:
+            continue
+        if ref.startswith("["):  # several ways merged by OSMnx: keep the first number
+            ref = ref.strip("[]").replace("'", "").split(",")[0].strip()
+        for w in str(d.get("osmid", "")).strip("[]").replace("'", "").split(","):
+            if w.strip():
+                out.setdefault(w.strip(), ref)
+    return out
+
+
 def build_roads(pack: Path, epsg: int, prefix: str = "") -> dict:
     """OSMnx directed edges → one undirected segment per (u, v, key), largest connected component.
 
     Emergency movement ignores one-way restrictions (documented assumption)."""
     proj = Projector(epsg)
     g = gpd.read_file(pack / "processed" / "argus_roads.geojson")
+    refs = osm_way_refs(pack)
     nodes_g = gpd.read_file(pack / "processed" / "argus_road_nodes.geojson")
     node_ll = {r.id: (float(r.geometry.x), float(r.geometry.y)) for r in nodes_g.itertuples()}
     seen: set[tuple] = set()
@@ -158,7 +181,7 @@ def build_roads(pack: Path, epsg: int, prefix: str = "") -> dict:
             "id": s["id"], "road_id": s["road_id"], "road_class": s["road_class"], "speed_kmh": round(s["speed_kmh"], 1),
             "u": short[s["u"]], "v": short[s["v"]], "length_m": round(s["length_m"], 1), "bridge_id": None,
             "embankment_m": 0.0, "osm_edge": s["osm_edge"], "osm_way": s["osm_way"],
-            "name_kk": label_kk, "name_ru": label_ru, "name_en": label_en, "name_original": nm, "source": "OpenStreetMap (ODbL)",
+            "osm_ref": refs.get(s["osm_way"].removeprefix("OSM-")), "name_kk": label_kk, "name_ru": label_ru, "name_en": label_en, "name_original": nm, "source": "OpenStreetMap (ODbL)",
         }})
     osm_to_seg = {}
     for s in segs:
@@ -289,18 +312,6 @@ def population_zones(pack: Path, buildings: gpd.GeoDataFrame, epsg: int, prefix:
 
 
 # ---------------------------------------------------------------------------------------- facilities
-ROAD_CLASS_LABEL = {  # OSM highway class → kk / ru / en label for unnamed ways
-    "motorway": ("Автомагистраль", "Автомагистраль", "Motorway"),
-    "trunk": ("Республикалық жол", "Магистральная дорога", "Trunk road"),
-    "primary": ("Негізгі жол", "Главная дорога", "Primary road"),
-    "secondary": ("Екінші деңгейлі жол", "Второстепенная дорога", "Secondary road"),
-    "tertiary": ("Жергілікті жол", "Местная дорога", "Tertiary road"),
-    "unclassified": ("Көше", "Улица", "Street"),
-    "residential": ("Тұрғын көше", "Жилая улица", "Residential street"),
-    "living_street": ("Тұрғын аймақ көшесі", "Жилая зона", "Living street"),
-    "service": ("Қызметтік жол", "Служебный проезд", "Service road"),
-    "other": ("Көше", "Улица", "Street"),
-}
 
 
 def build_facilities(pack: Path, sectors: list[dict], prefix: str = "") -> list[dict]:
@@ -308,15 +319,9 @@ def build_facilities(pack: Path, sectors: list[dict], prefix: str = "") -> list[
     g = g[g.geometry.notna()].copy()
     pts = [geom if geom.geom_type == "Point" else geom.representative_point() for geom in g.geometry]
     secs = sector_of([(p.x, p.y) for p in pts], sectors)
-    type_kk = {"HOSPITAL": "Аурухана", "CLINIC": "Емхана", "SCHOOL": "Мектеп", "KINDERGARTEN": "Балабақша",
-               "POLICE": "Полиция", "FIRE_STATION": "Өрт сөндіру бөлімі", "PHARMACY": "Дәріхана", "DOCTORS": "Дәрігерлік пункт",
-               "DENTIST": "Стоматология"}
-    type_ru = {"HOSPITAL": "Больница", "CLINIC": "Поликлиника", "SCHOOL": "Школа", "KINDERGARTEN": "Детский сад",
-               "POLICE": "Полиция", "FIRE_STATION": "Пожарная часть", "PHARMACY": "Аптека", "DOCTORS": "Врачебный пункт",
-               "DENTIST": "Стоматология"}
-    type_en = {"HOSPITAL": "Hospital", "CLINIC": "Clinic", "SCHOOL": "School", "KINDERGARTEN": "Kindergarten",
-               "POLICE": "Police", "FIRE_STATION": "Fire station", "PHARMACY": "Pharmacy", "DOCTORS": "Doctors' office",
-               "DENTIST": "Dentist"}
+    type_kk = {k: v[0] for k, v in FACILITY_TYPE_LABEL.items()}
+    type_ru = {k: v[1] for k, v in FACILITY_TYPE_LABEL.items()}
+    type_en = {k: v[2] for k, v in FACILITY_TYPE_LABEL.items()}
     out = []
     for i, (row, p, sec) in enumerate(zip(g.itertuples(), pts, secs, strict=True)):
         t = str(row.facility_type)

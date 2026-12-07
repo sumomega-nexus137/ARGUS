@@ -207,7 +207,7 @@
   },
   "health": {
     "PLAN_VALID": "ПЛАН ВЫПОЛНИМ",
-    "PLAN_AT_RISK": "ПЛАН ПОД УГРОЗОЙ",
+    "PLAN_AT_RISK": "ПЛАН МОЖЕТ НЕ УСПЕТЬ",
     "NO_ACTIVE_PLAN": "НЕТ АКТИВНОГО ПЛАНА"
   },
   "origin": {
@@ -297,7 +297,7 @@
       "OBSERVED_STAGE": "Наблюдённый уровень {stage} см",
       "FORECAST_PEAK": "Прогнозный пик {stage} см",
       "PLAN_AT_RISK": "План {plan} под угрозой",
-      "WINDOW_CLOSING": "Задача {task}: окно закроется через {minutes} мин"
+      "WINDOW_CLOSING": "«{task}»: до крайнего срока {minutes} мин"
     },
     "archetype": {
       "RIVERINE_FLOODPLAIN": "Речная пойма · объект исторической валидации",
@@ -395,9 +395,9 @@
   "scenario": {
     "title": "Сценарий",
     "version": "Версия",
-    "member": "Член ансамбля",
-    "members": "Члены ансамбля",
-    "selection": "Выбор члена ансамбля",
+    "member": "Вариант сценария",
+    "members": "Варианты сценария",
+    "selection": "Выбор варианта сценария",
     "method": {
       "ISSUANCE_DEFAULT": "Медианный член на момент выпуска прогноза",
       "OBSERVATION_CONDITIONING": "Согласован с приоритетными наблюдениями",
@@ -409,7 +409,7 @@
     "provider": "Поставщик",
     "referenceTime": "Опорное время",
     "created": "Создан",
-    "selectMember": "Выбрать член ансамбля",
+    "selectMember": "Выбрать вариант",
     "selectNote": "Обоснование",
     "manualLock": "Закрепить ручной выбор",
     "conditionNow": "Пересогласовать по наблюдениям",
@@ -434,18 +434,18 @@
     "hindsight": "зафиксировано после времени учений",
     "officialDatumNote": "Официальные публичные сводки (gov.kz). Нуль местного поста и точное время не установлены — показаны списком, не сопоставляются с прокси уровня сценария и не используются для подбора сценария.",
     "memberLabel": {
-      "LOW": "LOW — член чувствительности",
-      "BASE": "BASE — калиброванный член",
-      "HIGH": "HIGH — стресс-член"
+      "LOW": "Ниже ожидаемого (LOW) — вариант чувствительности",
+      "BASE": "Ожидаемый (BASE) — откалиброванный вариант",
+      "HIGH": "Худший разумный (HIGH) — стресс-вариант"
     },
     "providerKind": {
       "raster_manifest": "Предрасчитанные растры глубин из пакета реальных данных (гибрид: рельефная восприимчивость + прокси уровня)",
       "synthetic_stage_hand": "Статическое приближение «уровень–HAND» (МОДЕЛИРОВАНИЕ)"
     },
     "memberLabelSim": {
-      "LOW": "LOW — учения (низкий)",
-      "BASE": "BASE — учения (базовый)",
-      "HIGH": "HIGH — учения (высокий)"
+      "LOW": "Ниже ожидаемого (LOW) — учения",
+      "BASE": "Ожидаемый (BASE) — учения",
+      "HIGH": "Худший разумный (HIGH) — учения"
     }
   },
   "impact": {
@@ -493,7 +493,7 @@
   "windows": {
     "title": "Окна действий",
     "nextDecision": "БЛИЖАЙШЕЕ КРИТИЧЕСКОЕ РЕШЕНИЕ",
-    "nextDecisionTask": "Задача {task} — выезд не позднее {time}",
+    "nextDecisionTask": "«{task}» — выезд не позднее {time}",
     "noPending": "В пределах прогнозного горизонта нет ожидающих решений",
     "roads": "Обратный отсчёт до закрытия дорог",
     "sectors": "Доступ к секторам",
@@ -641,8 +641,8 @@
     "sector": "Сектор",
     "availableOf": "Доступно: {type}",
     "why": "ПОЧЕМУ?",
-    "exerciseHigh": "УЧЕНИЯ: СЦЕНАРИЙ HIGH",
-    "exerciseBase": "ВЕРНУТЬ УЧЕНИЯ К BASE"
+    "exerciseHigh": "УЧЕНИЯ: ВОДА ВЫШЕ ПРОГНОЗА",
+    "exerciseBase": "ВЕРНУТЬ ОЖИДАЕМЫЙ ВАРИАНТ"
   },
   "policy": {
     "LIFE_SAFETY": "Безопасность людей",
@@ -652,8 +652,8 @@
   },
   "stress": {
     "title": "Стресс-тест",
-    "robustness": "Устойчивость",
-    "robustnessValue": "Выполним в {feasible} из {total} оценённых сценариев",
+    "robustness": "Надёжность плана",
+    "robustnessValue": "План успевает в {feasible} из {total} проверок",
     "scenario": "Возмущение",
     "result": "Результат",
     "failed": "Невыполнимые задачи",
@@ -675,11 +675,11 @@
     "infeasible": "Невыполним",
     "notRun": "Стресс-тест ещё не выполнялся",
     "matrix": "Матрица «возмущение × задача»",
-    "notProbability": "Устойчивость — это доля оценённых сценариев, а не вероятность успеха.",
+    "notProbability": "Надёжность — доля проверок, в которых план успевает; это не вероятность успеха.",
     "duration": "{n} сценариев за {s} с",
     "outdated": "Данные изменились после этого стресс-теста — запустите его снова.",
     "baseline": "Текущие условия",
-    "member": "Член ансамбля {member}",
+    "member": "Вариант: {member}",
     "mostCritical": "Самая уязвимая задача",
     "computed": "Рассчитано",
     "atRiskN": "{n} под риском",
@@ -703,7 +703,7 @@
     "minSlack": "Мин. резерв",
     "pumps": "Насосы",
     "crews": "Бригады",
-    "robustness": "Устойчивость",
+    "robustness": "Надёжность плана",
     "excluded": "Не запланировано",
     "excludedReason": {
       "WINDOW_ALREADY_MISSED": "окно уже упущено",
@@ -724,7 +724,7 @@
     "threatened": "Объекты под угрозой: {list}",
     "resourceExplain": "{crew} соответствует требованиям ({types}); техника {vehicle}",
     "alternativeCrew": "{crew} ({subtype}) может прибыть к {time}",
-    "busyWith": "назначена на {task}",
+    "busyWith": "назначена на «{task}»",
     "noAlternative": "Другой подходящей бригады нет",
     "nowExplain": "Окно закрывается в {deadline} ({reason}); последний безопасный выезд {latest}.",
     "roadClosesAt": "{road}: ожидаемое закрытие в {time}",
@@ -766,48 +766,48 @@
     "notRun": "Анализ дефицита ресурсов ещё не выполнен"
   },
   "causal": {
-    "SCENARIO_CHANGED": "СЦЕНАРИЙ ПАВОДКА ИЗМЕНИЛСЯ · {from_member} → {to_member}",
-    "HIGHER_WATER_LEVEL": "УРОВЕНЬ ВОДЫ ВЫШЕ · {from_member} → {to_member}",
-    "EARLIER_PEAK": "ПИК ПАВОДКА НА {minutes} МИН РАНЬШЕ",
-    "ROAD_CLOSURE_ADVANCED": "ДОРОГА {road} ЗАКРЫВАЕТСЯ НА {minutes} МИН РАНЬШЕ",
-    "ROAD_CLOSES_EARLIER": "ДОРОГА {road} ЗАКРЫВАЕТСЯ РАНЬШЕ · {from} → {to}",
-    "ROAD_CLOSED_FIELD": "ДОРОГА {road} ЗАКРЫТА ПО ПОЛЕВОМУ ДОНЕСЕНИЮ",
-    "ROAD_UNAVAILABLE_ASSUMED": "ДОРОГА {road} НЕДОСТУПНА (допущение)",
-    "ROAD_CLOSED_AT": "ДОРОГА {road} ЗАКРЫТА В {at}",
-    "RESOURCE_LOSES_ACCESS": "{resource} ТЕРЯЕТ ДОСТУП",
-    "RESOURCE_UNAVAILABLE": "{resource} НЕДОСТУПЕН",
-    "CREW_DELAYED": "БРИГАДА {resource} ЗАДЕРЖИВАЕТСЯ НА {minutes} МИН",
-    "DEPENDENCY_FAILED": "ПРЕДШЕСТВУЮЩАЯ ЗАДАЧА {task} НЕ ВЫПОЛНЕНА",
-    "CAPABILITY_MISSING": "НЕТ ТРЕБУЕМЫХ РЕСУРСОВ",
-    "CONSTRAINT_VIOLATION": "НАРУШЕНО ОГРАНИЧЕНИЕ РУКОВОДИТЕЛЯ",
-    "RESOURCE_CONFLICT": "КОНФЛИКТ РЕСУРСОВ",
-    "SITE_FLOODS_EARLIER": "МЕСТО РАБОТ ЗАТОПИТ РАНЬШЕ · {from} → {to}",
-    "ACCESS_LOST_EARLIER": "ДОСТУП БУДЕТ ПОТЕРЯН РАНЬШЕ · {from} → {to}",
-    "PROTECTED_ROAD_CLOSES_EARLIER": "ЗАЩИЩАЕМАЯ ДОРОГА ЗАКРОЕТСЯ РАНЬШЕ · {from} → {to}",
-    "DEADLINE_EARLIER": "ОКНО ДЕЙСТВИЙ ЗАКРОЕТСЯ РАНЬШЕ · {from} → {to}",
-    "SITE_FLOODS_AT": "МЕСТО РАБОТ ЗАТОПИТ В {at}",
-    "ACCESS_LOST_AT": "ДОСТУП БУДЕТ ПОТЕРЯН В {at}",
-    "PROTECTED_ROAD_CLOSES_AT": "ЗАЩИЩАЕМАЯ ДОРОГА ЗАКРОЕТСЯ В {at}",
-    "DEADLINE_AT": "ОКНО ДЕЙСТВИЙ ЗАКРОЕТСЯ В {at}",
-    "DETOUR": "{resource} ВЫНУЖДЕНА ЕХАТЬ В ОБЪЕЗД · +{extra_min} МИН",
-    "TASK_MISSES_WINDOW": "ЗАДАЧА {task} ВЫХОДИТ ЗА ОКНО ДЕЙСТВИЙ",
-    "TASK_NO_ROUTE": "ЗАДАЧА {task}: НЕТ ДОПУСТИМОГО МАРШРУТА",
-    "TASK_LACKS_RESOURCES": "ЗАДАЧЕ {task} НЕ ХВАТАЕТ РЕСУРСОВ",
-    "TASK_BLOCKED_BY_DEPENDENCY": "ЗАДАЧА {task} ЗАБЛОКИРОВАНА ЗАВИСИМОСТЬЮ",
-    "TASK_RESOURCE_CONFLICT": "ЗАДАЧА {task}: КОНФЛИКТ РЕСУРСОВ",
-    "TASK_VIOLATES_CONSTRAINT": "ЗАДАЧА {task} НАРУШАЕТ ОГРАНИЧЕНИЕ РУКОВОДИТЕЛЯ",
-    "TASK_AT_RISK": "ЗАДАЧА {task} ПОД УГРОЗОЙ · РЕЗЕРВ {slack_min} МИН",
-    "TASK_FAILS": "ЗАДАЧА {task} НЕВЫПОЛНИМА",
+    "SCENARIO_CHANGED": "Сценарий паводка изменился: {from_member} → {to_member}",
+    "HIGHER_WATER_LEVEL": "Вода выше прогноза: {from_member} → {to_member}",
+    "EARLIER_PEAK": "Пик паводка на {minutes} мин раньше",
+    "ROAD_CLOSURE_ADVANCED": "{road} закроется на {minutes} мин раньше",
+    "ROAD_CLOSES_EARLIER": "{road} закроется раньше: {from} → {to}",
+    "ROAD_CLOSED_FIELD": "{road} закрыта по донесению с места",
+    "ROAD_UNAVAILABLE_ASSUMED": "{road}: проезда нет (допущение)",
+    "ROAD_CLOSED_AT": "{road}: закрыта в {at}",
+    "RESOURCE_LOSES_ACCESS": "{resource}: нет проезда",
+    "RESOURCE_UNAVAILABLE": "Недоступно: {resource}",
+    "CREW_DELAYED": "Задержка {minutes} мин: {resource}",
+    "DEPENDENCY_FAILED": "Не выполнена предыдущая задача: {task}",
+    "CAPABILITY_MISSING": "Нет нужной техники или людей",
+    "CONSTRAINT_VIOLATION": "Нарушено ограничение руководителя",
+    "RESOURCE_CONFLICT": "Одна и та же техника нужна в двух местах сразу",
+    "SITE_FLOODS_EARLIER": "Место работ затопит раньше: {from} → {to}",
+    "ACCESS_LOST_EARLIER": "Подъезд пропадёт раньше: {from} → {to}",
+    "PROTECTED_ROAD_CLOSES_EARLIER": "Защищаемая дорога закроется раньше: {from} → {to}",
+    "DEADLINE_EARLIER": "Крайний срок наступит раньше: {from} → {to}",
+    "SITE_FLOODS_AT": "Место работ затопит в {at}",
+    "ACCESS_LOST_AT": "Подъезд пропадёт в {at}",
+    "PROTECTED_ROAD_CLOSES_AT": "Защищаемая дорога закроется в {at}",
+    "DEADLINE_AT": "Крайний срок: {at}",
+    "DETOUR": "Объезд: {resource} · +{extra_min} мин",
+    "TASK_MISSES_WINDOW": "«{task}» не успевает к крайнему сроку",
+    "TASK_NO_ROUTE": "«{task}»: нет проезда",
+    "TASK_LACKS_RESOURCES": "«{task}»: не хватает техники или людей",
+    "TASK_BLOCKED_BY_DEPENDENCY": "«{task}» ждёт невыполненную задачу",
+    "TASK_RESOURCE_CONFLICT": "«{task}»: техника занята в другом месте",
+    "TASK_VIOLATES_CONSTRAINT": "«{task}» нарушает ограничение руководителя",
+    "TASK_AT_RISK": "«{task}» под угрозой: запас {slack_min} мин",
+    "TASK_FAILS": "«{task}» невыполнима",
     "beyondHorizon": "за горизонтом прогноза"
   },
   "headline": {
-    "ROAD_CLOSES_EARLIER": "Ожидается, что дорога {road} станет недоступной раньше, чем предполагалось.",
-    "ROAD_CLOSED_FIELD": "Дорога {road} закрыта по полевому донесению.",
-    "ROAD_UNAVAILABLE_ASSUMED": "Дорога {road} считается недоступной.",
+    "ROAD_CLOSES_EARLIER": "«{road}», по прогнозу, станет непроезжей раньше, чем предполагалось.",
+    "ROAD_CLOSED_FIELD": "«{road}» закрыта по донесению с места.",
+    "ROAD_UNAVAILABLE_ASSUMED": "«{road}» считается непроезжей.",
     "SITE_FLOODS_EARLIER": "Место работ, по прогнозу, будет затоплено раньше, чем предполагалось.",
     "ACCESS_LOST_EARLIER": "Доступ к месту работ, по прогнозу, будет потерян раньше, чем предполагалось.",
-    "RESOURCE_UNAVAILABLE": "Ресурс {resource} недоступен.",
-    "CREW_DELAYED": "Бригада {resource} задерживается."
+    "RESOURCE_UNAVAILABLE": "Недоступно: {resource}.",
+    "CREW_DELAYED": "Задерживается: {resource}."
   },
   "issues": {
     "NO_ROUTE": "Нет допустимого маршрута",
@@ -859,7 +859,7 @@
     },
     "outcome": {
       "PLAN_VALID": "ПЛАН ВЫПОЛНИМ",
-      "PLAN_AT_RISK": "ПЛАН ПОД УГРОЗОЙ",
+      "PLAN_AT_RISK": "ПЛАН МОЖЕТ НЕ УСПЕТЬ",
       "NO_ACTIVE_PLAN": "НЕТ ДЕЙСТВУЮЩЕГО ПЛАНА"
     },
     "road": "Дорога",
@@ -871,7 +871,7 @@
     "report": "Сообщить",
     "pump": "Насос",
     "crewLbl": "Бригада",
-    "member": "Член ансамбля прогноза",
+    "member": "Вариант прогноза",
     "openPlan": "Открыть в «План»",
     "reported": "Принято. Пересчёт: {outcome}",
     "trigger": {
@@ -1271,7 +1271,7 @@
     "unsupported_format": "Неподдерживаемый формат файла",
     "too_many_rows": "Слишком много строк",
     "import_not_in_preview": "Импорт уже подтверждён или отменён",
-    "member_already_active": "Этот член ансамбля уже активен",
+    "member_already_active": "Этот вариант уже активен",
     "no_active_plan": "Нет действующего плана",
     "invalid_count": "Недопустимое количество",
     "outside_area": "Место находится вне операционного района",
@@ -1806,5 +1806,10 @@
     "SATELLITE": "Спутник",
     "OFFLINE": "Офлайн",
     "DEMO": "Демо"
+  },
+  "memberShort": {
+    "LOW": "ниже ожидаемого",
+    "BASE": "ожидаемый",
+    "HIGH": "худший разумный"
   }
 }

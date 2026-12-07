@@ -8,7 +8,7 @@ import { useTranslations } from "use-intl";
 import { useAreaCtx, type PointOverlay } from "@/components/area/AreaContext";
 import { WindowGantt } from "@/components/charts/WindowGantt";
 import { ScreenHeader } from "@/components/common/ScreenHeader";
-import { Badge, InlineNote, Loading, Panel, StatusBadge } from "@/components/ui/primitives";
+import { Badge, Code, InlineNote, Loading, Panel, StatusBadge } from "@/components/ui/primitives";
 import { countdown, num, pickName } from "@/lib/format";
 import { useLocale } from "@/lib/i18n";
 import { TONE_TEXT, toneOf } from "@/lib/status";
@@ -20,7 +20,7 @@ function Countdown({ minutes, tone }: { minutes: number | null; tone: string }) 
 
 export default function WindowsPage() {
   const ctx = useAreaCtx();
-  const { areaId, access, fmt, setOverlays, clearOverlays, accessTl, layers } = ctx;
+  const { areaId, access, fmt, setOverlays, clearOverlays, accessTl, layers, human } = ctx;
   const tw = useTranslations("windows");
   const tr = useTranslations("road");
   const tf = useTranslations("facilityType");
@@ -54,13 +54,13 @@ export default function WindowsPage() {
       if (!site || x.latest_departure === null) return;
       if (sel && sel !== x.code) return;
       const late = x.planned_departure !== null && x.planned_departure > x.latest_departure;
-      pts.push({ id: `task-${x.code}`, lon: site.lon, lat: site.lat, label: `${x.code} ${countdown(x.slack_to_latest_min)}`, sub: sel === x.code ? tw("latestStart") : undefined,
+      pts.push({ id: `task-${x.code}`, lon: site.lon, lat: site.lat, label: countdown(x.slack_to_latest_min), sub: sel === x.code ? `${tw("latestStart")} · ${human.task(x.code)}` : human.task(x.code),
         tone: late ? "crit" : (toneOf(x.window_status || "SAFE") as PointOverlay["tone"]) });
     });
     const task = access.tasks.find((x) => x.code === sel);
     const routeSegs = task ? access.roads.filter((r) => task.latest_route_roads.includes(r.road_id)).flatMap((r) => r.segments.map((s) => s.segment_id)) : [];
     setOverlays({ points: pts, highlightSegments: routeSegs, routes: [] });
-  }, [access, sel, names, sectorCentroids, setOverlays, tw, locale]);
+  }, [access, sel, names, sectorCentroids, setOverlays, tw, locale, human]);
 
   if (!access) return <div className="p-3"><ScreenHeader screen="windows" /><Loading /></div>;
   const nd = access.next_critical_decision;
@@ -75,8 +75,8 @@ export default function WindowsPage() {
           <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
             <div className={clsx("tabular font-mono text-5xl font-black leading-none", nd.minutes <= 45 ? "text-crit animate-pulse-soft" : "text-warn")}>{countdown(nd.minutes)}</div>
             <div className="text-right">
-              <div className="text-sm font-bold">{tw("nextDecisionTask", { task: nd.task, time: fmt(nd.latest_departure) })}</div>
-              {ndTask && <div className="text-xs text-ink-2">{names.action(ndTask.template_id)} · {names.site(ndTask.site_id)}{ndTask.crew ? ` · ${ndTask.crew}` : ""}</div>}
+              <div className="text-sm font-bold">{tw("nextDecisionTask", { task: human.task(nd.task), time: fmt(nd.latest_departure) })}</div>
+              {ndTask && <div className="text-xs text-ink-2">{names.site(ndTask.site_id)}{ndTask.crew ? ` · ${human.resource(ndTask.crew)}` : ""}</div>}
             </div>
           </div>
         ) : <div className="mt-1 text-sm text-ok">{tw("noPending")}</div>}
@@ -87,12 +87,12 @@ export default function WindowsPage() {
           {access.tasks.map((x) => (
             <button key={x.code} onClick={() => setSel(sel === x.code ? null : x.code)}
               className={clsx("grid w-full grid-cols-[46px_1fr_auto] items-center gap-2 rounded-[7px] border px-2 py-1.5 text-left", sel === x.code ? "border-accent/60 bg-accent/10" : "border-line bg-panel-2 hover:border-line-2")}>
-              <span className="font-mono text-sm font-bold">{x.code}</span>
+              <Code className="justify-self-start text-[10.5px] font-bold text-ink-2">{x.code}</Code>
               <span className="min-w-0">
                 <span className="block truncate text-xs font-semibold">{names.action(x.template_id)} · {names.site(x.site_id)}</span>
                 <span className="block truncate text-[11px] text-muted">
-                  {x.crew ?? "—"} · {tw("planned")} {fmt(x.planned_departure)} · {tw("latest")} {fmt(x.latest_departure)} · {tw("deadline")} {fmt(x.deadline)} ({tw(`reason.${x.deadline_reason}`)})
-                  {x.latest_route_roads.length > 0 && ` · ${tw("viaRoads", { roads: x.latest_route_roads.slice(0, 4).join("→") })}`}
+                  {x.crew ? human.resource(x.crew) : "—"} · {tw("planned")} {fmt(x.planned_departure)} · {tw("latest")} {fmt(x.latest_departure)} · {tw("deadline")} {fmt(x.deadline)} ({tw(`reason.${x.deadline_reason}`)})
+                  {x.latest_route_roads.length > 0 && ` · ${tw("viaRoads", { roads: x.latest_route_roads.slice(0, 4).map(human.road).join(" → ") })}`}
                 </span>
               </span>
               <span className="text-right">
@@ -117,11 +117,11 @@ export default function WindowsPage() {
         <div className="grid grid-cols-2 gap-1.5">
           {roads.map((r) => (
             <div key={r.road_id} className={clsx("rounded-[7px] border px-2 py-1.5", r.state === "CLOSED" ? "border-crit/50 bg-crit/10" : "border-warn/40 bg-warn/5")}>
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-sm font-bold">{r.road_id}</span>
+              <div className="flex items-start justify-between gap-1">
+                <span className="min-w-0 text-[12px] font-semibold leading-tight">{human.ready ? human.road(r.road_id) : pickName(r.names, locale)}</span>
                 <StatusBadge ns="road" code={r.state} />
               </div>
-              <div className="truncate text-[10.5px] text-muted">{pickName(r.names, locale)}</div>
+              <Code>{r.road_id}</Code>
               {r.closes_in_min !== null && (
                 <div className="mt-0.5 flex items-baseline justify-between"><span className="text-[9.5px] font-bold uppercase tracking-wider text-muted">{tw("closesIn")}</span><Countdown minutes={r.closes_in_min} tone={r.closes_in_min < 60 ? "CRITICAL" : "WARNING"} /></div>
               )}

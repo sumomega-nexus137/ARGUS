@@ -5,7 +5,8 @@ import { Plus, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslations } from "use-intl";
 
-import { Badge, Button, inputCls, StatusBadge } from "@/components/ui/primitives";
+import { useAreaCtx } from "@/components/area/AreaContext";
+import { Badge, Button, Code, inputCls, StatusBadge } from "@/components/ui/primitives";
 import { countdown, hhmm } from "@/lib/format";
 import type { PlanTaskRow, PlanVersion, TaskResult } from "@/lib/types";
 import { useNames } from "@/lib/useNames";
@@ -36,6 +37,7 @@ export function TaskTable({ areaId, version, evalTasks, fmt, utcOffset, referenc
   const ti = useTranslations("issues");
   const tc = useTranslations("common");
   const names = useNames(areaId);
+  const { human } = useAreaCtx();
   const byCode = new Map(evalTasks.map((x) => [x.code, x]));
   const [edit, setEdit] = useState<EditTask[] | null>(null);
 
@@ -116,9 +118,9 @@ export function TaskTable({ areaId, version, evalTasks, fmt, utcOffset, referenc
               return (
                 <tr key={r.id} onClick={() => onSelect(selected === r.code ? null : r.code)}
                   className={clsx("cursor-pointer border-t border-line/60 align-top", selected === r.code ? "bg-accent/10" : "hover:bg-panel-2", ev?.status === "INFEASIBLE" && "bg-crit/5")}>
-                  <td className="py-1.5 font-mono font-bold">{r.code}</td>
+                  <td className="py-1.5"><Code className="text-[10.5px] font-bold text-ink-2">{r.code}</Code></td>
                   <td className="max-w-[200px]"><div className="truncate font-semibold">{names.action(r.template_id)}</div><div className="truncate text-[10.5px] text-muted">{names.site(r.site_id)}</div></td>
-                  <td className="font-mono text-[10.5px] text-ink-2">{r.resource_ids.join(" ")}</td>
+                  <td className="max-w-[180px] text-[10.5px] leading-snug text-ink-2">{r.resource_ids.map((id) => <div key={id} className="truncate" title={id}>{human.resource(id)}</div>)}</td>
                   <td className={clsx("tabular", late && "font-bold text-crit")}>{r.planned_departure ? hhmm(r.planned_departure, utcOffset) : "—"}</td>
                   <td className="tabular">{fmt(ev?.arrival)}</td>
                   <td className="tabular">{fmt(ev?.end)}</td>

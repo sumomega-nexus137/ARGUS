@@ -14,6 +14,7 @@ import { WelcomeCard } from "@/components/help/WelcomeCard";
 import { Badge, ErrorState, Loading, Metric, Panel, StatusBadge } from "@/components/ui/primitives";
 import { ageLabel, countdown, num, pickName, relHHMM } from "@/lib/format";
 import { useLocale } from "@/lib/i18n";
+import { useHuman } from "@/lib/names";
 import { useAreas } from "@/lib/queries";
 import { toneOf } from "@/lib/status";
 import type { AreaOverview } from "@/lib/types";
@@ -29,6 +30,7 @@ function AreaCard({ a }: { a: AreaOverview }) {
   const tm = useTranslations("mode");
   const tu = useTranslations("units");
   const { locale } = useLocale();
+  const human = useHuman(a.id);
   // forecast from the scenario's stage station; latest observation from any gauge (official gauges may use other datums)
   const g = a.gauges.find((x) => x.scenario_station) || a.gauges[0];
   const obsG = [...a.gauges].filter((x) => x.stage_cm !== null).sort((x, y) => (y.observed_at || "").localeCompare(x.observed_at || ""))[0];
@@ -50,7 +52,7 @@ function AreaCard({ a }: { a: AreaOverview }) {
             {a.reasons.map((r, i) => (
               <li key={i} className="flex items-center gap-1.5">
                 <span aria-hidden className="h-1 w-1 rounded-full bg-ink-2" />
-                {t(`reasons.${r.type}`, { ...r.params, stage: num(r.params.stage_cm as number, 0, locale) } as Record<string, string | number>)}
+                {t(`reasons.${r.type}`, { ...human.params(r.params), stage: num(r.params.stage_cm as number, 0, locale) })}
               </li>
             ))}
           </ul>
@@ -82,11 +84,11 @@ function AreaCard({ a }: { a: AreaOverview }) {
           {a.plan && (
             <>
               <div className="text-sm font-semibold">{a.plan.plan_name} · v{a.plan.version}</div>
-              {a.plan.headline && <p className="mt-1 text-[12px] text-crit">{th(a.plan.headline.type, a.plan.headline.params as Record<string, string>)}</p>}
+              {a.plan.headline && <p className="mt-1 text-[12px] text-crit">{th(a.plan.headline.type, human.params(a.plan.headline.params))}</p>}
               {nd && (
                 <div className="mt-2 flex items-baseline justify-between border-t border-line pt-2">
                   <span className="text-[10.5px] uppercase tracking-wider text-muted">{t("nextDecision")}</span>
-                  <span className={clsx("tabular text-lg font-bold", nd.minutes <= 45 ? "text-crit" : "text-warn")}>{countdown(nd.minutes)} <span className="text-xs font-normal text-ink-2">· {nd.task}</span></span>
+                  <span className={clsx("tabular text-lg font-bold", nd.minutes <= 45 ? "text-crit" : "text-warn")}>{countdown(nd.minutes)} <span className="text-xs font-normal text-ink-2">· {human.task(nd.task)}</span></span>
                 </div>
               )}
             </>

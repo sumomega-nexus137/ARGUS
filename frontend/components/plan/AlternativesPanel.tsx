@@ -5,10 +5,11 @@ import { Check, Cpu, Scale, X } from "lucide-react";
 import { Fragment } from "react";
 import { useTranslations } from "use-intl";
 
-import { Badge, Button, InlineNote, inputCls, Metric, StatusBadge } from "@/components/ui/primitives";
+import { Badge, Button, Code, InlineNote, inputCls, Metric, StatusBadge } from "@/components/ui/primitives";
 import { countdown, num } from "@/lib/format";
 import { useLocale } from "@/lib/i18n";
 import type { Alternative, OptimizationResult, ResourceRow } from "@/lib/types";
+import { useAreaCtx } from "@/components/area/AreaContext";
 import { useNames } from "@/lib/useNames";
 
 import { WhyTask } from "./WhyTask";
@@ -118,7 +119,7 @@ export function AlternativesView({ run, areaId, fmt, selected, onSelect, selecte
                 <div className="text-[11px]">
                   <span className="font-semibold text-muted">{to("excluded")}: </span>
                   {alt.excluded_candidates.map((e) => (
-                    <span key={e.code} className="mr-2"><span className="font-mono font-bold">{e.code}</span> <span className="text-muted">({to.has(`excludedReason.${e.reason}`) ? to(`excludedReason.${e.reason}`) : e.reason}; {to("value")} {num(e.value, 1, locale)})</span></span>
+                    <span key={e.code} className="mr-2"><Code>{e.code}</Code> <span className="text-muted">({to.has(`excludedReason.${e.reason}`) ? to(`excludedReason.${e.reason}`) : e.reason}; {to("value")} {num(e.value, 1, locale)})</span></span>
                   ))}
                 </div>
               )}
@@ -182,6 +183,7 @@ function AltTasks({ alt, areaId, fmt, selectedTask, onSelectTask, facilityName, 
   const tp = useTranslations("plan");
   const to = useTranslations("optimizer");
   const names = useNames(areaId);
+  const { human } = useAreaCtx();
   const evalBy = new Map(alt.evaluation.tasks.map((t) => [t.code, t]));
   const changed = new Set([...alt.diff_vs_human.added, ...alt.diff_vs_human.reassigned.map((r) => r.task), ...alt.diff_vs_human.retimed.map((r) => r.task)]);
   return (
@@ -197,9 +199,9 @@ function AltTasks({ alt, areaId, fmt, selectedTask, onSelectTask, facilityName, 
             return (
               <Fragment key={t.code}>
                 <tr onClick={() => onSelectTask(open ? null : t.code)} className={clsx("cursor-pointer border-t border-line/60 align-top", open ? "bg-accent/10" : "hover:bg-panel-2")}>
-                  <td className="py-1.5 font-mono font-bold">{t.code}{changed.has(t.code) && <span className="ml-0.5 text-accent" title={to("diff")}>•</span>}</td>
+                  <td className="py-1.5"><Code className="text-[10.5px] font-bold text-ink-2">{t.code}</Code>{changed.has(t.code) && <span className="ml-0.5 text-accent" title={to("diff")}>•</span>}</td>
                   <td className="max-w-[210px]"><div className="truncate font-semibold">{names.action(t.template_id)}</div><div className="truncate text-[10.5px] text-muted">{names.site(t.site_id)}</div></td>
-                  <td className="font-mono text-[10.5px] text-ink-2">{[t.crew, t.vehicle, ...t.pumps, ...t.equipment].filter(Boolean).join(" ")}</td>
+                  <td className="max-w-[200px] text-[10.5px] leading-snug text-ink-2">{([t.crew, t.vehicle, ...t.pumps, ...t.equipment].filter(Boolean) as string[]).map((id) => <div key={id} className="truncate" title={id}>{human.resource(id)}</div>)}</td>
                   <td className="tabular font-semibold">{fmt(t.departure)}</td>
                   <td className="tabular">{fmt(t.end)}</td>
                   <td className="tabular">{fmt(t.deadline)}</td>

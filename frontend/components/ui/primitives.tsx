@@ -87,6 +87,11 @@ export function Button({ variant = "default", size = "md", busy, icon: Icon, chi
   );
 }
 
+/** Engine code (T1, R12, P03…) shown next to a human name — secondary, for cross-reference only. */
+export function Code({ children, className }: { children: ReactNode; className?: string }) {
+  return <span className={clsx("rounded-[4px] bg-line/70 px-1 py-[1px] font-mono text-[10px] font-medium text-muted", className)}>{children}</span>;
+}
+
 export function Metric({ label, value, sub, tone, big }: { label: ReactNode; value: ReactNode; sub?: ReactNode; tone?: Tone; big?: boolean }) {
   return (
     <div className="min-w-0">

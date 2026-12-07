@@ -28,7 +28,7 @@ export function Timeline() {
   const tt = useTranslations("timeline");
   const errText = useErrorText();
   const [clockErr, setClockErr] = useState<string | null>(null);
-  const { areaId, scenario, t, nowMin, fmt, accessTl, access, area } = useAreaCtx();
+  const { areaId, scenario, t, nowMin, fmt, accessTl, access, area, human } = useAreaCtx();
   const setCursor = useUi((s) => s.setCursor);
   const playing = useUi((s) => s.playing);
   const setPlaying = useUi((s) => s.setPlaying);
@@ -166,12 +166,12 @@ export function Timeline() {
           </div>
         ))}
         {closures.map(([road, m]) => (
-          <div key={road} title={tt("roadClosure", { road })} className="absolute top-1 -translate-x-1/2" style={{ left: pos(m) }}>
+          <div key={road} title={tt("roadClosure", { road: human.road(road) })} className="absolute top-1 -translate-x-1/2" style={{ left: pos(m) }}>
             <div className="h-0 w-0 border-x-[4px] border-t-[6px] border-x-transparent border-t-crit" />
           </div>
         ))}
         {decisions.map((d) => (
-          <div key={d.code} title={`${d.code} ${fmt(d.latest_departure)}`} className="absolute top-2.5 h-3 w-[2px] -translate-x-1/2 bg-warn" style={{ left: pos(d.latest_departure as number) }} />
+          <div key={d.code} title={`${human.task(d.code)} · ${fmt(d.latest_departure)}`} className="absolute top-2.5 h-3 w-[2px] -translate-x-1/2 bg-warn" style={{ left: pos(d.latest_departure as number) }} />
         ))}
         <div className="absolute top-0 h-7 w-[2px] -translate-x-1/2 bg-ink" style={{ left: pos(nowMin) }}>
           <span className="absolute -top-0.5 left-1 whitespace-nowrap text-[9.5px] font-extrabold tracking-wider text-ink">{tt("now")}</span>

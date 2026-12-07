@@ -9,7 +9,7 @@ import { AssumptionsPanel, HistoryPanel, LiveContextPanel } from "@/components/a
 import { Hydrograph, type HydroStation } from "@/components/charts/Hydrograph";
 import { FreshnessTable } from "@/components/common/Freshness";
 import { ScreenHeader } from "@/components/common/ScreenHeader";
-import { Badge, Button, ErrorState, Field, InlineNote, inputCls, KeyValue, Loading, Metric, Panel, useErrorText } from "@/components/ui/primitives";
+import { Badge, Button, Code, ErrorState, Field, InlineNote, inputCls, KeyValue, Loading, Metric, Panel, useErrorText } from "@/components/ui/primitives";
 import { api, post } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { dateTime, num, pickName } from "@/lib/format";
@@ -18,7 +18,7 @@ import { useInvalidateArea } from "@/lib/queries";
 import type { Freshness, Names } from "@/lib/types";
 
 export default function SituationPage() {
-  const { areaId, scenario, area, t, nowMin, fmt, clearOverlays } = useAreaCtx();
+  const { areaId, scenario, area, t, nowMin, fmt, clearOverlays, human } = useAreaCtx();
   const ts = useTranslations("scenario");
   const tf = useTranslations("freshness");
   const tc = useTranslations("common");
@@ -111,7 +111,7 @@ export default function SituationPage() {
                 <tbody>
                   {sel.scores.map((s) => (
                     <tr key={s.member} className="border-t border-line/60">
-                      <td className="py-1">{s.member} <span className="text-muted">{s.label}</span> {s.member === scenario.active_member && <Badge tone="live">{ts("active")}</Badge>}</td>
+                      <td className="py-1">{human.member(s.member)} <Code>{s.member}</Code> <span className="text-muted">{s.label}</span> {s.member === scenario.active_member && <Badge tone="live">{ts("active")}</Badge>}</td>
                       <td className="tabular">{num(s.weighted_rmse_cm, 1, locale)}</td>
                       <td>{sel.envelope?.includes(s.member) ? "✓" : ""}</td>
                     </tr>

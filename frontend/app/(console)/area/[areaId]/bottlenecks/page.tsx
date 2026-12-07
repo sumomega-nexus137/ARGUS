@@ -7,7 +7,7 @@ import { useTranslations } from "use-intl";
 
 import { useAreaCtx } from "@/components/area/AreaContext";
 import { ScreenHeader } from "@/components/common/ScreenHeader";
-import { Badge, ErrorState, InlineNote, Loading, Panel } from "@/components/ui/primitives";
+import { Badge, Code, ErrorState, InlineNote, Loading, Panel } from "@/components/ui/primitives";
 import { post } from "@/lib/api";
 import { num, pickName } from "@/lib/format";
 import { useLocale } from "@/lib/i18n";
@@ -35,6 +35,7 @@ interface BN {
 
 /** Plan re-evaluated with the selected bottleneck unavailable: tasks that lose feasibility / slack, detour roads. */
 function PlanImpact({ areaId, bid, t, roadName }: { areaId: string; bid: string; t: number | null; roadName: (id: string) => string }) {
+  const { human } = useAreaCtx();
   const tb = useTranslations("bottleneck");
   const te = useTranslations("evalStatus");
   const { locale } = useLocale();
@@ -53,7 +54,7 @@ function PlanImpact({ areaId, bid, t, roadName }: { areaId: string; bid: string;
         <div className="text-ok">{tb("noPlanImpact")}</div>
       ) : b.affected_tasks.map((x) => (
         <div key={x.code} className="flex flex-wrap items-center justify-between gap-1 border-t border-line/60 py-0.5">
-          <span className="font-semibold">{x.code} <span className="font-normal text-muted">· {x.template_id} · {x.site_id}</span></span>
+          <span className="font-semibold">{human.task(x.code)} <span className="font-normal text-muted">· {human.taskSite(x.code) || x.site_id}</span> <Code>{x.code}</Code></span>
           <span className="flex items-center gap-1">
             {x.newly_at_risk ? <><Badge tone="ok">{te(x.baseline_status)}</Badge>→<Badge tone={x.status === "INFEASIBLE" ? "crit" : "warn"}>{te(x.status)}</Badge></> : null}
             {x.slack_change_min !== null && x.slack_change_min < 0 && <span className="text-warn">{tb("slackChange", { min: num(x.slack_change_min, 0, locale) })}</span>}
@@ -67,7 +68,7 @@ function PlanImpact({ areaId, bid, t, roadName }: { areaId: string; bid: string;
 }
 
 export default function BottlenecksPage() {
-  const { areaId, area, t, fmt, setOverlays, clearOverlays, layers } = useAreaCtx();
+  const { areaId, area, t, fmt, setOverlays, clearOverlays, layers, human } = useAreaCtx();
   const tb = useTranslations("bottleneck");
   const tf = useTranslations("facilityType");
   const tm = useTranslations("methodology");
@@ -87,7 +88,7 @@ export default function BottlenecksPage() {
     });
     return m;
   }, [layers.roads, locale]);
-  const roadName = (id: string) => (roadNames.get(id) ? `${id} (${roadNames.get(id)})` : id);
+  const roadName = (id: string) => (human.ready ? human.road(id) : roadNames.get(id) || id);
   useEffect(() => () => clearOverlays(), [clearOverlays]);
   useEffect(() => {
     const b = q.data?.bottlenecks.find((x) => x.id === sel);
@@ -160,7 +161,7 @@ export default function BottlenecksPage() {
             <tbody>
               {q.data.structural_candidates.map((c) => (
                 <tr key={c.segment_id} className="border-t border-line/60">
-                  <td className="py-1 font-mono">{c.road_id} · {c.segment_id}</td>
+                  <td className="py-1">{roadName(c.road_id)} <Code>{c.segment_id}</Code></td>
                   <td className="tabular text-right">{tb("betweenness")} {num(c.betweenness, 3, locale)}</td>
                   <td className="text-right">{c.cut_edge && <Badge tone="warn">{tb("cutEdge")}</Badge>}</td>
                 </tr>

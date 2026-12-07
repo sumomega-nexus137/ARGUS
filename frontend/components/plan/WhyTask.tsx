@@ -2,6 +2,7 @@
 
 import { useTranslations } from "use-intl";
 
+import { useAreaCtx } from "@/components/area/AreaContext";
 import { StatusBadge } from "@/components/ui/primitives";
 import { num } from "@/lib/format";
 import { useLocale } from "@/lib/i18n";
@@ -16,6 +17,7 @@ export function WhyTask({ task, fmt, facilityName, sectorName }: {
   const tsub = useTranslations("subtype");
   const ti = useTranslations("issues");
   const { locale } = useLocale();
+  const { human } = useAreaCtx();
   const w = task.why;
   if (!w) return null;
   const c = w.task.components;
@@ -38,7 +40,7 @@ export function WhyTask({ task, fmt, facilityName, sectorName }: {
 
       <Section title={to("whyResource")}>
         {w.resource.crew ? (
-          <p>{to("resourceExplain", { crew: w.resource.crew, types: w.resource.qualified_types.map(sub).join(", "), vehicle: w.resource.vehicle || "—" })}</p>
+          <p>{to("resourceExplain", { crew: human.resource(w.resource.crew), types: w.resource.qualified_types.map(sub).join(", "), vehicle: w.resource.vehicle ? human.resource(w.resource.vehicle) : "—" })}</p>
         ) : null}
         {w.resource.pumps > 0 && <p>{to("pumpsAssigned", { n: w.resource.pumps })}</p>}
         {w.resource.alternatives.length === 0 ? (
@@ -47,8 +49,8 @@ export function WhyTask({ task, fmt, facilityName, sectorName }: {
           <ul className="space-y-0.5">
             {w.resource.alternatives.map((a) => (
               <li key={a.crew} className="text-ink-2">
-                {to("alternativeCrew", { crew: a.crew, subtype: sub(a.subtype), time: fmt(a.earliest_arrival) })}
-                {a.assigned_to && <span className="text-muted"> · {to("busyWith", { task: a.assigned_to })}</span>}
+                {to("alternativeCrew", { crew: human.resource(a.crew), subtype: sub(a.subtype), time: fmt(a.earliest_arrival) })}
+                {a.assigned_to && <span className="text-muted"> · {to("busyWith", { task: human.task(a.assigned_to) })}</span>}
               </li>
             ))}
           </ul>
@@ -64,7 +66,7 @@ export function WhyTask({ task, fmt, facilityName, sectorName }: {
         {w.now.route_closures.filter((r) => r.closes_at !== null).length > 0 && (
           <ul className="space-y-0.5 text-ink-2">
             {w.now.route_closures.filter((r) => r.closes_at !== null).map((r) => (
-              <li key={r.road}>{to("roadClosesAt", { road: r.road, time: fmt(r.closes_at) })}</li>
+              <li key={r.road}>{to("roadClosesAt", { road: human.road(r.road), time: fmt(r.closes_at) })}</li>
             ))}
           </ul>
         )}
@@ -82,7 +84,7 @@ export function WhyTask({ task, fmt, facilityName, sectorName }: {
             <StatusBadge ns="evalStatus" code={w.if_delayed.consequence.status} />
             {w.if_delayed.consequence.issues.map((i) => <span key={i} className="text-muted">{ti.has(i) ? ti(i) : i}</span>)}
             {w.if_delayed.consequence.other_tasks_affected.length > 0 && (
-              <span className="text-warn">{to("othersAffected", { tasks: w.if_delayed.consequence.other_tasks_affected.join(", ") })}</span>
+              <span className="text-warn">{to("othersAffected", { tasks: w.if_delayed.consequence.other_tasks_affected.map(human.task).join(", ") })}</span>
             )}
           </p>
         )}
