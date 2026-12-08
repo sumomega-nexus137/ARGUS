@@ -5,6 +5,8 @@
 export const IS_STATIC = process.env.NEXT_PUBLIC_STATIC === "1";
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL || "";
+/** In the static demo every recorded LIVE answer is a snapshot taken at build time: never show it as LIVE. */
+export const shownMode = (mode: string) => (IS_STATIC && mode === "LIVE" ? "CACHED" : mode);
 const DATA_ROOT = `${BASE_PATH}/demo-data`;
 
 interface Entry { f: string; ct: string }

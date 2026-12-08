@@ -56,6 +56,18 @@ def _cached(area_id: str, kind: str) -> str | None:
         return None
 
 
+def _season_fetched(area_id: str) -> str | None:
+    from app.services.season import _cache_file
+
+    p = _cache_file(area_id)
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text(encoding="utf-8")).get("fetched_at")
+    except (OSError, ValueError):
+        return None
+
+
 def coverage(db: Session, area: OperationalArea) -> dict:
     aid = area.id
     real = not area.is_demo
@@ -122,7 +134,7 @@ def coverage(db: Session, area: OperationalArea) -> dict:
 
     add("ICE_JAMS", "NOT_MODELLED", "—")
 
-    weather_at = _cached(aid, "weather")
+    weather_at = _cached(aid, "weather") or _season_fetched(aid)
     add("SNOW_FROST", "INDICATOR" if weather_at else "NOT_USED_NO_DATA", "Open-Meteo (ERA5-Land, forecast models)",
         fetched_at=weather_at)
     glofas_at = _cached(aid, "glofas")

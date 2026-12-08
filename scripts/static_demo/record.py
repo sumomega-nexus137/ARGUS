@@ -235,7 +235,7 @@ def record_area(rec: Recorder, a: str) -> None:
         rec.get(f"/api/scenarios/{sc['id']}/frames/{t}/extent?member={sc['active_member']}")
     rec.get(f"/api/scenarios/{sc['id']}/stats")
     for p in ("operations", "sites", "resources", "optimization-runs", "observations", "conflicts", "road-events",
-              "freshness", "imports", "history", "hydrograph", "context/live", "validation", "after-action", "names"):
+              "freshness", "imports", "history", "hydrograph", "context/live", "validation", "after-action", "names", "season"):
         rec.get(f"/api/areas/{a}/{p}")
     rec.get(f"/api/actions?area_id={a}")
     rec.get(f"/api/public/areas/{a}/resident")
@@ -278,7 +278,7 @@ def main() -> int:
     os.environ.update({
         "ARGUS_DATABASE_URL": f"sqlite:///{(work / 'snapshot.db').as_posix()}",
         "ARGUS_WARMUP": "false",
-        "ARGUS_OPEN_METEO_ENABLED": "false",  # a recording must never pose as live data
+        "ARGUS_OPEN_METEO_ENABLED": "true",  # fetched once at build time; the static site labels it a snapshot (never LIVE)
         "ARGUS_ENABLE_PROVIDER_WORKER": "false",
     })
     backend = Path(__file__).resolve().parents[2] / "backend"

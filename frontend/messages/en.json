@@ -2044,5 +2044,28 @@
     "basis": "Calculation time: {time}",
     "disclaimer": "This is a scenario estimate on 30 m terrain, not a forecast for a particular house. Evacuation decisions are made by the akimat and the emergency service.",
     "staff": "Staff sign-in"
+  },
+  "season": {
+    "title": "Flood season",
+    "indicator": "indicator, not a forecast",
+    "current": "Season {season}",
+    "toDate": "{days} days since 1 November compared with the same day of the 1991–2020 seasons",
+    "analogues": "Similar seasons: {years}",
+    "offSeason": "The {season} season index starts on 1 November.",
+    "chart": "Season index since 1991",
+    "peak": "spring peak {q} m³/s",
+    "skill": "Rank correlation of the index with the GloFAS spring peak: r = {r} ({n} years).",
+    "noSkill": "Check against GloFAS unavailable.",
+    "note": "Winter precipitation, frost and autumn wetness (ERA5-Land), equal weights.",
+    "fetched": "fetched",
+    "snapshot": "snapshot taken when the site was built",
+    "unavailable": "Season data not loaded (internet needed)",
+    "category": {
+      "MUCH_ABOVE": "much above normal",
+      "ABOVE": "above normal",
+      "NEAR": "near normal",
+      "BELOW": "below normal",
+      "OFF_SEASON": "off season"
+    }
   }
 }

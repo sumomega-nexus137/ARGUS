@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useMemo } from "react";
 import { useTranslations } from "use-intl";
 
+import { SeasonPanel } from "@/components/area/SeasonPanel";
 import { FreshnessSummary } from "@/components/common/Freshness";
 import { ScreenHelp } from "@/components/help/ScreenHelp";
 import { WelcomeCard } from "@/components/help/WelcomeCard";
@@ -94,6 +95,7 @@ function AreaCard({ a }: { a: AreaOverview }) {
             </>
           )}
         </div>
+        <SeasonPanel areaId={a.id} />
         <FreshnessSummary rows={a.freshness} />
         <Link href={`/area/${a.id}/situation`} className="group flex items-center justify-between rounded-[10px] bg-accent-2 px-4 py-2.5 text-[12.5px] font-semibold text-white shadow-[0_4px_12px_-4px_rgba(26,92,166,0.55)] transition-colors hover:bg-accent">
           <span>{t("openArea")} — {tq("situation")}</span>

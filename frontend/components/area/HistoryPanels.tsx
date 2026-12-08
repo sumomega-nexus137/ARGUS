@@ -7,6 +7,7 @@ import { useTranslations } from "use-intl";
 
 import { Badge, Button, InlineNote, Loading, Panel } from "@/components/ui/primitives";
 import { api } from "@/lib/api";
+import { IS_STATIC, shownMode } from "@/lib/staticDemo";
 import { num, pickName } from "@/lib/format";
 import { useLocale } from "@/lib/i18n";
 import type { Names } from "@/lib/types";
@@ -158,12 +159,12 @@ export function LiveContextPanel({ areaId }: { areaId: string }) {
             <div className="flex flex-wrap items-center justify-between gap-1">
               <span className="font-semibold">{f.source}</span>
               <span className="flex items-center gap-1">
-                <Badge tone={tone(f.mode)}>{tf.has(f.mode) ? tf(f.mode) : f.mode}</Badge>
+                <Badge tone={tone(shownMode(f.mode))}>{tf.has(shownMode(f.mode)) ? tf(shownMode(f.mode)) : f.mode}</Badge>
                 <Badge tone="muted">{tl("globalModel")}</Badge>
               </span>
             </div>
             <div className="mt-0.5 text-muted">
-              {f.fetched_at ? `${tl("dataAge")}: ${tl("minutes", { n: f.age_min !== null ? num(f.age_min, 0) : "—" })} · ${tl("fetched")} ${f.fetched_at.replace("T", " ").slice(0, 16)} UTC` : tl("noData")}
+              {f.fetched_at ? `${IS_STATIC ? "" : `${tl("dataAge")}: ${tl("minutes", { n: f.age_min !== null ? num(f.age_min, 0) : "—" })} · `}${tl("fetched")} ${f.fetched_at.replace("T", " ").slice(0, 16)} UTC` : tl("noData")}
               {f.message && ` · ${f.message}`}
             </div>
             {f.data?.rows?.length ? <DailyChart rows={f.data.rows} field={k === "glofas" ? "river_discharge" : "precipitation_sum"} color={k === "glofas" ? "var(--color-water)" : "var(--color-cached)"} unit={k === "glofas" ? "m³/s" : "mm"} /> : null}

@@ -200,6 +200,19 @@ def display_names(area: OperationalArea = Depends(area_or_404), db: Session = De
     return clean(area_names(db, area))
 
 
+@router.get("/{area_id}/season")
+def season(refresh: bool = False, area: OperationalArea = Depends(area_or_404),
+           _: User = Depends(current_user)) -> dict:
+    """Pre-season flood severity INDICATOR (winter water, frost, autumn wetness vs 1991–2020), checked against GloFAS
+    spring peaks — Open-Meteo, cached, degraded-mode safe. Not a forecast."""
+    from app.services.season import season_index
+
+    hist = _bundle_file(area, "history.json") or {}
+    rc = (hist.get("glofas") or {}).get("requested_coordinate") or {}
+    river = (float(rc["lat"]), float(rc["lon"])) if rc.get("lat") is not None else None
+    return clean(season_index(area.id, area.center.y, area.center.x, river, refresh=refresh, offline=outage_enabled()))
+
+
 @router.get("/{area_id}/coverage")
 def model_coverage(area: OperationalArea = Depends(area_or_404), db: Session = Depends(get_db),
                    _: User = Depends(current_user)) -> dict:
