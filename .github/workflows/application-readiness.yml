@@ -14,6 +14,7 @@ on:
       - "frontend/**"
       - "data/realdata/**"
       - "scripts/e2e/**"
+      - "scripts/realdata/api_preflight.py"
       - "scripts/start-argus.ps1"
       - "scripts/start-argus.sh"
       - "docker-compose.yml"
