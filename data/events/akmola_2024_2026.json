@@ -40,7 +40,7 @@
         "ru": "Уровень Жабая 5,95 м; перелив на 6 участках земляного вала; затоплено 19 из 124 улиц",
         "en": "Zhabai level 5.95 m; overtopping on 6 sections of the earth embankment; 19 of 124 streets flooded"
       },
-      "source": "Bizmedia.kz (акимат); Акмолинская правда",
+      "source": "Bizmedia.kz; «Акмолинская правда»",
       "source_date": "2024-04-11",
       "url": "https://bizmedia.kz/2024-04-11-rezhim-chs-obyavili-v-atbasarskom-rajone/md/",
       "note": {
@@ -61,11 +61,11 @@
       "place": "atbasar",
       "kind": "evacuation",
       "text": {
-        "kk": "Атбасар ауданы: 111 адам эвакуацияланды, оның ішінде 25 бала (11.04, 14:00, аралық дерек)",
-        "ru": "Атбасарский район: эвакуировано 111 человек, в том числе 25 детей (11.04, 14:00, промежуточные данные)",
-        "en": "Atbasar district: 111 people evacuated incl. 25 children (11 Apr, 14:00, interim)"
+        "kk": "Атбасар ауданы: 111 адам эвакуацияланды, оның ішінде 25 бала (11.04, 14:00, ТЖД аралық дерегі)",
+        "ru": "Атбасарский район: эвакуировано 111 человек, в том числе 25 детей (11.04, 14:00, промежуточные данные ДЧС)",
+        "en": "Atbasar district: 111 people evacuated incl. 25 children (11 Apr, 14:00, interim DChS data)"
       },
-      "source": "ДЧС через NUR.KZ",
+      "source": "NUR.KZ",
       "source_date": "2024-04-11",
       "url": null,
       "note": {
@@ -150,7 +150,7 @@
         "ru": "Область: подтоплено 1 267 домов, 552 признаны непригодными; позднее МПС РК: приобретён 221 объект жилья, в 715 домах завершён ремонт",
         "en": "Region: 1,267 houses flooded, 552 declared unfit; later the Ministry of Industry and Construction: 221 homes bought, repairs completed in 715 houses"
       },
-      "source": "24.kz; МПС РК (gov.kz)",
+      "source": "24.kz; gov.kz",
       "source_date": "2024-07-25",
       "url": "https://24.kz/kz/zha-aly-tar/kogam/662703-a-mola-oblysynda-tas-ynnan-zardap-shekkenderge-331-j-salynyp-zhatyr",
       "note": {
@@ -204,7 +204,7 @@
         "ru": "Казахстан: с начала паводка спасено и эвакуировано 117 694 человека (МЧС, 18.04.2024, 10:00)",
         "en": "Kazakhstan: 117,694 people rescued and evacuated since the floods began (Emergency Ministry, 18.04.2024, 10:00)"
       },
-      "source": "МЧС через Kapital.kz",
+      "source": "Kapital.kz",
       "source_date": "2024-04-18",
       "url": "https://kapital.kz/gosudarstvo/125007/s-nachala-pavodka-iz-zon-podtopleniy-evakuirovali-117-694-cheloveka.html",
       "note": {
@@ -225,11 +225,11 @@
       "place": "region",
       "kind": "access",
       "text": {
-        "kk": "Ақмола облысы: жолдардағы 26 асып төгілу, 5 шайылу, 14 елді мекен көлік қатынасынсыз қалды; 69 үй су басты; 383 адам эвакуацияланды (оның ішінде Атбасар ауданы, А. Құрманов атындағы ауыл)",
-        "ru": "Акмолинская область: 26 переливов через дороги, 5 размывов, 14 населённых пунктов без транспортного сообщения; подтоплено 69 домов; эвакуировано 383 человека (в т. ч. Атбасарский район, с. им. А. Курманова)",
-        "en": "Akmola region: 26 road overtoppings, 5 washouts, 14 settlements cut off from transport; 69 houses flooded; 383 people evacuated (incl. Atbasar district, Kurmanov village)"
+        "kk": "Ақмола облысы (ТЖМ дерегі): жолдардағы 26 асып төгілу, 5 шайылу, 14 елді мекен көлік қатынасынсыз қалды; 69 үй су басты; 383 адам эвакуацияланды (оның ішінде Атбасар ауданы, А. Құрманов атындағы ауыл)",
+        "ru": "Акмолинская область (данные МЧС): 26 переливов через дороги, 5 размывов, 14 населённых пунктов без транспортного сообщения; подтоплено 69 домов; эвакуировано 383 человека (в т. ч. Атбасарский район, с. им. А. Курманова)",
+        "en": "Akmola region (Emergency Ministry): 26 road overtoppings, 5 washouts, 14 settlements cut off from transport; 69 houses flooded; 383 people evacuated (incl. Atbasar district, Kurmanov village)"
       },
-      "source": "МЧС через Ulysmedia",
+      "source": "Ulysmedia",
       "source_date": "2025-04-12",
       "url": null,
       "note": {
@@ -270,11 +270,11 @@
       "place": "region",
       "kind": "forecast",
       "text": {
-        "kk": "2026 болжамы: Астрахан, Бұланды, Аршалы, Целиноград, Атбасар, Ерейментау аудандары және Қосшы қаласы үшін жоғары қауіп",
-        "ru": "Прогноз 2026: высокий риск для Астраханского, Буландынского, Аршалынского, Целиноградского, Атбасарского, Ерейментауского районов и г. Косшы",
-        "en": "2026 outlook: high risk for Astrakhan, Bulandy, Arshaly, Tselinograd, Atbasar, Ereymentau districts and Kosshy"
+        "kk": "Қазгидромет, 2026 болжамы: Астрахан, Бұланды, Аршалы, Целиноград, Атбасар, Ерейментау аудандары және Қосшы қаласы үшін жоғары қауіп",
+        "ru": "Казгидромет, прогноз 2026: высокий риск для Астраханского, Буландынского, Аршалынского, Целиноградского, Атбасарского, Ерейментауского районов и г. Косшы",
+        "en": "Kazhydromet, 2026 outlook: high risk for Astrakhan, Bulandy, Arshaly, Tselinograd, Atbasar, Ereymentau districts and Kosshy"
       },
-      "source": "Казгидромет через Zakon.kz",
+      "source": "Zakon.kz",
       "source_date": "2026-03-04",
       "url": "https://www.zakon.kz/obshestvo/6509861-vesna2026-opublikovan-spisok-regionov-kazakhstana-s-vysokim-riskom-pavodkov.html",
       "note": null,
@@ -291,11 +291,11 @@
       "place": "kazakhstan",
       "kind": "forces",
       "text": {
-        "kk": "Қазақстан: 1 242 су басу қаупі бар елді мекеннің 272-сі үшін қауіп; 39 мың адам, 12 мың техника, 4 мың су сорғыш құрал",
-        "ru": "Казахстан: риск для 272 из 1 242 паводкоопасных населённых пунктов; группировка 39 тыс. человек, 12 тыс. ед. техники, 4 тыс. водооткачивающих средств",
-        "en": "Kazakhstan: risk for 272 of 1,242 flood-prone settlements; 39 thousand people, 12 thousand vehicles, 4 thousand pumping units"
+        "kk": "Қазақстан (ТЖМ): 1 242 су басу қаупі бар елді мекеннің 272-сі үшін қауіп; 39 мың адам, 12 мың техника, 4 мың су сорғыш құрал",
+        "ru": "Казахстан (МЧС): риск для 272 из 1 242 паводкоопасных населённых пунктов; группировка 39 тыс. человек, 12 тыс. ед. техники, 4 тыс. водооткачивающих средств",
+        "en": "Kazakhstan (Emergency Ministry): risk for 272 of 1,242 flood-prone settlements; 39 thousand people, 12 thousand vehicles, 4 thousand pumping units"
       },
-      "source": "МЧС через 24.kz",
+      "source": "24.kz",
       "source_date": "2026-03-27",
       "url": "https://24.kz/ru/news/social/761015-pavodki-2026-v-zone-riska-ostayutsya-272-naseljonnykh-punkta",
       "note": {
@@ -320,7 +320,7 @@
         "ru": "Акмолинская область: пик паводка; частичное разрушение плотины «Шоптыколь» у с. Сабынды (восстановлена); 700 человек, 227 ед. техники, 40 мотопомп; Старый Колутон без транспортного сообщения",
         "en": "Akmola region: flood peak; Shoptykol dam near Sabyndy partly destroyed (restored); 700 people, 227 vehicles, 40 motor pumps; Stary Kolutun cut off from transport"
       },
-      "source": "Kazinform; International Charter «Space and Major Disasters»",
+      "source": "Kazinform; International Charter Space and Major Disasters",
       "source_date": "2026-04-07",
       "url": "https://www.inform.kz/ru/pavodki-v-kazahstane-gde-sohranyaetsya-risk-podtopleniy-5af4fd",
       "note": {
@@ -345,11 +345,11 @@
       "place": "region",
       "kind": "level",
       "text": {
-        "kk": "Есіл: Сергеев су қоймасындағы асып төгілу 1,21-ден 1,0 м-ге дейін азайды",
-        "ru": "Есиль: перелив на Сергеевском водохранилище снизился с 1,21 до 1,0 м",
-        "en": "Yesil: overflow at the Sergeevskoye reservoir fell from 1.21 to 1.0 m"
+        "kk": "Есіл: Сергеев су қоймасындағы асып төгілу 1,21-ден 1,0 м-ге дейін азайды (вице-министр Камалов)",
+        "ru": "Есиль: перелив на Сергеевском водохранилище снизился с 1,21 до 1,0 м (вице-министр Камалов)",
+        "en": "Yesil: overflow at the Sergeevskoye reservoir fell from 1.21 to 1.0 m (vice-minister Kamalov)"
       },
-      "source": "Вице-министр Камалов через NoFake",
+      "source": "NoFake",
       "source_date": "2026-04",
       "url": "https://24.kz/ru/news/social/761703-pereliv-na-sergeevskom-vodokhranilishche-dostig-46-sm",
       "note": {
