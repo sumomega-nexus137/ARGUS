@@ -2113,5 +2113,20 @@
     "footLive": "Current scenario.",
     "foot": "ARGUS supports decisions; authorised people make them.",
     "riskRoadNow": "{road}: {state}"
+  },
+  "eo": {
+    "title": "Satellite imagery",
+    "window": "Period: {from} — {to}",
+    "notConfigured": "Public internet sources are switched off.",
+    "kind": {
+      "S1": "Sentinel-1 (radar, sees through cloud)",
+      "S2": "Sentinel-2 (optical)",
+      "GFM": "Copernicus GFM — ready flood maps"
+    },
+    "count": "{n} scenes",
+    "unavailable": "catalogue unavailable",
+    "cloud": "cloud {p}%",
+    "floodMap": "flood map",
+    "note": "Search in the Copernicus catalogues; downloading images needs a free CDSE account. In April wet snow looks like water on radar — a radar mask needs checking."
   }
 }

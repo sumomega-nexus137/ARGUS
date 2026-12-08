@@ -8,6 +8,9 @@
     python -m app.cli install-realdata [--area A] [--archive F.tar.gz] [--offline] [--force]
                                          # download ONCE → verify SHA-256 → install real-data packs
     python -m app.cli realdata-status [--verify]         # show installed packs (re-hash every file with --verify)
+    python -m app.cli import-structures --area A [--file overpass.json]   # dykes, culverts, basins… from OpenStreetMap
+    python -m app.cli s1-water-mask --vv VV.tif --out mask.tif [--linear] [--threshold -16]
+                                         # fallback flood mask from a Sentinel-1 VV GeoTIFF (flagged REQUIRES_QC)
 """
 
 from __future__ import annotations
@@ -75,6 +78,52 @@ def main(argv: list[str]) -> int:
                 print(json.dumps({"area": area, "installed": False, "error": str(exc)}))
                 rc = 2
         return rc
+    if cmd == "import-structures":
+        from sqlalchemy import select
+
+        from app.db.session import session_scope
+        from app.models import OperationalArea
+        from app.services import structures as st
+
+        opts = argv[1:]
+        area_id = opts[opts.index("--area") + 1]
+        with session_scope() as db:
+            area = db.scalar(select(OperationalArea).where(OperationalArea.id == area_id))
+            if area is None:
+                print(json.dumps({"error": f"unknown area {area_id}"}))
+                return 2
+            if "--file" in opts:
+                payload = json.loads(Path(opts[opts.index("--file") + 1]).read_text(encoding="utf-8"))
+                source = "OpenStreetMap (ODbL) · Overpass extract file"
+            else:
+                try:
+                    payload = st.fetch_overpass(area.bbox)
+                except Exception as exc:  # offline → say so, change nothing
+                    print(json.dumps({"area": area_id, "error": f"Overpass unavailable: {type(exc).__name__}"}))
+                    return 3
+                source = "OpenStreetMap (ODbL) · Overpass"
+            print(json.dumps({"area": area_id, **st.import_records(db, area, st.parse_overpass(payload), source)}))
+        return 0
+    if cmd == "s1-water-mask":
+        import numpy as np
+        import rasterio
+
+        from app.services.eo import S1_THRESHOLD_DB, s1_water_mask
+
+        opts = argv[1:]
+        src_path, out = Path(opts[opts.index("--vv") + 1]), Path(opts[opts.index("--out") + 1])
+        thr = float(opts[opts.index("--threshold") + 1]) if "--threshold" in opts else S1_THRESHOLD_DB
+        with rasterio.open(src_path) as src:
+            vv = src.read(1, masked=True).filled(np.nan).astype(float)
+            prof = src.profile
+            res = s1_water_mask(vv, threshold_db=thr, linear="--linear" in opts)
+            cell = abs(src.transform.a * src.transform.e)
+        prof.update(dtype="uint8", count=1, nodata=255, compress="deflate")
+        with rasterio.open(out, "w", **prof) as dst:
+            dst.write(np.where(np.isfinite(vv), res["water"].astype("uint8"), 255).astype("uint8"), 1)
+        print(json.dumps({"out": str(out), "quality": res["quality"], "threshold_db": thr, **res["counts"],
+                          "water_km2": round(res["counts"]["water"] * cell / 1e6, 3) if prof.get("crs") and prof["crs"].is_projected else None}))
+        return 0
     if cmd == "export-scenario":
         from app.db.session import session_scope
         from app.services.scenario.export import export_raster_manifest

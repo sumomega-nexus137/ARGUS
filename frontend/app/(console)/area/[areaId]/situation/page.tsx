@@ -6,6 +6,7 @@ import { useTranslations } from "use-intl";
 
 import { useAreaCtx } from "@/components/area/AreaContext";
 import { CoveragePanel } from "@/components/area/CoveragePanel";
+import { SatellitePanel } from "@/components/area/SatellitePanel";
 import { AssumptionsPanel, HistoryPanel, LiveContextPanel } from "@/components/area/HistoryPanels";
 import { Hydrograph, type HydroStation } from "@/components/charts/Hydrograph";
 import { FreshnessTable } from "@/components/common/Freshness";
@@ -149,6 +150,7 @@ export default function SituationPage() {
               assumptions={area.assumptions?.map((a) => ({ key: a.key, note: a.notes ? pickName(a.notes, locale) : a.note }))} />
           )}
           <CoveragePanel areaId={areaId} compact utcOffset={area?.utc_offset_min ?? 300} />
+          <SatellitePanel areaId={areaId} utcOffset={area?.utc_offset_min ?? 300} />
           <HistoryPanel areaId={areaId} />
           <LiveContextPanel areaId={areaId} />
           <Panel title={tf("title")}>

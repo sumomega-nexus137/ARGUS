@@ -213,6 +213,18 @@ def season(refresh: bool = False, area: OperationalArea = Depends(area_or_404),
     return clean(season_index(area.id, area.center.y, area.center.x, river, refresh=refresh, offline=outage_enabled()))
 
 
+@router.get("/{area_id}/eo/scenes")
+def eo_scenes(refresh: bool = False, area: OperationalArea = Depends(area_or_404), db: Session = Depends(get_db),
+              _: User = Depends(current_user)) -> dict:
+    """Sentinel-1 / Sentinel-2 passes and Copernicus GFM flood maps over the area (live: last 30 days;
+    historical replay: ±15 days around the event). Catalogue failures are reported, never shown as 'no images'."""
+    from app.services.eo import default_window, scenes
+
+    sc = current_scenario(db, area.id)
+    start, end = default_window(sc.reference_time, area.clock_mode == "LIVE")
+    return clean(scenes(area.id, area.bbox, start, end, refresh=refresh, offline=outage_enabled()))
+
+
 @router.get("/{area_id}/brief")
 def akim_brief(area: OperationalArea = Depends(area_or_404), db: Session = Depends(get_db),
                _: User = Depends(current_user)) -> dict:
