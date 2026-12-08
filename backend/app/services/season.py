@@ -111,7 +111,11 @@ def compute(weather: dict, flood: dict | None, today: date) -> dict:
     cur_year = today.year + 1 if today.month >= 11 else today.year
     cur_start = date(cur_year - 1, 11, 1)
     in_season = cur_start <= today <= date(cur_year, 3, 31)
-    until = (today - cur_start).days if in_season else None
+    # reanalysis runs ~5 days behind real time: compare seasons up to the last day that has data, not up to today
+    valid = np.isfinite(tmean) & np.isfinite(precip) if tmean.size == dates.size == precip.size else np.zeros(0, bool)
+    last = date.fromisoformat(str(dates[valid].max())) if valid.any() else today
+    as_of = min(today, last)
+    until = max(0, (as_of - cur_start).days) if in_season else None
     years = range(int(str(dates.min())[:4]) + 1, cur_year + 1) if dates.size else range(0)
 
     full: dict[int, dict] = {}
@@ -161,7 +165,7 @@ def compute(weather: dict, flood: dict | None, today: date) -> dict:
             dist.append((float(np.sqrt(sum((zy[k] - z[k]) ** 2 for k in z))), y))
         analog_years = [y for _, y in sorted(dist)[:3]]
         peaks = {s["year"]: s["spring_peak_m3s"] for s in seasons}
-        current = {"season": cur_year, "as_of": today.isoformat(), "days_into_season": until,
+        current = {"season": cur_year, "as_of": as_of.isoformat(), "days_into_season": until + 1,
                    **{k: round(v, 1) for k, v in to_date[cur_year].items()}, "z": {k: round(v, 2) for k, v in z.items()},
                    "index": round(idx, 2), "category": category(idx),
                    "analogues": [{"year": y, "spring_peak_m3s": peaks.get(y)} for y in analog_years]}

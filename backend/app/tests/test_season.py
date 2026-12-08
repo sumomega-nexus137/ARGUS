@@ -67,9 +67,22 @@ def test_season_in_progress_compares_to_same_date_and_finds_analogues():
     w2 = {"daily": {k: v[:cut] for k, v in d.items()}}
     r = compute(w2, f, date(2026, 2, 20))
     cur = r["current"]
-    assert cur["season"] == 2026 and cur["days_into_season"] == (date(2026, 2, 20) - date(2025, 11, 1)).days
+    assert cur["season"] == 2026 and cur["days_into_season"] == (date(2026, 2, 20) - date(2025, 11, 1)).days + 1
     assert cur["category"] in ("ABOVE", "MUCH_ABOVE")
     assert {a["year"] for a in cur["analogues"]} & {2017, 2024}
+
+
+def test_early_season_uses_last_day_with_data():
+    """8 December with reanalysis ending 6 days earlier: the season in progress is still computed (to 2 Dec)."""
+    w, f = _weather(range(1991, 2026), {}, {})  # daily series to 31 May 2026
+    extra = [date(2026, 6, 1) + timedelta(days=i) for i in range((date(2026, 12, 2) - date(2026, 6, 1)).days + 1)]
+    d = w["daily"]
+    w2 = {"daily": {"time": d["time"] + [x.isoformat() for x in extra],
+                    "temperature_2m_mean": d["temperature_2m_mean"] + [-10.0 if x.month >= 11 else 12.0 for x in extra],
+                    "precipitation_sum": d["precipitation_sum"] + [1.0 if x.month >= 11 else 0.5 for x in extra]}}
+    cur = compute(w2, f, date(2026, 12, 8))["current"]
+    assert cur["season"] == 2027 and cur["as_of"] == "2026-12-02" and cur["days_into_season"] == 32
+    assert cur["index"] is not None and cur["category"] in ("BELOW", "NEAR", "ABOVE", "MUCH_ABOVE")
 
 
 def test_insufficient_data_is_reported():
