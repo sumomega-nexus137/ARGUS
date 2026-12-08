@@ -108,6 +108,7 @@ class Recorder:
         self.c = client
         self.out = out
         self.h = {"Authorization": f"Bearer {token}"}
+        self.admin_h = self.h
         self.entries: dict[str, dict] = {}
         self.bytes = 0
         self.misses: list[str] = []
@@ -177,6 +178,13 @@ def record_area(rec: Recorder, a: str) -> None:
     plans = rec.get(f"/api/areas/{a}/plans", required=True) or []
     active = [v for p in plans for v in p["versions"] if v["status"] == "ACTIVE"]
     policies = rec.get("/api/policies", required=True)["policies"]
+
+    # --- protection structures from OpenStreetMap (live Overpass on the build runner; skipped when unreachable)
+    try:
+        r = rec.c.post(f"/api/areas/{a}/structures/import-osm", headers=rec.admin_h, json={})
+        print(f"  {a}: OSM structures {r.status_code} {r.text[:200]}", flush=True)
+    except Exception as exc:  # noqa: BLE001 — the demo is still built, the coverage panel says "no data"
+        print(f"  {a}: OSM structures skipped: {type(exc).__name__}", flush=True)
 
     # --- computations a visitor triggers, recorded with the exact request bodies the console sends
     for v in active:
@@ -305,6 +313,8 @@ def main() -> int:
         r.raise_for_status()
         token = r.json()["token"]
         rec = Recorder(c, out, token)
+        ra = c.post("/api/auth/login", json={"username": "commander", "password": "argus2026"})
+        rec.admin_h = {"Authorization": f"Bearer {ra.json()['token']}"}  # data-admin role for the OSM import
         me = c.get("/api/auth/me", headers=rec.h).json()
         for p in ("/api/system/health", "/api/areas", "/api/policies", "/api/admin/model-versions", "/api/public/areas"):
             rec.get(p)

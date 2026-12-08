@@ -119,21 +119,26 @@ await step(9, "Plan A loaded on approved BASE member", p, async () => {
     `Plan A v1 · BASE · ${health?.status || "?"}`];
 });
 await step(10, "Exercise escalation BASE → HIGH makes Plan A AT RISK", p, async () => {
-  await p.locator("button:has-text('ЖАТТЫҒУ: HIGH СЦЕНАРИЙІ')").first().click();
-  const b = await waitText(p, /ЖОСПАР ҚАУІПТЕ/, 60000);
+  await p.locator("button:has-text('ЖАТТЫҒУ: СУ БОЛЖАМНАН ЖОҒАРЫ')").first().click();
+  const b = await waitText(p, /ЖОСПАР ҮЛГЕРМЕУІ МҮМКІН/, 60000);
   const ev = await waitText(p, /КЕЗІНДЕГІ БАҒАЛАУ/);
   return [!!b && !!ev, "audited BASE→HIGH exercise escalation · PLAN AT RISK"];
 });
 await step(11, "WHY chain", p, async () => {
   const txt = await body(p);
-  const ok = /СЦЕНАРИЙІ ӨЗГЕРДІ · BASE → HIGH/.test(txt) && /R37 ЖОЛЫ ЕРТЕРЕК ЖАБЫЛАДЫ/.test(txt) && /C5 ҚОЛЖЕТІМДІЛІКТЕН АЙЫРЫЛАДЫ/.test(txt) && /T1 ТАПСЫРМАСЫ ӘРЕКЕТ ТЕРЕЗЕСІНЕН ТЫС ҚАЛАДЫ/.test(txt);
-  return [ok, "BASE→HIGH → R37 closes earlier → C5 loses access → T1 misses window"];
+  // the chain is shown with human names: look them up for R37 / C5 / T1 and check the same causal steps
+  const token = await p.evaluate(() => localStorage.getItem("argus.token"));
+  const names = await (await p.request.get(BASE + "/api/areas/atbasar/names", { headers: { Authorization: "Bearer " + token } })).json();
+  const road = names.roads.R37.kk, crew = names.resources.C5.kk, task = names.tasks.T1.kk;
+  const ok = txt.includes("Су тасқыны сценарийі өзгерді: күтілетін → ең ауыр ықтимал") && txt.includes(`${road} ертерек жабылады`)
+    && txt.includes(`${crew} өте алмайды`) && txt.includes(`«${task}» соңғы мерзімге үлгермейді`);
+  return [ok, `BASE→HIGH → ${road} closes earlier → ${crew} cannot get through → «${task}» misses its deadline`];
 });
 await step(12, "Restore BASE → STRESS TEST gives mixed robustness", p, async () => {
-  await p.locator("button:has-text('ЖАТТЫҒУДЫ BASE-КЕ ҚАЙТАРУ')").first().click();
-  await waitText(p, /ЖОСПАР ЖАРАМДЫ|PLAN VALID|ПЛАН ДОПУСТИМ/, 60000).catch(() => null);
+  await p.locator("button:has-text('КҮТІЛЕТІН НҰСҚАҒА ҚАЙТАРУ')").first().click();
+  await waitText(p, /ЖОСПАР ОРЫНДАЛАДЫ|ЖОСПАР ЖАРАМДЫ|PLAN VALID|ПЛАН ДОПУСТИМ/, 60000).catch(() => null);
   await p.locator("button:has-text('ЖОСПАРДЫ СТРЕСС-ТЕСТІЛЕУ')").click();
-  const r = await waitText(p, /Бағаланған \d+ сценарийдің \d+-інде орындалады/, 120000);
+  const r = await waitText(p, /\d+ тексерудің ішінде жоспар \d+ рет үлгереді/, 120000);
   const token = await p.evaluate(() => localStorage.getItem("argus.token"));
   const runs = await (await p.request.get(BASE + `/api/plan-versions/${planVid}/stress-tests`, {
     headers: { Authorization: "Bearer " + token },

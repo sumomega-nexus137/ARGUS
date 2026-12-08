@@ -15,6 +15,12 @@ response plan: *will it still work, where does it break, why, and what are the a
 | 5. Operations Board | DRAFT → REVIEWED → APPROVED → ACTIVE, task status, PLAN AT RISK, RECOMPUTE → new version for approval |
 | 6. Validation & After-Action | IoU / precision / recall / F1 recomputed from the observed and modelled masks (historical same-event spatial holdout), curtain comparison, after-action analysis |
 
+New in this version: plain names instead of codes on every screen; **resident page** (`/resident`, no sign-in,
+"will water reach my home?"); **"what the calculation accounts for"** panel; protection **structures** with screening
+checks (dyke freeboard, basin drain time, culvert capacity); **pre-season severity indicator** from live open data
+checked against GloFAS spring peaks; **one-page brief for the akim** and an XLSX task sheet; Sentinel-1/2 and Copernicus
+GFM search; flood events journal 2024–2026. The method is written up in [`docs/METHOD.md`](docs/METHOD.md).
+
 Two operational areas: **Atbasar / Zhabai** (primary; historical 2024 validation slot) and
 **Kokshetau / Kylshakty** (portability and bottleneck analysis). Interface languages: **Kazakh
 (default)**, Russian, English — switch with **ҚАЗ | РУС | ENG** (persisted).

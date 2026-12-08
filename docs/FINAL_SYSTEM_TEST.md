@@ -195,3 +195,27 @@ a clear active item, softer corners and depth on panels, panels rise in when a s
 hover (both off with reduced motion), sign-in page with the valley model labelled as an illustration. Checks: tsc /
 eslint (0 errors), i18n 1476 keys × 3 with 0 problems, vitest 9 passed, server and static-export builds, screenshots
 of login / overview / situation / impact / plan without page errors.
+
+## Upgrade after the desk research (8 Dec 2026)
+
+Human names instead of codes everywhere (roads by OSM name or road number / nearest named street, crews and pumps by
+type and capacity, tasks by action and site); "what the calculation accounts for" computed from the data; structures
+registry (OSM / manual) with screening checks (freeboard and overflow, basin drain time, culvert capacity); public
+resident page (risk level 0–3, when, depth, cut-off, actions, 112); pre-season severity indicator (ERA5-Land winter
+water, frost, autumn wetness vs 1991–2020, checked against GloFAS spring peaks); one-page brief for the akim (print to
+PDF) and XLSX task sheet; Sentinel-1/2 and GFM catalogue search and a fallback radar water mask (REQUIRES_QC); flood
+events journal 2024–2026 (source and date per figure, UNVERIFIED); docs/METHOD.md.
+
+| Check | Result |
+|---|---|
+| `pytest app/tests` (DEMO profile) | **45 passed** (new: hydraulics, structures, coverage, resident grid, brief + XLSX, season index, EO, journal) |
+| `pytest app/tests_realdata` | **10 passed** |
+| `ruff check app` | all checks passed |
+| `tsc`, `eslint` | clean (0 errors; the 18 pre-existing warnings unchanged) |
+| i18n | 1715 keys × 3 locales, 0 problems |
+| `vitest` | 9 passed |
+| `node scripts/e2e/demo26.mjs` on a fresh DB | **26 / 26 PASS**, no server or page errors (WHY chain now checked with human names) |
+| server build and static export | both build; `/resident` and `/area/*/brief` exported |
+
+Live data were not reachable from the development sandbox (network policy); the connectors were verified on recorded
+and synthetic responses. The online demo build fetches them once on GitHub's runner.

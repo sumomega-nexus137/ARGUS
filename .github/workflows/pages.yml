@@ -6,6 +6,8 @@ name: Online demo (GitHub Pages)
 #      (scripts/static_demo/record.py — stress test, CP-SAT alternatives, resource gap, bottlenecks, validation),
 #   3. builds the console as static files that read that snapshot (frontend/lib/staticDemo.ts),
 #   4. force-pushes the site as a single commit to `gh-pages` (no history bloat).
+# The build also fetches live open data once (Open-Meteo season index, Copernicus catalogues, OSM structures);
+# the site shows it as a snapshot with its fetch time. A daily run (from the default branch) keeps it fresh.
 # One-time: Settings → Pages → "Deploy from a branch" → gh-pages / (root), if GitHub has not enabled it already.
 # Own domain: set it in Settings → Pages → Custom domain; the next run keeps its CNAME and builds without a path prefix.
 
@@ -20,6 +22,9 @@ on:
       - "scripts/static_demo/**"
       - "data/realdata/packs.lock.json"
       - ".github/workflows/pages.yml"
+      - "data/events/**"
+  schedule:
+    - cron: "17 1 * * *"  # daily, 06:17 Almaty — refreshes the season data snapshot
   workflow_dispatch:
 
 permissions:
