@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "use-intl";
 
 import { useAreaCtx } from "@/components/area/AreaContext";
+import { EventsJournal } from "@/components/area/EventsJournal";
 import { ScreenHeader } from "@/components/common/ScreenHeader";
 import { Badge, Button, Empty, ErrorState, InlineNote, Loading, Metric, Panel } from "@/components/ui/primitives";
 import { api, apiFetch, post } from "@/lib/api";
@@ -133,6 +134,7 @@ export default function ValidationPage() {
         </Panel>
       ) : <Empty>{tv("noRun")}</Empty>}
 
+      <EventsJournal areaId={areaId} />
       <Panel title={tv("afterAction")}>
         {aar.data ? (
           <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-2">

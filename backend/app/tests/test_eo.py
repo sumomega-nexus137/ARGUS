@@ -32,3 +32,11 @@ def test_s1_mask_threshold_permanent_and_slope():
     assert m["counts"]["valid"] == 3
     lin = s1_water_mask(np.array([[0.01, 1.0]]), linear=True)  # 0.01 → −20 dB, 1.0 → 0 dB
     assert lin["water"].tolist() == [[True, False]]
+
+
+def test_events_journal_keeps_sources(client, auth):
+    d = client.get("/api/events/journal?area_id=atbasar", headers=auth()).json()
+    assert d["verification"] == "UNVERIFIED" and len(d["events"]) >= 10
+    for e in d["events"]:
+        assert e["source"] and e["source_date"] and e["text"]["kk"] and e["text"]["ru"] and e["text"]["en"]
+    assert not any(e["place"] == "kokshetau" for e in d["events"])

@@ -8,6 +8,7 @@ COPY backend/requirements.txt ./
 RUN pip install -r requirements.txt
 COPY backend/ ./
 COPY data/demo /srv/argus/data/demo
+COPY data/events /srv/argus/data/events
 # curated real-data inputs (pack lock file, exercise plans, curated events/hydrology) — small text files only;
 # the pack archives themselves are installed at first start into the /srv/argus/packs volume (never in the image)
 COPY data/realdata /srv/argus/data/realdata

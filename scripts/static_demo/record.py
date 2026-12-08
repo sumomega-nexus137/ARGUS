@@ -239,6 +239,7 @@ def record_area(rec: Recorder, a: str) -> None:
         rec.get(f"/api/areas/{a}/{p}")
     rec.get(f"/api/actions?area_id={a}")
     rec.get(f"/api/public/areas/{a}/resident")
+    rec.get(f"/api/events/journal?area_id={a}")
     for p in ("coverage", "structures", "brief", "eo/scenes"):
         rec.get(f"/api/areas/{a}/{p}")
     for lang in ("kk", "ru", "en"):

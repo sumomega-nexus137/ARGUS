@@ -166,3 +166,20 @@ def qc_png(area: OperationalArea = Depends(area_or_404), _: User = Depends(curre
     if not p.exists():
         raise NotFound("qc figure", area.id)
     return Response(content=p.read_bytes(), media_type="image/png", headers={"Cache-Control": "private, max-age=3600"})
+
+
+@router.get("/api/events/journal")
+def events_journal(area_id: str | None = None, _: User = Depends(current_user)) -> dict:
+    """Flood events 2024–2026 from public reports (every figure with source and date; UNVERIFIED by ARGUS)."""
+    import json
+
+    from app.core.config import REPO_ROOT
+
+    p = REPO_ROOT / "data" / "events" / "akmola_2024_2026.json"
+    if not p.exists():
+        return {"events": [], "verification": "UNVERIFIED"}
+    data = json.loads(p.read_text(encoding="utf-8"))
+    places = {"atbasar": {"atbasar", "region", "kazakhstan"}, "kokshetau": {"kokshetau", "region", "kazakhstan"}}
+    if area_id in places:
+        data["events"] = [e for e in data["events"] if e["place"] in places[area_id]]
+    return data

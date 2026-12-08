@@ -1,0 +1,232 @@
+{
+ "description": "Flood events in Akmola region 2024–2026 from public reports, collected by a desk research (December 2026). Every figure keeps its source and date. Not verified by ARGUS: links to the original publications are to be added; where official figures disagree, all versions are kept.",
+ "verification": "UNVERIFIED",
+ "links_status": "to_be_added",
+ "events": [
+  {
+   "date": "2024-04-11",
+   "place": "atbasar",
+   "kind": "flood",
+   "text": {
+    "kk": "Атбасар: жағалау бөгетінен су асты — 04:43 (аудан әкімі) / 04:58 (ТЖД)",
+    "ru": "Атбасар: перелив через береговой вал — 04:43 (аким района) / 04:58 (ДЧС)",
+    "en": "Atbasar: water overtopped the river embankment — 04:43 (district akim) / 04:58 (DChS)"
+   },
+   "source": "Tengrinews; NUR.KZ",
+   "source_date": "2024-04-11",
+   "url": null,
+   "note": "Two official times differ by 15 min",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2024-04-15",
+   "place": "atbasar",
+   "kind": "level",
+   "text": {
+    "kk": "Жабай деңгейі 5,95 м; топырақ үйіндісінің 6 учаскесінде асып төгілу; 124 көшенің 19-ы су астында",
+    "ru": "Уровень Жабая 5,95 м; перелив на 6 участках земляного вала; затоплено 19 из 124 улиц",
+    "en": "Zhabai level 5.95 m; overtopping on 6 sections of the earth embankment; 19 of 124 streets flooded"
+   },
+   "source": "Акмолинская правда",
+   "source_date": "2024-04-15",
+   "url": null,
+   "note": null,
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2024-04-11",
+   "place": "atbasar",
+   "kind": "evacuation",
+   "text": {
+    "kk": "Атбасар ауданы: 111 адам эвакуацияланды, оның ішінде 25 бала (11.04, 14:00, аралық дерек)",
+    "ru": "Атбасарский район: эвакуировано 111 человек, в том числе 25 детей (11.04, 14:00, промежуточные данные)",
+    "en": "Atbasar district: 111 people evacuated incl. 25 children (11 Apr, 14:00, interim)"
+   },
+   "source": "ДЧС через NUR.KZ",
+   "source_date": "2024-04-11",
+   "url": null,
+   "note": "Interim figure",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2024-04-15",
+   "place": "atbasar",
+   "kind": "houses",
+   "text": {
+    "kk": "Атбасар: қалада 127 үй + ауылдарда 35 = 162 үй су басқан",
+    "ru": "Атбасар: подтоплено 127 домов в городе + 35 в сёлах = 162",
+    "en": "Atbasar: 127 houses in town + 35 in villages = 162 flooded"
+   },
+   "source": "Orda.kz",
+   "source_date": "2024-04-15",
+   "url": null,
+   "note": null,
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2024-04-11",
+   "place": "atbasar",
+   "kind": "forces",
+   "text": {
+    "kk": "Тартылған күштер: 400-ден астам адам және 100 бірлік техника",
+    "ru": "Задействовано более 400 человек и 100 единиц техники",
+    "en": "More than 400 people and 100 vehicles deployed"
+   },
+   "source": "Tengrinews",
+   "source_date": "2024-04-11",
+   "url": null,
+   "note": null,
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2024-04",
+   "place": "region",
+   "kind": "houses",
+   "text": {
+    "kk": "Облыс (ТЖД қорытындысы): 837 тұрғын үй, 19 көпқабатты үй, 5 әлеуметтік нысан; Көкшетау және 5 ауданда жергілікті ТЖ",
+    "ru": "Область (итог ДЧС): 837 жилых домов, 19 многоэтажных, 5 соцобъектов; ЧС местного масштаба в Кокшетау и 5 районах",
+    "en": "Region (DChS total): 837 houses, 19 apartment blocks, 5 social facilities; local emergency in Kokshetau and 5 districts"
+   },
+   "source": "Kazinform",
+   "source_date": "2024-04",
+   "url": null,
+   "note": "Differs from the akimat figures (1,149 surveyed / 1,267 affected)",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2024-08-26",
+   "place": "region",
+   "kind": "houses",
+   "text": {
+    "kk": "Облыс (әкімдік): 1 267 зардап шеккен үй — 552 жарамсыз, 715 жөндеуге; 2,2 млрд ₸-ден астам сомаға 218 үй сатып алынды",
+    "ru": "Область (акимат): 1 267 пострадавших домов — 552 непригодны, 715 под ремонт; куплено 218 домов более чем на 2,2 млрд ₸",
+    "en": "Region (akimat): 1,267 affected houses — 552 unfit, 715 to repair; 218 houses bought for over 2.2 bn ₸"
+   },
+   "source": "Tengrinews",
+   "source_date": "2024-08-26",
+   "url": null,
+   "note": "Differs from the DChS total (837)",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2024-04",
+   "place": "kokshetau",
+   "kind": "houses",
+   "text": {
+    "kk": "Көкшетау (Қылшақты): 16 жеке үй, 29 аула, көпқабатты үйлердің 12 ауласы, балабақшаның 1-қабаты",
+    "ru": "Кокшетау (Кылшакты): 16 частных домов, 29 дворов, 12 дворов многоэтажек, 1-й этаж детского сада",
+    "en": "Kokshetau (Kylshakty): 16 private houses, 29 yards, 12 apartment-block yards, kindergarten ground floor"
+   },
+   "source": "Caravan",
+   "source_date": "2024-04",
+   "url": null,
+   "note": null,
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2024-04-22",
+   "place": "kazakhstan",
+   "kind": "evacuation",
+   "text": {
+    "kk": "Қазақстан: 117 800 адам құтқарылды және эвакуацияланды",
+    "ru": "Казахстан: спасено и эвакуировано 117 800 человек",
+    "en": "Kazakhstan: 117,800 people rescued and evacuated"
+   },
+   "source": "МЧС через Caravan",
+   "source_date": "2024-04-22",
+   "url": null,
+   "note": null,
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2025-04-12",
+   "place": "region",
+   "kind": "access",
+   "text": {
+    "kk": "Ақмола облысы: жолдардағы 26 асып төгілу, 5 шайылу, 14 елді мекен көлік қатынасынсыз қалды; 69 үй су басты; 383 адам эвакуацияланды (оның ішінде Атбасар ауданы, А. Құрманов атындағы ауыл)",
+    "ru": "Акмолинская область: 26 переливов через дороги, 5 размывов, 14 населённых пунктов без транспортного сообщения; подтоплено 69 домов; эвакуировано 383 человека (в т. ч. Атбасарский район, с. им. А. Курманова)",
+    "en": "Akmola region: 26 road overtoppings, 5 washouts, 14 settlements cut off from transport; 69 houses flooded; 383 people evacuated (incl. Atbasar district, Kurmanov village)"
+   },
+   "source": "МЧС через Ulysmedia",
+   "source_date": "2025-04-12",
+   "url": null,
+   "note": "Transport isolation — the problem ARGUS checks",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2025-04",
+   "place": "region",
+   "kind": "houses",
+   "text": {
+    "kk": "2025: су тұрғын үйлерге кірген жалғыз өңір — Ақмола облысы (100-ден астам үй)",
+    "ru": "2025: Акмолинская область — единственный регион, где вода зашла в жилые дома (более 100 домов)",
+    "en": "2025: Akmola was the only region where water entered homes (over 100 houses)"
+   },
+   "source": "CMN.kz",
+   "source_date": "2025-04",
+   "url": null,
+   "note": null,
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2026-03",
+   "place": "region",
+   "kind": "forecast",
+   "text": {
+    "kk": "2026 болжамы: Астрахан, Бұланды, Аршалы, Целиноград, Атбасар, Ерейментау аудандары және Қосшы қаласы үшін жоғары қауіп",
+    "ru": "Прогноз 2026: высокий риск для Астраханского, Буландынского, Аршалынского, Целиноградского, Атбасарского, Ерейментауского районов и г. Косшы",
+    "en": "2026 outlook: high risk for Astrakhan, Bulandy, Arshaly, Tselinograd, Atbasar, Ereymentau districts and Kosshy"
+   },
+   "source": "Казгидромет через Tengrinews",
+   "source_date": "2026-03",
+   "url": null,
+   "note": null,
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2026-03-27",
+   "place": "kazakhstan",
+   "kind": "forces",
+   "text": {
+    "kk": "Қазақстан: 1 242 су басу қаупі бар елді мекеннің 272-сі үшін қауіп; 39 мың адам, 12 мың техника, 4 мың су сорғыш құрал",
+    "ru": "Казахстан: риск для 272 из 1 242 паводкоопасных населённых пунктов; группировка 39 тыс. человек, 12 тыс. ед. техники, 4 тыс. водооткачивающих средств",
+    "en": "Kazakhstan: risk for 272 of 1,242 flood-prone settlements; 39 thousand people, 12 thousand vehicles, 4 thousand pumping units"
+   },
+   "source": "МЧС через Kazlenta",
+   "source_date": "2026-03-27",
+   "url": null,
+   "note": null,
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2026-04-07",
+   "place": "region",
+   "kind": "access",
+   "text": {
+    "kk": "Ақмола облысы: су тасқынының шыңы; Сабынды маңындағы «Шоптыкөл» бөгеті ішінара бұзылды (қалпына келтірілді); 700 адам, 227 техника, 40 мотопомпа; Ескі Колутон көлік қатынасынсыз",
+    "ru": "Акмолинская область: пик паводка; частичное разрушение плотины «Шоптыколь» у с. Сабынды (восстановлена); 700 человек, 227 ед. техники, 40 мотопомп; Старый Колутон без транспортного сообщения",
+    "en": "Akmola region: flood peak; Shoptykol dam near Sabyndy partly destroyed (restored); 700 people, 227 vehicles, 40 motor pumps; Stary Kolutun cut off from transport"
+   },
+   "source": "Inbusiness; Курсив",
+   "source_date": "2026-04-07",
+   "url": null,
+   "note": "Transport isolation again",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "date": "2026-04",
+   "place": "region",
+   "kind": "level",
+   "text": {
+    "kk": "Есіл: Сергеев су қоймасындағы асып төгілу 1,21-ден 1,0 м-ге дейін азайды",
+    "ru": "Есиль: перелив на Сергеевском водохранилище снизился с 1,21 до 1,0 м",
+    "en": "Yesil: overflow at the Sergeevskoye reservoir fell from 1.21 to 1.0 m"
+   },
+   "source": "Вице-министр Камалов через NoFake",
+   "source_date": "2026-04",
+   "url": null,
+   "note": null,
+   "verification": "UNVERIFIED"
+  }
+ ]
+}

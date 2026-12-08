@@ -2128,5 +2128,12 @@
     "cloud": "cloud {p}%",
     "floodMap": "flood map",
     "note": "Search in the Copernicus catalogues; downloading images needs a free CDSE account. In April wet snow looks like water on radar — a radar mask needs checking."
+  },
+  "journal": {
+    "title": "Floods 2024–2026: what happened",
+    "unverified": "not verified by ARGUS",
+    "note": "Figures from public reports (MChS, akimat, media). Each has its source and date; links to the originals will be added. Where official figures disagree, all versions are kept.",
+    "link": "source",
+    "accessNote": "Transport isolation — exactly what ARGUS checks"
   }
 }
