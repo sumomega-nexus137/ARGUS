@@ -1,6 +1,7 @@
 "use client";
 
 import { Gauge } from "lucide-react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useTranslations } from "use-intl";
@@ -116,6 +117,7 @@ function LoginForm() {
               </div>
             </div>
           )}
+          <Link href="/resident" className="mt-3 block rounded-[12px] border border-accent/40 bg-accent/10 px-3 py-2.5 text-center text-[13px] font-semibold text-accent hover:bg-accent/20">{t("residentLink")}</Link>
           <p className="mt-4 text-center text-[11px] leading-snug text-muted">{ta("statement")}</p>
         </section>
       </div>

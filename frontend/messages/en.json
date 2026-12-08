@@ -35,7 +35,8 @@
     "areaSection": "Operational area",
     "systemSection": "System",
     "switchArea": "Switch area",
-    "help": "User guide"
+    "help": "User guide",
+    "resident": "For residents"
   },
   "questions": {
     "overview": "Where does attention need to go?",
@@ -141,7 +142,8 @@
       "open": "Road open",
       "level": "Water level",
       "site": "Work site"
-    }
+    },
+    "residentLink": "For residents: will water reach my home?"
   },
   "roles": {
     "VIEWER": "Viewer",
@@ -1972,5 +1974,75 @@
       "verified": "Verified on site"
     },
     "sourceManual": "entered manually"
+  },
+  "resident": {
+    "title": "Will the water reach my home?",
+    "subtitle": "For residents",
+    "lead": "Choose your street or use your location — ARGUS shows the risk in the flood scenario.",
+    "area": "Area",
+    "useLocation": "Use my location",
+    "or": "or",
+    "street": "Street",
+    "streetPlaceholder": "Start typing a street name",
+    "myLocation": "Your location",
+    "geoUnavailable": "Location is not available on this device. Choose a street.",
+    "geoDenied": "Location access was denied. Choose a street.",
+    "outside": "You are outside the calculated area. Choose an area or a street.",
+    "level": {
+      "0": {
+        "title": "No flood threat",
+        "text": "In the current scenario the water does not reach this place."
+      },
+      "1": {
+        "title": "Flooding possible — be prepared",
+        "text": "Water arrives only in the reasonable worst case."
+      },
+      "2": {
+        "title": "Flooding expected — act now",
+        "text": "In the expected case the water reaches this place."
+      },
+      "3": {
+        "title": "Danger to life — leave",
+        "text": "Expected water depth is above 0.7 m."
+      }
+    },
+    "when": "Water may arrive around {time} (in the scenario)",
+    "depth": "Depth up to ~{m} m",
+    "partOfStreet": "About {pct}% of the street",
+    "cutOff": "The road out of your area may be cut off around {time}",
+    "cutOffNow": "The road out of your area is already cut off",
+    "whatToDo": "What to do",
+    "actions": {
+      "0": {
+        "1": "Follow official announcements — the situation can change.",
+        "2": "Save 112 and the akimat phone number.",
+        "3": "Keep documents at hand in case the situation worsens."
+      },
+      "1": {
+        "1": "Put documents, medicines and a charger in one bag.",
+        "2": "Find out where the nearest temporary shelter is.",
+        "3": "Follow messages from the akimat and the emergency service."
+      },
+      "2": {
+        "1": "Move valuables and electrical appliances higher.",
+        "2": "If water approaches the house, switch off electricity and gas.",
+        "3": "Be ready to leave; help elderly neighbours."
+      },
+      "3": {
+        "1": "Leave now for higher ground or a shelter.",
+        "2": "Do not walk into water or drive on a flooded road.",
+        "3": "If you need help, call 112."
+      }
+    },
+    "shelter": "Shelter: {name}",
+    "shelterUnknown": "Ask the akimat or call 112 for the temporary shelter.",
+    "call112": "Call 112",
+    "modeHistorical": "Reconstruction of the 2024 flood — a training example, not a current forecast.",
+    "modeExercise": "Exercise scenario on a real map — not a current forecast.",
+    "modeDemo": "Demo data — not real measurements.",
+    "modeLive": "Estimate from the current scenario.",
+    "basis": "Calculation time: {time}",
+    "disclaimer": "This is a scenario estimate on 30 m terrain, not a forecast for a particular house. Evacuation decisions are made by the akimat and the emergency service.",
+    "staff": "Staff sign-in"
   }
 }

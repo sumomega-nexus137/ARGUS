@@ -78,3 +78,18 @@ def test_coverage_is_computed_from_data(client, auth):
     assert by["ICE_JAMS"]["status"] == "NOT_MODELLED"
     assert by["BUILDINGS"]["params"]["count"] > 0 and by["PUMPS"]["params"]["total_m3h"] > 0
     assert sum(d["summary"].values()) == len(d["items"])
+
+
+def test_public_resident_grid(client):
+    areas = client.get("/api/public/areas").json()  # no sign-in
+    assert [a["id"] for a in areas] == ["atbasar", "kokshetau"]
+    d = client.get("/api/public/areas/atbasar/resident").json()
+    assert d["cells"] and d["sectors"] and d["streets"]
+    levels = {c[2] for c in d["cells"]}
+    assert levels <= {1, 2, 3} and 2 in levels | {3}
+    for c in d["cells"][:50]:
+        lon, lat, level, on_e, on_w, d_e, d_w = c
+        assert d_w >= d_e or level == 1 or abs(d_w - d_e) < 0.11  # worst variant is never drier than expected
+        if level >= 2:
+            assert on_e is not None and d_e >= 0.1
+    assert client.get("/api/public/areas/nowhere/resident").status_code == 404

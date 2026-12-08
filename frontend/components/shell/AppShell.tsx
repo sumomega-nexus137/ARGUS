@@ -11,6 +11,7 @@ import {
   Gauge,
   GitBranch,
   History,
+  Home,
   LayoutGrid,
   LogOut,
   Map as MapIcon,
@@ -175,6 +176,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="mt-4 mb-1 px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">{t("systemSection")}</div>
           <NavItem href="/audit" icon={History} label={t("audit")} active={pathname.startsWith("/audit")} />
           <NavItem href="/help" icon={BookOpen} label={t("help")} active={pathname.startsWith("/help")} />
+          <NavItem href="/resident" icon={Home} label={t("resident")} active={false} />
           {(can("data_admin") || can("user_admin")) && <NavItem href="/admin" icon={Settings} label={t("admin")} active={pathname.startsWith("/admin")} />}
           <div className="mt-auto border-t border-line px-2.5 pt-3 text-[10.5px] leading-snug text-muted">{ta("statement")}</div>
         </nav>

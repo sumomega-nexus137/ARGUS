@@ -238,6 +238,9 @@ def record_area(rec: Recorder, a: str) -> None:
               "freshness", "imports", "history", "hydrograph", "context/live", "validation", "after-action", "names"):
         rec.get(f"/api/areas/{a}/{p}")
     rec.get(f"/api/actions?area_id={a}")
+    rec.get(f"/api/public/areas/{a}/resident")
+    for p in ("coverage", "structures"):
+        rec.get(f"/api/areas/{a}/{p}")
     for lang in ("kk", "ru", "en"):
         rec.get(f"/api/areas/{a}/report.html?lang={lang}")
     for p in plans:
@@ -302,7 +305,7 @@ def main() -> int:
         token = r.json()["token"]
         rec = Recorder(c, out, token)
         me = c.get("/api/auth/me", headers=rec.h).json()
-        for p in ("/api/system/health", "/api/areas", "/api/policies", "/api/admin/model-versions"):
+        for p in ("/api/system/health", "/api/areas", "/api/policies", "/api/admin/model-versions", "/api/public/areas"):
             rec.get(p)
         for a in [x["id"] for x in rec.get("/api/areas", required=True)]:
             record_area(rec, a)
