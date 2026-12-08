@@ -128,3 +128,22 @@ def test_brief_and_xlsx(client, auth):
 
     ws = load_workbook(io.BytesIO(r.content)).active
     assert ws.cell(2, 2).value == "Тапсырма" and ws.max_row >= 3
+
+
+def test_pack_geojson_extract_parses_structures():
+    from app.services.structures import parse_geojson
+
+    fc = {"features": [
+        {"properties": {"element": "way", "id": 1, "waterway": "river", "tunnel": "culvert", "name": "Қылшақты"},
+         "geometry": {"type": "LineString", "coordinates": [[69.40, 53.28], [69.401, 53.281]]}},
+        {"properties": {"element": "way", "id": 2, "landuse": "basin", "water": "reservoir", "name": None},
+         "geometry": {"type": "Polygon", "coordinates": [[[69.4, 53.2], [69.41, 53.2], [69.41, 53.21], [69.4, 53.2]]]}},
+        {"properties": {"element": "way", "id": 3, "waterway": "drain"},
+         "geometry": {"type": "LineString", "coordinates": [[69.4, 53.2], [69.41, 53.2]]}},
+        {"properties": {"element": "way", "id": 4, "waterway": "river"},
+         "geometry": {"type": "LineString", "coordinates": [[69.4, 53.2], [69.41, 53.2]]}},
+    ]}
+    recs = {r["osm_id"]: r for r in parse_geojson(fc)}
+    assert recs["way/1"]["kind"] == "CULVERT" and recs["way/1"]["original"] == "Қылшақты"
+    assert recs["way/2"]["kind"] == "RESERVOIR" and recs["way/3"]["kind"] == "CHANNEL"
+    assert "way/4" not in recs  # a river is not a structure

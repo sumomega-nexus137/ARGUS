@@ -56,6 +56,7 @@ OVERPASS_QUERY = """[out:json][timeout:90];
   node["man_made"="culvert"]({bbox});
   way["landuse"~"^(basin|reservoir)$"]({bbox});
   way["water"~"^(reservoir|basin|retention_basin)$"]({bbox});
+  way["waterway"~"^(canal|drain|ditch)$"]({bbox});
   way["man_made"="pumping_station"]({bbox});
   node["man_made"="pumping_station"]({bbox});
 );
@@ -76,6 +77,8 @@ def classify(tags: dict[str, str]) -> str | None:
         return "RESERVOIR"
     if tags.get("landuse") == "basin" or tags.get("water") in ("basin", "retention_basin"):
         return "BASIN"
+    if tags.get("waterway") in ("canal", "drain", "ditch"):
+        return "CHANNEL"
     return None
 
 
@@ -99,28 +102,85 @@ def _geometry(el: dict) -> Any:
     return LineString(pts)
 
 
+def _record(osm_id: str, tags: dict, geom: Any) -> dict | None:
+    kind = classify(tags)
+    if not kind or geom is None or geom.is_empty:
+        return None
+    if kind in ("DYKE", "DAM", "CULVERT", "CHANNEL") and isinstance(geom, Polygon):
+        geom = LineString(geom.exterior.coords)
+    diameter = _number(tags.get("diameter"))
+    if diameter and diameter > 10:  # OSM convention: millimetres
+        diameter = diameter / 1000
+    names = {k: tags.get(f"name:{k}") or tags.get("name") for k in ("kk", "ru", "en")}
+    if tags.get("name") and kind in ("CULVERT", "CHANNEL") and tags.get("waterway") not in (None, "canal", "drain", "ditch"):
+        # a culvert on a river carries the river's name: say what it is and where
+        names = {k: f"{KIND_LABEL[kind][i]} ({names[k]})" for i, k in enumerate(("kk", "ru", "en"))}
+    return {
+        "osm_id": osm_id, "kind": kind, "geom": geom,
+        "names": names,
+        "original": tags.get("name"),
+        "height_m": _number(tags.get("height")), "diameter_m": diameter,
+        "capacity_m3": _number(tags.get("volume")),
+    }
+
+
 def parse_overpass(payload: dict) -> list[dict]:
     """Overpass JSON (``out tags geom``) → structure records (no database access)."""
     out = []
     for el in payload.get("elements", []):
-        tags = el.get("tags") or {}
-        kind = classify(tags)
-        geom = _geometry(el)
-        if not kind or geom is None:
-            continue
-        if kind in ("DYKE", "DAM", "CULVERT") and isinstance(geom, Polygon):
-            geom = LineString(geom.exterior.coords)
-        diameter = _number(tags.get("diameter"))
-        if diameter and diameter > 10:  # OSM convention: millimetres
-            diameter = diameter / 1000
-        out.append({
-            "osm_id": f"{el['type']}/{el['id']}", "kind": kind, "geom": geom,
-            "names": {k: tags.get(f"name:{k}") or tags.get("name") for k in ("kk", "ru", "en")},
-            "original": tags.get("name"),
-            "height_m": _number(tags.get("height")), "diameter_m": diameter,
-            "capacity_m3": _number(tags.get("volume")),
-        })
+        r = _record(f"{el['type']}/{el['id']}", el.get("tags") or {}, _geometry(el))
+        if r:
+            out.append(r)
     return out
+
+
+def parse_geojson(fc: dict) -> list[dict]:
+    """OSM GeoJSON (OSMnx export: properties = tags + element/id) → structure records."""
+    out = []
+    for f in fc.get("features", []):
+        props = {k: v for k, v in (f.get("properties") or {}).items() if v not in (None, "", "nan")}
+        props = {k: str(v) if not isinstance(v, str) else v for k, v in props.items()}
+        try:
+            geom = shape(f["geometry"])
+        except Exception:  # malformed geometry → skip the feature
+            continue
+        r = _record(f"{props.get('element', 'way')}/{props.get('id')}", props, geom)
+        if r:
+            out.append(r)
+    return out
+
+
+def pack_extract(area: OperationalArea) -> tuple[list[dict], str] | None:
+    """Structures from the OSM extract shipped in the area's installed real-data pack (offline), with its date."""
+    if (area.config or {}).get("data_profile", "demo") == "demo":
+        return None
+    from app.core.config import get_settings
+
+    root = get_settings().realdata_root / area.id / "generated"
+    f = root / "processed" / "osm_waterways.geojson"
+    if not f.exists():
+        return None
+    try:
+        recs = parse_geojson(json.loads(f.read_text(encoding="utf-8")))
+        when = json.loads((root / "metadata" / "dataset_manifest.json").read_text(encoding="utf-8"))["generated_at_utc"][:10]
+    except (OSError, ValueError, KeyError):
+        return None
+    return recs, f"OpenStreetMap (ODbL) · extract in the real-data pack, {when}"
+
+
+def seed_from_packs() -> None:
+    """At startup: areas with an installed pack and no OSM structures yet get them from the pack extract."""
+    from app.db.session import session_scope
+
+    try:
+        with session_scope() as db:
+            for area in db.scalars(select(OperationalArea)):
+                has = db.scalar(select(Structure.id).where(Structure.area_id == area.id, Structure.osm_id.is_not(None)).limit(1))
+                got = None if has else pack_extract(area)
+                if got and got[0]:
+                    log.info("structures from pack for %s: %s", area.id, import_records(db, area, got[0], got[1]))
+    except Exception:
+        log.exception("seeding structures from real-data packs failed")
 
 
 def fetch_overpass(bbox: list[float], timeout: float = 120.0) -> dict:
@@ -192,7 +252,8 @@ def _place_name(db: Session, area: OperationalArea, kind: str, geom: Any, roads:
             pr.extend([rid] * len(sg.sample_x))
     place = _place(x, y, (np.asarray(px), np.asarray(py), pr), roads, cx, cy, near_m=500.0)
     label = KIND_LABEL[kind]
-    return {loc: f"{label[i]} ({place[loc]})" for i, loc in enumerate(LOCALES)}
+    # OSM joins alternative street names with ";" — keep the first one
+    return {loc: f"{label[i]} ({place[loc].split(';')[0].strip()})" for i, loc in enumerate(LOCALES)}
 
 
 # ------------------------------------------------------------------------------------------- checks

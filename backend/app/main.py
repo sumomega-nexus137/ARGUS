@@ -64,6 +64,9 @@ async def lifespan(app: FastAPI):  # type: ignore[no-untyped-def]
     from app.services.naming import refresh_all_stored_names
 
     refresh_all_stored_names()
+    from app.services.structures import seed_from_packs
+
+    seed_from_packs()
     if get_settings().warmup:
         import threading
 

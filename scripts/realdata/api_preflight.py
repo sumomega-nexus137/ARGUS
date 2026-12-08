@@ -30,6 +30,8 @@ PUBLIC = {
     "worldpop_2024": "https://worldpop-public-data.soton.ac.uk/GIS/Population/Global_2015_2030/R2025A/2024/KAZ/v1/100m/constrained/kaz_pop_2024_CN_100m_R2025A_v1.tif",
 }
 
+OPTIONAL = {"openstreetmap_overpass"}
+
 CONFIGURED_LATER = {
     "kazhydromet": {
         "state": "AUTHORIZED_ENDPOINT_REQUIRED",
@@ -83,6 +85,9 @@ def probe_any(urls: str | tuple[str, ...]) -> dict:
     tried = []
     for url in urls:
         res = probe(url)
+        if res.get("ok") and "json" not in (res.get("content_type") or ""):
+            # Overpass reports "server too busy" as an HTML page with status 200: that is not an answer
+            res = {**res, "ok": False, "error": "non-JSON answer (server busy or error page)"}
         tried.append(res)
         if res.get("ok"):
             return {**res, "mirrors_tried": tried}
@@ -108,7 +113,9 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result, indent=2))
-    if not all(x.get("ok") for x in public.values()):
+    # Live Overpass is optional: ARGUS loads OSM structures from the extract in each real-data pack and only uses
+    # Overpass for an on-demand refresh. Its state is reported above, but its outages do not fail the check.
+    if not all(x.get("ok") for k, x in public.items() if k not in OPTIONAL):
         raise SystemExit("One or more required public source probes failed.")
 
 
