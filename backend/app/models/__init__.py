@@ -10,6 +10,7 @@ from app.models.infrastructure import (
     RoadEvent,
     RoadNode,
     RoadSegment,
+    Structure,
     TaskSite,
 )
 from app.models.plans import Plan, PlanTask, PlanVersion
@@ -62,6 +63,7 @@ __all__ = [
     "ScenarioFrame",
     "Sector",
     "StressTestRun",
+    "Structure",
     "TaskSite",
     "User",
     "ValidationRun",

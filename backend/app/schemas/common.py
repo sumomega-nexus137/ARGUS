@@ -194,3 +194,40 @@ class ActionTemplateIn(BaseModel):
     prerequisites: list = Field(default_factory=list)
     constraints: dict = Field(default_factory=dict)
     area_id: str | None = None
+
+
+class StructureCreate(BaseModel):
+    kind: Literal["DYKE", "DAM", "CULVERT", "BASIN", "RESERVOIR", "CHANNEL", "PUMP_STATION"]
+    name_kk: str | None = Field(default=None, max_length=255)
+    name_ru: str | None = Field(default=None, max_length=255)
+    name_en: str | None = Field(default=None, max_length=255)
+    geometry: dict | None = None  # GeoJSON Point / LineString / Polygon (lon/lat)
+    lon: float | None = Field(default=None, ge=-180, le=180)
+    lat: float | None = Field(default=None, ge=-90, le=90)
+    height_m: float | None = Field(default=None, ge=0, le=60)
+    crest_elev_m: float | None = Field(default=None, ge=-500, le=9000)
+    capacity_m3: float | None = Field(default=None, ge=0)
+    diameter_m: float | None = Field(default=None, gt=0, le=20)
+    slope: float | None = Field(default=None, gt=0, le=1)
+    capacity_m3h: float | None = Field(default=None, ge=0)
+    verified: bool = False
+    notes: str | None = Field(default=None, max_length=2000)
+
+
+class StructureUpdate(BaseModel):
+    name_kk: str | None = Field(default=None, max_length=255)
+    name_ru: str | None = Field(default=None, max_length=255)
+    name_en: str | None = Field(default=None, max_length=255)
+    height_m: float | None = Field(default=None, ge=0, le=60)
+    crest_elev_m: float | None = Field(default=None, ge=-500, le=9000)
+    capacity_m3: float | None = Field(default=None, ge=0)
+    diameter_m: float | None = Field(default=None, gt=0, le=20)
+    slope: float | None = Field(default=None, gt=0, le=1)
+    capacity_m3h: float | None = Field(default=None, ge=0)
+    verified: bool | None = None
+    notes: str | None = Field(default=None, max_length=2000)
+
+
+class StructureImport(BaseModel):
+    """Overpass JSON (``out tags geom``) uploaded by an administrator; omitted → live Overpass query."""
+    payload: dict | None = None

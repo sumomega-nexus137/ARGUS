@@ -642,7 +642,8 @@
     "availableOf": "Available: {type}",
     "why": "WHY?",
     "exerciseHigh": "EXERCISE: WATER ABOVE FORECAST",
-    "exerciseBase": "BACK TO THE EXPECTED CASE"
+    "exerciseBase": "BACK TO THE EXPECTED CASE",
+    "pumpVolume": "{m3h} m³/h · ≈ {m3} m³ during the work"
   },
   "policy": {
     "LIFE_SAFETY": "Life safety",
@@ -908,7 +909,8 @@
       "facilities": "Critical facilities",
       "imports": "Imports",
       "sources": "Data sources",
-      "actions": "Approved actions"
+      "actions": "Approved actions",
+      "structures": "Structures"
     },
     "addObservation": "ADD OBSERVATION",
     "station": "Station",
@@ -1287,7 +1289,9 @@
     "invalid_import_type": "Unknown import type",
     "file_too_large": "The file is too large (maximum 10 MB)",
     "static_readonly": "Changes are disabled in the online demo. Run the full version to recalculate.",
-    "static_missing": "This calculation is not saved in the online demo."
+    "static_missing": "This calculation is not saved in the online demo.",
+    "osm_unavailable": "OpenStreetMap unavailable (offline?). Nothing was changed.",
+    "invalid_geometry": "Invalid coordinates"
   },
   "resourceType": {
     "CREW": "Crew",
@@ -1790,7 +1794,11 @@
     "VALIDATION_RUN": "Validation run",
     "VALIDATION_SELF_TEST": "Validation self-test",
     "USER_LOGIN": "Sign-in",
-    "EXERCISE_INJECT": "Exercise inject"
+    "EXERCISE_INJECT": "Exercise inject",
+    "STRUCTURE_ADDED": "Structure added",
+    "STRUCTURE_UPDATED": "Structure updated",
+    "STRUCTURE_DELETED": "Structure deleted",
+    "STRUCTURES_IMPORTED": "Structures imported from OSM"
   },
   "quality": {
     "PACK": "Data pack",
@@ -1811,5 +1819,158 @@
     "LOW": "lower than expected",
     "BASE": "expected",
     "HIGH": "reasonable worst case"
+  },
+  "coverage": {
+    "title": "What the calculation accounts for",
+    "summary": "{used} used · {indicator} indicator · {missing} missing",
+    "howTo": "Add data",
+    "note": "The list is built automatically from the loaded data; when data are missing, it says so.",
+    "status": {
+      "USED": "used",
+      "PARTIAL": "partly",
+      "INDICATOR": "indicator",
+      "NOT_USED_NO_DATA": "not used: no data",
+      "NOT_MODELLED": "not modelled"
+    },
+    "item": {
+      "TERRAIN": "Terrain",
+      "RIVERS": "Rivers and streams",
+      "DYKES": "Dykes and levees",
+      "BASINS": "Retention basins",
+      "CULVERTS": "Culverts",
+      "BRIDGES": "Bridges",
+      "RESERVOIRS": "Reservoirs",
+      "PUMPS": "Pumps",
+      "ROADS": "Roads",
+      "BUILDINGS": "Buildings",
+      "POPULATION": "Population",
+      "FACILITIES": "Critical facilities",
+      "GAUGES": "River gauges (water level)",
+      "ICE_JAMS": "Ice jams",
+      "SNOW_FROST": "Snow and soil frost",
+      "RIVER_FORECAST": "River flow forecast",
+      "SATELLITE": "Satellite imagery"
+    },
+    "detail": {
+      "TERRAIN": {
+        "default": "Elevation model with 30 m cells. It does not resolve the height of individual embankments or dykes."
+      },
+      "RIVERS": {
+        "default": "{count, plural, =0 {Rivers from the area map} other {# waterways from OpenStreetMap}}; permanent water from the 35-year JRC satellite archive."
+      },
+      "DYKES": {
+        "default": "{count, plural, =0 {Not found in open data. Enter them in “Data → Structures”.} other {Found: #. Crest height known for {with_height}; without it the overtopping check is not run.}}"
+      },
+      "BASINS": {
+        "default": "{count, plural, =0 {Not found in open data. Enter the volume or spill level manually.} other {Found: #. Volume known for {with_volume}.}}"
+      },
+      "CULVERTS": {
+        "default": "{count, plural, =0 {Not found in open data.} other {Found: # — counted as road bottlenecks. Capacity is computed when diameter and slope are known ({with_size}).}}"
+      },
+      "BRIDGES": {
+        "default": "{count, plural, =0 {None found.} other {# bridges. Clearance under the deck is assumed, not surveyed.}}"
+      },
+      "RESERVOIRS": {
+        "default": "{count, plural, =0 {No public release schedules for reservoirs.} other {Found: #. No public release schedule — only the location is shown.}}"
+      },
+      "PUMPS": {
+        "default": "{count} units, {total_m3h} m³/h in total{simulation, select, yes {. Exercise register, not emergency-service data.} other {.}}"
+      },
+      "ROADS": {
+        "default": "{count} road segments from OpenStreetMap. Embankment height is not surveyed — roads are taken at ground level."
+      },
+      "BUILDINGS": {
+        "default": "{count} buildings from OpenStreetMap."
+      },
+      "POPULATION": {
+        "default": "{total} people — WorldPop 2024 model estimate, by area only, no personal data."
+      },
+      "FACILITIES": {
+        "default": "{count} facilities (hospitals, schools, fire stations…) from OpenStreetMap, not verified on site."
+      },
+      "GAUGES": {
+        "default": "{count, plural, =0 {No observations.} other {# observations from official reports.}} No Kazhydromet feed — levels are entered manually."
+      },
+      "ICE_JAMS": {
+        "default": "Ice jams are not modelled. An operator records a jam; the decision stays with the headquarters."
+      },
+      "SNOW_FROST": {
+        "INDICATOR": "Early indicator of season severity (not part of the flood calculation). Updated: {fetched}",
+        "NOT_USED_NO_DATA": "Not fetched yet: taken from Open-Meteo when online."
+      },
+      "RIVER_FORECAST": {
+        "INDICATOR": "Global GloFAS model (~5 km) — context, not a substitute for a gauge. Updated: {fetched}",
+        "NOT_USED_NO_DATA": "Not fetched yet: taken from Open-Meteo when online."
+      },
+      "SATELLITE": {
+        "USED": "Sentinel-2 images of the 2024 flood — used to check model accuracy.",
+        "NOT_USED_NO_DATA": "Satellite water maps are not connected for this area yet."
+      }
+    }
+  },
+  "structures": {
+    "intro": "Dykes, levees, basins, culverts, reservoirs. Position comes from OpenStreetMap or manual input; a specialist enters height, volume and diameter — without them no check is run.",
+    "add": "Add structure",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Saved",
+    "importOsm": "Load from OpenStreetMap",
+    "imported": "OpenStreetMap: {added} added, {updated} updated",
+    "none": "No structures yet. Load them from OpenStreetMap or add manually.",
+    "assumption": "Flood surfaces are modelled without the structure: water above ground at a dyke is the water it must hold back. This is a screening estimate, not structural design.",
+    "expected": "Expected case",
+    "worst": "Reasonable worst case",
+    "source": "Source",
+    "verified": "verified on site",
+    "unverified": "not verified",
+    "length": "{m} m long",
+    "water": "water at the structure: {m} m",
+    "freeboard": "freeboard: {m} m",
+    "overflow": "overflow ≈ {q} m³/s per metre",
+    "drain": "{volume} m³ — pumps ({pumps} m³/h) empty it in ≈ {hours} h",
+    "culvertQ": "passes ≈ {q} m³/s ({qh} m³/h)",
+    "check": {
+      "SAFE": "freeboard OK",
+      "LOW_FREEBOARD": "low freeboard",
+      "OVERTOPPED": "water overtops",
+      "DRY": "water does not reach",
+      "NOT_ASSESSED": "not assessed",
+      "OK": "computed"
+    },
+    "missing": {
+      "crest_height": "crest height needed",
+      "storage_volume": "volume or spill level needed",
+      "pump_capacity": "no pumps",
+      "diameter": "diameter needed",
+      "slope": "slope needed",
+      "release_schedule": "no release schedule",
+      "model": "not modelled"
+    },
+    "kind": {
+      "DYKE": "Dyke",
+      "DAM": "Dam",
+      "CULVERT": "Culvert",
+      "BASIN": "Retention basin",
+      "RESERVOIR": "Reservoir",
+      "CHANNEL": "Drainage channel",
+      "PUMP_STATION": "Pump station"
+    },
+    "fields": {
+      "kind": "Type",
+      "name": "Name",
+      "start": "Start (longitude, latitude)",
+      "end": "End (longitude, latitude)",
+      "endHint": "For a dyke or culvert; leave empty for a point",
+      "height_m": "Height above ground, m",
+      "crest_elev_m": "Crest / spill elevation, m",
+      "capacity_m3": "Volume, m³",
+      "diameter_m": "Diameter, m",
+      "slope": "Slope (m/m)",
+      "capacity_m3h": "Capacity, m³/h",
+      "notes": "Notes",
+      "verified": "Verified on site"
+    },
+    "sourceManual": "entered manually"
   }
 }

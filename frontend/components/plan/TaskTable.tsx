@@ -7,7 +7,8 @@ import { useTranslations } from "use-intl";
 
 import { useAreaCtx } from "@/components/area/AreaContext";
 import { Badge, Button, Code, inputCls, StatusBadge } from "@/components/ui/primitives";
-import { countdown, hhmm } from "@/lib/format";
+import { countdown, hhmm, num } from "@/lib/format";
+import { useLocale } from "@/lib/i18n";
 import type { PlanTaskRow, PlanVersion, TaskResult } from "@/lib/types";
 import { useNames } from "@/lib/useNames";
 
@@ -120,7 +121,10 @@ export function TaskTable({ areaId, version, evalTasks, fmt, utcOffset, referenc
                   className={clsx("cursor-pointer border-t border-line/60 align-top", selected === r.code ? "bg-accent/10" : "hover:bg-panel-2", ev?.status === "INFEASIBLE" && "bg-crit/5")}>
                   <td className="py-1.5"><Code className="text-[10.5px] font-bold text-ink-2">{r.code}</Code></td>
                   <td className="max-w-[200px]"><div className="truncate font-semibold">{names.action(r.template_id)}</div><div className="truncate text-[10.5px] text-muted">{names.site(r.site_id)}</div></td>
-                  <td className="max-w-[180px] text-[10.5px] leading-snug text-ink-2">{r.resource_ids.map((id) => <div key={id} className="truncate" title={id}>{human.resource(id)}</div>)}</td>
+                  <td className="max-w-[180px] text-[10.5px] leading-snug text-ink-2">
+                    {r.resource_ids.map((id) => <div key={id} className="truncate" title={id}>{human.resource(id)}</div>)}
+                    <PumpVolume ids={r.resource_ids} minutes={names.actionObj(r.template_id)?.execution_min} />
+                  </td>
                   <td className={clsx("tabular", late && "font-bold text-crit")}>{r.planned_departure ? hhmm(r.planned_departure, utcOffset) : "—"}</td>
                   <td className="tabular">{fmt(ev?.arrival)}</td>
                   <td className="tabular">{fmt(ev?.end)}</td>
@@ -143,4 +147,17 @@ export function TaskTable({ areaId, version, evalTasks, fmt, utcOffset, referenc
       {editable && <Button size="sm" onClick={startEdit}>{tp("editTasks")}</Button>}
     </div>
   );
+}
+
+/** Pumped volume over the task's execution time from the assigned pumps' capacity (m³/h). */
+function PumpVolume({ ids, minutes }: { ids: string[]; minutes?: number }) {
+  const tp = useTranslations("plan");
+  const { human } = useAreaCtx();
+  const { locale } = useLocale();
+  const m3h = ids.reduce((sum, id) => {
+    const r = human.raw?.resources[id];
+    return r && r.type === "PUMP" && r.unit === "m3/h" && r.capacity ? sum + r.capacity : sum;
+  }, 0);
+  if (!m3h || !minutes) return null;
+  return <div className="mt-0.5 font-semibold text-accent">{tp("pumpVolume", { m3h: num(m3h, 0, locale), m3: num((m3h * minutes) / 60, 0, locale) })}</div>;
 }

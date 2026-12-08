@@ -8,6 +8,7 @@ import { useTranslations } from "use-intl";
 import { useAreaCtx } from "@/components/area/AreaContext";
 import { ScreenHeader } from "@/components/common/ScreenHeader";
 import { ImportWizard } from "@/components/data/ImportWizard";
+import { StructuresPanel } from "@/components/data/StructuresPanel";
 import { Badge, Button, Code, Empty, ErrorState, Field, InlineNote, inputCls, Loading, Panel, StatusBadge, Tabs } from "@/components/ui/primitives";
 import { api, post } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -17,8 +18,8 @@ import { useLocale } from "@/lib/i18n";
 import { useActions, useInvalidateArea, useResources } from "@/lib/queries";
 import type { Freshness } from "@/lib/types";
 
-type Tab = "observations" | "conflicts" | "resources" | "roadEvents" | "facilities" | "imports" | "sources" | "actions";
-const TABS: Tab[] = ["observations", "conflicts", "resources", "roadEvents", "facilities", "imports", "sources", "actions"];
+type Tab = "observations" | "conflicts" | "resources" | "roadEvents" | "structures" | "facilities" | "imports" | "sources" | "actions";
+const TABS: Tab[] = ["observations", "conflicts", "resources", "roadEvents", "structures", "facilities", "imports", "sources", "actions"];
 
 interface Obs { id: string; station_id: string; observed_at: string; water_level_cm: number; discharge_m3s?: number | null; notes?: string | null; source: string; source_type: string; verification: string; authority: string; effective: boolean; entered_by: string; mode: string }
 interface Conflict { id: string; station_id: string; status: string; difference: number; resolved_by: string | null; selected_observation_id: string | null; observations: { id: string; observed_at: string; water_level_cm: number; source: string; authority: string; verification: string }[] }
@@ -27,7 +28,11 @@ interface RoadEvent { id: string; road_id: string; segment_ids: string[]; effect
 export default function DataPage() {
   const { areaId } = useAreaCtx();
   const td = useTranslations("data");
-  const [tab, setTab] = useState<Tab>("observations");
+  // deep link from "what is accounted for" (?tab=structures); the console renders only on the client (after sign-in)
+  const [tab, setTab] = useState<Tab>(() => {
+    const want = typeof window === "undefined" ? null : (new URLSearchParams(window.location.search).get("tab") as Tab | null);
+    return want && TABS.includes(want) ? want : "observations";
+  });
   return (
     <div className="mx-auto max-w-6xl space-y-3 p-3">
       <ScreenHeader screen="data" />
@@ -36,6 +41,7 @@ export default function DataPage() {
       {tab === "conflicts" && <Conflicts areaId={areaId} />}
       {tab === "resources" && <Resources areaId={areaId} />}
       {tab === "roadEvents" && <RoadEvents areaId={areaId} />}
+      {tab === "structures" && <StructuresPanel areaId={areaId} />}
       {tab === "facilities" && <Facilities areaId={areaId} />}
       {tab === "imports" && <ImportWizard areaId={areaId} />}
       {tab === "sources" && <Sources areaId={areaId} />}

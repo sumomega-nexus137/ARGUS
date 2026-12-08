@@ -131,3 +131,30 @@ class TaskSite(MultilingualName, Base):
     explicit_deadline: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
     is_candidate: Mapped[bool] = mapped_column(Boolean, default=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class Structure(MultilingualName, Base):
+    """Flood-protection or drainage structure: dyke, dam, culvert, basin, reservoir, channel, pump station.
+
+    Positions come from OpenStreetMap or manual input; the numbers that decide a check (crest height, storage,
+    culvert diameter and slope) are usually NOT in open data — when absent the check reports NOT_ASSESSED."""
+
+    __tablename__ = "structures"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    area_id: Mapped[str] = mapped_column(ForeignKey("operational_areas.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(32))  # DYKE | DAM | CULVERT | BASIN | RESERVOIR | CHANNEL | PUMP_STATION
+    geom: Mapped[Any] = mapped_column(GeometryType("GEOMETRY"))
+    height_m: Mapped[float | None] = mapped_column(Float, nullable=True)  # crest above surrounding ground
+    crest_elev_m: Mapped[float | None] = mapped_column(Float, nullable=True)  # absolute crest / spill elevation (DEM datum)
+    capacity_m3: Mapped[float | None] = mapped_column(Float, nullable=True)  # storage of a basin / reservoir
+    diameter_m: Mapped[float | None] = mapped_column(Float, nullable=True)  # culvert / pipe
+    slope: Mapped[float | None] = mapped_column(Float, nullable=True)  # culvert slope, m/m
+    capacity_m3h: Mapped[float | None] = mapped_column(Float, nullable=True)  # pump station
+    source: Mapped[str] = mapped_column(String(255), default="MANUAL")
+    osm_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_by: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    updated_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)

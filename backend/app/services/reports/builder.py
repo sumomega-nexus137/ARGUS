@@ -12,10 +12,12 @@ from app.models import ModelVersion, OperationalArea, OptimizationRun, StressTes
 from app.realdata.texts import tri
 from app.repositories.context import load_context
 from app.services.clock import area_now, to_minutes
+from app.services.coverage import coverage
 from app.services.deadlines.windows import facility_access, road_windows, sector_access
 from app.services.impact import assumptions as A
 from app.services.impact.engine import frame_impact
 from app.services.ingest.providers import area_freshness, outage_enabled
+from app.services.naming import area_names
 from app.services.overview import area_overview
 from app.services.planning.health import plan_health
 from app.services.planning.plans import active_version, plan_name
@@ -100,4 +102,5 @@ def build_report(db: Session, area: OperationalArea) -> dict:
         "model_versions": [{"component": mv.component, "version": mv.version} for mv in
                            db.scalars(select(ModelVersion).where(ModelVersion.active.is_(True)).order_by(ModelVersion.component))],
         "data_version": area.data_version, "historical": historical,
+        "names": area_names(db, area), "coverage": coverage(db, area),
     }

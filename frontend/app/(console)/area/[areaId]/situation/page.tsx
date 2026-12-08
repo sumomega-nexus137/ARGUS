@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "use-intl";
 
 import { useAreaCtx } from "@/components/area/AreaContext";
+import { CoveragePanel } from "@/components/area/CoveragePanel";
 import { AssumptionsPanel, HistoryPanel, LiveContextPanel } from "@/components/area/HistoryPanels";
 import { Hydrograph, type HydroStation } from "@/components/charts/Hydrograph";
 import { FreshnessTable } from "@/components/common/Freshness";
@@ -147,6 +148,7 @@ export default function SituationPage() {
               limitations={prov.limitations_i18n ? prov.limitations_i18n.map((l) => pickName(l, locale)) : prov.limitations}
               assumptions={area.assumptions?.map((a) => ({ key: a.key, note: a.notes ? pickName(a.notes, locale) : a.note }))} />
           )}
+          <CoveragePanel areaId={areaId} compact utcOffset={area?.utc_offset_min ?? 300} />
           <HistoryPanel areaId={areaId} />
           <LiveContextPanel areaId={areaId} />
           <Panel title={tf("title")}>

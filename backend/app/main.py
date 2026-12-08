@@ -19,6 +19,7 @@ from app.api.routes import (
     plans,
     reports,
     scenarios,
+    structures,
     validation,
 )
 from app.core.config import get_settings
@@ -90,7 +91,7 @@ def create_app() -> FastAPI:
                        allow_headers=["*"])
     app.add_middleware(GZipMiddleware, minimum_size=2048)
     install_error_handlers(app)
-    for r in (auth, areas, scenarios, analysis, plans, operations, data, validation, reports, misc):
+    for r in (auth, areas, scenarios, analysis, plans, operations, data, validation, reports, structures, misc):
         app.include_router(r.router)
     return app
 

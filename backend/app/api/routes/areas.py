@@ -200,6 +200,15 @@ def display_names(area: OperationalArea = Depends(area_or_404), db: Session = De
     return clean(area_names(db, area))
 
 
+@router.get("/{area_id}/coverage")
+def model_coverage(area: OperationalArea = Depends(area_or_404), db: Session = Depends(get_db),
+                   _: User = Depends(current_user)) -> dict:
+    """What the calculation of this area accounts for — computed from the loaded data (see services/coverage.py)."""
+    from app.services.coverage import coverage
+
+    return clean(coverage(db, area))
+
+
 @router.get("/{area_id}/freshness")
 def freshness(area: OperationalArea = Depends(area_or_404), db: Session = Depends(get_db),
               _: User = Depends(current_user)) -> dict:
