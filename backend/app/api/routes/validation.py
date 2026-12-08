@@ -170,7 +170,7 @@ def qc_png(area: OperationalArea = Depends(area_or_404), _: User = Depends(curre
 
 @router.get("/api/events/journal")
 def events_journal(area_id: str | None = None, _: User = Depends(current_user)) -> dict:
-    """Flood events 2024–2026 from public reports (every figure with source and date; UNVERIFIED by ARGUS)."""
+    """Flood events 2024–2026 from public reports: every figure with its source, date, links and check status."""
     import json
 
     from app.core.config import REPO_ROOT

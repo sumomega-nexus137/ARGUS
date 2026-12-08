@@ -2132,8 +2132,16 @@
   "journal": {
     "title": "Floods 2024–2026: what happened",
     "unverified": "not verified by ARGUS",
-    "note": "Figures from public reports (MChS, akimat, media). Each has its source and date; links to the originals will be added. Where official figures disagree, all versions are kept.",
+    "note": "Figures from public reports (Emergency Ministry, akimat, media). Each has its source and date; links were found by web search on 08.12.2026. Where no publication was found or figures disagree, it says so. ARGUS did not measure these figures.",
     "link": "source",
-    "accessNote": "Transport isolation — exactly what ARGUS checks"
+    "accessNote": "Transport isolation — exactly what ARGUS checks",
+    "checked": "Sources checked 08.12.2026",
+    "status": {
+      "LINKED": "source linked",
+      "PARTIAL": "partly confirmed",
+      "CORRECTED": "corrected from source",
+      "NO_LINK": "no link found",
+      "DISPUTED": "sources disagree"
+    }
   }
 }

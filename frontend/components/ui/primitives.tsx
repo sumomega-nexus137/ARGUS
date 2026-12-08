@@ -29,9 +29,9 @@ const TONE_ICON: Record<Tone, LucideIcon> = {
 export function Badge({ tone = "muted", icon = true, children, className, title }: {
   tone?: Tone; icon?: boolean; children: ReactNode; className?: string; title?: string;
 }) {
-  const Icon = TONE_ICON[tone];
+  const Icon = TONE_ICON[tone] ?? CircleDashed; // an unknown tone from data never breaks the screen
   return (
-    <span title={title} className={clsx("inline-flex items-center gap-1 rounded-[7px] border px-1.5 py-[1px] text-[10.5px] font-semibold uppercase tracking-wide whitespace-nowrap", TONE_CLASS[tone], className)}>
+    <span title={title} className={clsx("inline-flex items-center gap-1 rounded-[7px] border px-1.5 py-[1px] text-[10.5px] font-semibold uppercase tracking-wide whitespace-nowrap", TONE_CLASS[tone] ?? TONE_CLASS.muted, className)}>
       {icon && <Icon aria-hidden className="h-3 w-3 shrink-0" />}
       {children}
     </span>
@@ -139,9 +139,9 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
 }
 
 export function InlineNote({ tone = "info", children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
-  const Icon = TONE_ICON[tone];
+  const Icon = TONE_ICON[tone] ?? Info;
   return (
-    <div className={clsx("flex items-start gap-1.5 rounded-[7px] border px-2 py-1.5 text-[11.5px] leading-snug", TONE_CLASS[tone], className)}>
+    <div className={clsx("flex items-start gap-1.5 rounded-[7px] border px-2 py-1.5 text-[11.5px] leading-snug", TONE_CLASS[tone] ?? TONE_CLASS.info, className)}>
       <Icon aria-hidden className="mt-[1px] h-3.5 w-3.5 shrink-0" />
       <div className="min-w-0">{children}</div>
     </div>

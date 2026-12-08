@@ -204,7 +204,7 @@ registry (OSM / manual) with screening checks (freeboard and overflow, basin dra
 resident page (risk level 0–3, when, depth, cut-off, actions, 112); pre-season severity indicator (ERA5-Land winter
 water, frost, autumn wetness vs 1991–2020, checked against GloFAS spring peaks); one-page brief for the akim (print to
 PDF) and XLSX task sheet; Sentinel-1/2 and GFM catalogue search and a fallback radar water mask (REQUIRES_QC); flood
-events journal 2024–2026 (source and date per figure, UNVERIFIED); docs/METHOD.md.
+events journal 2024–2026 (source, date, links and check status per figure); docs/METHOD.md.
 
 | Check | Result |
 |---|---|
@@ -219,3 +219,24 @@ events journal 2024–2026 (source and date per figure, UNVERIFIED); docs/METHOD
 
 Live data were not reachable from the development sandbox (network policy); the connectors were verified on recorded
 and synthetic responses. The online demo build fetches them once on GitHub's runner.
+
+### Live data on GitHub's runner (online demo build, 8 Dec 2026)
+
+| Source | Result in the published snapshot |
+|---|---|
+| ERA5-Land + GloFAS v4 (Open-Meteo) | season index LIVE, 36 seasons 1991–2026; Atbasar 2024 = +2.56 (highest), GloFAS spring peak 1 210 m³/s; Spearman index vs spring peak 0.63 (n = 30), Kokshetau 0.55 (n = 30); season 2027 to 2 Dec: Atbasar −0.07, Kokshetau −0.46 (near normal), analogues 2005 / 2018 / 2013 and 2005 / 1996 / 2018 |
+| Copernicus Data Space STAC | Sentinel-2: 12 scenes (Atbasar, ±15 days of 11 Apr 2024), 24 (Kokshetau); Sentinel-1: 0 for both windows — consistent with the pack build (Planetary Computer Sentinel-1 RTC: 0 items): no radar pass over these areas in those windows |
+| Copernicus GFM (EODC STAC) | 2 flood-map products (Atbasar), 0 (Kokshetau) |
+| OpenStreetMap Overpass | unreachable from the runner (502 / busy page on all public instances); structures come from the OSM extract in each real-data pack (dated 2026-10-01): Kokshetau 5 culverts, 1 dam, 3 reservoirs, 7 drainage channels; Atbasar 1 culvert |
+
+Fixed after inspecting the live snapshot: the season in progress is compared up to the last day with reanalysis data
+(ERA5-Land runs ~5 days behind); the Situation screen of the static demo no longer fails (a cached-data badge used a
+colour that does not exist; badges now tolerate unknown values); the events journal links every figure that a web
+search on 8 Dec 2026 could find, corrects two figures to their publications and marks the rest "no link found" or
+"sources disagree". All 13 console screens and the resident page render without errors on the published data.
+
+| Check | Result |
+|---|---|
+| `pytest app/tests` | **48 passed** |
+| i18n | 1721 keys × 3 locales, 0 problems |
+| GitHub Actions on the PR head | application readiness (backend + real data, frontend, Docker stack, live provider), upstream readiness, 26-step browser demo, online demo publish — all green |

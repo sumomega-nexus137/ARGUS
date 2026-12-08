@@ -10,6 +10,7 @@ import { api } from "@/lib/api";
 import { IS_STATIC, shownMode } from "@/lib/staticDemo";
 import { num, pickName } from "@/lib/format";
 import { useLocale } from "@/lib/i18n";
+import type { Tone } from "@/lib/status";
 import type { Names } from "@/lib/types";
 
 interface Row { [k: string]: string }
@@ -147,7 +148,7 @@ export function LiveContextPanel({ areaId }: { areaId: string }) {
     queryFn: () => api<{ glofas: LiveFeed; weather: LiveFeed }>(`/api/areas/${areaId}/context/live${refresh ? "?refresh=true" : ""}`),
     staleTime: 300_000,
   });
-  const tone = (m: string) => (m === "LIVE" ? "live" : m === "CACHED" ? "cached" : m === "STALE" ? "stale" : m === "OFFLINE" ? "offline" : "muted") as "live";
+  const tone = (m: string): Tone => (m === "LIVE" ? "live" : m === "CACHED" ? "info" : m === "STALE" ? "stale" : m === "OFFLINE" ? "offline" : "muted");
   return (
     <Panel title={tl("title")} right={<Button size="sm" icon={RefreshCw} busy={q.isFetching} onClick={() => { setRefresh(true); qc.invalidateQueries({ queryKey: ["liveContext", areaId] }); }}>{tl("refresh")}</Button>}>
       <InlineNote tone="info">{tl("note")}</InlineNote>

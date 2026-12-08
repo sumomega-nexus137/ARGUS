@@ -36,7 +36,11 @@ def test_s1_mask_threshold_permanent_and_slope():
 
 def test_events_journal_keeps_sources(client, auth):
     d = client.get("/api/events/journal?area_id=atbasar", headers=auth()).json()
-    assert d["verification"] == "UNVERIFIED" and len(d["events"]) >= 10
+    assert d["verification"].startswith("SOURCES_CHECKED") and len(d["events"]) >= 10
     for e in d["events"]:
         assert e["source"] and e["source_date"] and e["text"]["kk"] and e["text"]["ru"] and e["text"]["en"]
+        assert e["verification"] in ("LINKED", "PARTIAL", "CORRECTED", "NO_LINK", "DISPUTED")
+        assert all(lk["url"].startswith("https://") for lk in e["links"])  # a claimed link is a real https URL
+        assert e["verification"] == "NO_LINK" or e["links"]  # every status except NO_LINK carries a link
+        assert e["note"] is None or (e["note"]["kk"] and e["note"]["ru"] and e["note"]["en"])
     assert not any(e["place"] == "kokshetau" for e in d["events"])
