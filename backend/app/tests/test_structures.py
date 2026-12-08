@@ -93,3 +93,18 @@ def test_public_resident_grid(client):
         if level >= 2:
             assert on_e is not None and d_e >= 0.1
     assert client.get("/api/public/areas/nowhere/resident").status_code == 404
+
+
+def test_brief_and_xlsx(client, auth):
+    b = client.get("/api/areas/atbasar/brief", headers=auth("viewer")).json()
+    assert b["people"]["worst"] >= b["people"]["expected"] >= 0
+    assert b["buildings"]["worst"] >= b["buildings"]["expected"]
+    assert b["members"]["expected"] and b["members"]["worst"] and len(b["risks"]) <= 3
+    r = client.get("/api/areas/atbasar/export/tasks.xlsx?lang=kk", headers=auth("viewer"))
+    assert r.status_code == 200 and r.content[:2] == b"PK"  # a zip container (xlsx)
+    import io
+
+    from openpyxl import load_workbook
+
+    ws = load_workbook(io.BytesIO(r.content)).active
+    assert ws.cell(2, 2).value == "Тапсырма" and ws.max_row >= 3

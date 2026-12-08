@@ -36,7 +36,8 @@
     "systemSection": "System",
     "switchArea": "Switch area",
     "help": "User guide",
-    "resident": "For residents"
+    "resident": "For residents",
+    "brief": "Brief for the akim"
   },
   "questions": {
     "overview": "Where does attention need to go?",
@@ -50,7 +51,8 @@
     "report": "What should be handed to decision-makers?",
     "data": "What data does ARGUS rely on, and who entered it?",
     "audit": "Why did ARGUS change its result?",
-    "admin": "Providers, models, users and the approved action library"
+    "admin": "Providers, models, users and the approved action library",
+    "brief": "What must be decided today?"
   },
   "common": {
     "save": "Save",
@@ -1543,6 +1545,10 @@
       "admin": {
         "what": "Providers, outage simulation, users and model versions (administrators).",
         "how": "Use \"Simulate external provider outage\" to show that ARGUS keeps working without external data."
+      },
+      "brief": {
+        "what": "A one-page summary: people and homes in the zone (expected and worst case), areas being cut off, roads closing, plan status and the decisions due today.",
+        "how": "Press “Print” — the browser saves the page as PDF. “Excel” downloads the task sheet for the headquarters."
       }
     },
     "howto": {
@@ -2067,5 +2073,45 @@
       "BELOW": "below normal",
       "OFF_SEASON": "off season"
     }
+  },
+  "brief": {
+    "title": "Brief for the akim",
+    "asOf": "As of {time}",
+    "print": "Print / PDF",
+    "xlsx": "Tasks (Excel)",
+    "people": "People in the flood zone",
+    "buildings": "Buildings flooded",
+    "worst": "worst case: {v}",
+    "cutOff": "Areas being cut off",
+    "cutOffFrom": "from {time} · {people} people",
+    "cutOffNow": "already cut off: {n}",
+    "roads": "Roads closing",
+    "plan": "Plan",
+    "planOk": "on time",
+    "planRisk": "may not make it",
+    "noPlan": "none",
+    "reliability": "holds in {f} of {n} checks",
+    "noStress": "no stress test yet",
+    "next": "Until the next decision",
+    "startBy": "start by {time}",
+    "variants": "Scenario variants: expected ({expected}) and reasonable worst case ({worst}).",
+    "risks": "Three main risks",
+    "riskTask": "“{task}” may not make it",
+    "riskRoad": "{road}: {state} (≈ {time})",
+    "riskFacility": "{name} — water in {time}",
+    "riskFacilityNow": "{name} — already flooded",
+    "decisions": "Decisions awaiting approval",
+    "decision": "Plan version v{v}",
+    "open": "open",
+    "noDecisions": "Nothing awaiting approval",
+    "areasCut": "Areas being cut off",
+    "isolatedNow": "cut off now",
+    "isolatedAt": "cut off at {time}",
+    "peopleN": "{n} people",
+    "none": "none",
+    "footHistorical": "Reconstruction of the 2024 flood; plans and resources are exercise data.",
+    "footLive": "Current scenario.",
+    "foot": "ARGUS supports decisions; authorised people make them.",
+    "riskRoadNow": "{road}: {state}"
   }
 }

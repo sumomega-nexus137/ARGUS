@@ -6,6 +6,7 @@ import {
   BarChart3,
   BookOpen,
   ClipboardCheck,
+  ClipboardList,
   Database,
   FileText,
   Gauge,
@@ -42,6 +43,7 @@ const AREA_NAV: { id: string; icon: LucideIcon; perm?: string }[] = [
   { id: "plan", icon: GitBranch },
   { id: "operations", icon: Activity },
   { id: "validation", icon: ClipboardCheck },
+  { id: "brief", icon: ClipboardList },
   { id: "report", icon: FileText },
   { id: "data", icon: Database },
 ];
@@ -92,10 +94,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const section = pathname.split("/")[3] || "";
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden">
+    <div className="flex h-screen flex-col overflow-hidden print:h-auto print:overflow-visible">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[100] focus:bg-panel focus:p-2">{ta("skipToContent")}</a>
       {/* top bar */}
-      <header className="chrome chrome-bar flex h-[52px] shrink-0 items-center gap-3 px-3 shadow-[0_1px_0_rgba(15,34,56,0.12),0_4px_14px_-6px_rgba(15,34,56,0.35)] lg:px-4">
+      <header className="no-print chrome chrome-bar flex h-[52px] shrink-0 items-center gap-3 px-3 shadow-[0_1px_0_rgba(15,34,56,0.12),0_4px_14px_-6px_rgba(15,34,56,0.35)] lg:px-4">
         <Link href="/overview" className="flex items-center gap-2">
           <span aria-hidden className="grid h-8 w-8 place-items-center rounded-[9px] bg-white/18 text-white ring-1 ring-white/25"><Gauge className="h-4 w-4" /></span>
           <span className="leading-tight">
@@ -167,7 +169,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       )}
       <div className="flex min-h-0 flex-1">
-        <nav aria-label={ta("mainNav")} className="hidden w-60 shrink-0 flex-col gap-0.5 overflow-y-auto border-r border-line bg-panel-2 px-2.5 py-3 lg:flex">
+        <nav aria-label={ta("mainNav")} className="no-print hidden w-60 shrink-0 flex-col gap-0.5 overflow-y-auto border-r border-line bg-panel-2 px-2.5 py-3 lg:flex">
           <NavItem href="/overview" icon={LayoutGrid} label={t("overview")} active={pathname.startsWith("/overview")} />
           <div className="mt-4 mb-1 px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">{t("areaSection")}</div>
           {AREA_NAV.map((n) => (
@@ -181,7 +183,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="mt-auto border-t border-line px-2.5 pt-3 text-[10.5px] leading-snug text-muted">{ta("statement")}</div>
         </nav>
         {/* compact nav for tablets */}
-        <nav aria-label={ta("mainNav")} className="flex w-12 shrink-0 flex-col items-center gap-1 border-r border-line bg-panel-2 py-2 lg:hidden">
+        <nav aria-label={ta("mainNav")} className="no-print flex w-12 shrink-0 flex-col items-center gap-1 border-r border-line bg-panel-2 py-2 lg:hidden">
           <Link href="/overview" title={t("overview")} className="rounded-[8px] p-2 text-muted hover:text-accent"><LayoutGrid className="h-4 w-4" /></Link>
           {AREA_NAV.map((n) => (
             <Link key={n.id} href={`/area/${currentArea}/${n.id}`} title={t(n.id)} aria-label={t(n.id)}
@@ -190,7 +192,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link href="/audit" title={t("audit")} className="rounded-[8px] p-2 text-muted hover:text-accent"><History className="h-4 w-4" /></Link>
           <Link href="/help" title={t("help")} aria-label={t("help")} className="rounded-[8px] p-2 text-muted hover:text-accent"><BookOpen className="h-4 w-4" /></Link>
         </nav>
-        <main id="main" className="min-w-0 flex-1 overflow-hidden">{children}</main>
+        <main id="main" className="min-w-0 flex-1 overflow-hidden print:overflow-visible">{children}</main>
       </div>
     </div>
   );

@@ -51,7 +51,7 @@ export function AreaLayoutClient({ children }: { children: ReactNode }) {
           <SafeBoundary><Timeline /></SafeBoundary>
         </div>
       ) : (
-        <div className="h-full overflow-y-auto">{children}</div>
+        <div className="h-full overflow-y-auto print:h-auto print:overflow-visible">{children}</div>
       )}
     </AreaProvider>
   );

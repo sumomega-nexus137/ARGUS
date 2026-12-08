@@ -213,6 +213,25 @@ def season(refresh: bool = False, area: OperationalArea = Depends(area_or_404),
     return clean(season_index(area.id, area.center.y, area.center.x, river, refresh=refresh, offline=outage_enabled()))
 
 
+@router.get("/{area_id}/brief")
+def akim_brief(area: OperationalArea = Depends(area_or_404), db: Session = Depends(get_db),
+               _: User = Depends(current_user)) -> dict:
+    """One-page brief: people / buildings in the zone (expected vs worst), cut-off areas, decisions due."""
+    from app.services.brief import brief
+
+    return clean(brief(db, area))
+
+
+@router.get("/{area_id}/export/tasks.xlsx")
+def export_tasks(lang: str = "ru", area: OperationalArea = Depends(area_or_404), db: Session = Depends(get_db),
+                 _: User = Depends(current_user)) -> Response:
+    from app.services.brief import tasks_xlsx
+
+    return Response(content=tasks_xlsx(db, area, lang),
+                    media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f'attachment; filename="argus_{area.id}_tasks.xlsx"'})
+
+
 @router.get("/{area_id}/coverage")
 def model_coverage(area: OperationalArea = Depends(area_or_404), db: Session = Depends(get_db),
                    _: User = Depends(current_user)) -> dict:
