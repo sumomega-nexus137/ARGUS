@@ -1,0 +1,369 @@
+{
+  "description": "Flood events in Akmola region 2024–2026 from public reports (desk research, December 2026). Links were found by web search on 2026-12-08: LINKED — a publication with the figure was found; PARTIAL — some figures found, the rest listed in the note; CORRECTED — the figure is replaced by the found publication's figure (the original is kept in the note); NO_LINK — no publication found; DISPUTED — publications disagree. ARGUS did not measure these figures.",
+  "verification": "SOURCES_CHECKED_2026_12_08",
+  "events": [
+    {
+      "date": "2024-04-11",
+      "place": "atbasar",
+      "kind": "flood",
+      "text": {
+        "kk": "Атбасар: жағалау бөгетінен су асты — 04:43 (әкімдік дерегі, Bizmedia) / 04:58 (облыс әкімдігінің баспасөз қызметі, NUR.KZ)",
+        "ru": "Атбасар: перелив через береговой вал — 04:43 (по данным акимата, Bizmedia) / 04:58 (пресс-служба акимата области, NUR.KZ)",
+        "en": "Atbasar: water overtopped the river embankment — 04:43 (akimat via Bizmedia) / 04:58 (regional akimat press office via NUR.KZ)"
+      },
+      "source": "Bizmedia.kz; NUR.KZ",
+      "source_date": "2024-04-11",
+      "url": "https://bizmedia.kz/2024-04-11-rezhim-chs-obyavili-v-atbasarskom-rajone/md/",
+      "note": {
+        "kk": "Екі ресми уақыт 15 минутқа өзгеше.",
+        "ru": "Два официальных времени расходятся на 15 минут.",
+        "en": "The two official times differ by 15 minutes."
+      },
+      "verification": "LINKED",
+      "links": [
+        {
+          "label": "Bizmedia.kz",
+          "url": "https://bizmedia.kz/2024-04-11-rezhim-chs-obyavili-v-atbasarskom-rajone/md/"
+        },
+        {
+          "label": "NUR.KZ",
+          "url": "https://www.nur.kz/incident/emergency/2082938-vklyuchili-vse-sistemy-opovescheniya-voda-prishla-v-atbasar-video/"
+        }
+      ]
+    },
+    {
+      "date": "2024-04-15",
+      "place": "atbasar",
+      "kind": "level",
+      "text": {
+        "kk": "Жабай деңгейі 5,95 м; топырақ үйіндісінің 6 учаскесінде асып төгілу; 124 көшенің 19-ы су астында",
+        "ru": "Уровень Жабая 5,95 м; перелив на 6 участках земляного вала; затоплено 19 из 124 улиц",
+        "en": "Zhabai level 5.95 m; overtopping on 6 sections of the earth embankment; 19 of 124 streets flooded"
+      },
+      "source": "Bizmedia.kz; «Акмолинская правда»",
+      "source_date": "2024-04-11",
+      "url": "https://bizmedia.kz/2024-04-11-rezhim-chs-obyavili-v-atbasarskom-rajone/md/",
+      "note": {
+        "kk": "5,95 м және 6 учаске расталды; «124 көшенің 19-ы» табылған жарияланымдарда жоқ. Кейінгі деректерде деңгей 6,10–6,20 м.",
+        "ru": "5,95 м и 6 участков подтверждены; «19 из 124 улиц» в найденных публикациях нет. Позднее сообщали об уровне 6,10–6,20 м.",
+        "en": "5.95 m and 6 sections confirmed; '19 of 124 streets' not found in the publications. Later reports give 6.10–6.20 m."
+      },
+      "verification": "PARTIAL",
+      "links": [
+        {
+          "label": "Bizmedia.kz",
+          "url": "https://bizmedia.kz/2024-04-11-rezhim-chs-obyavili-v-atbasarskom-rajone/md/"
+        }
+      ]
+    },
+    {
+      "date": "2024-04-11",
+      "place": "atbasar",
+      "kind": "evacuation",
+      "text": {
+        "kk": "Атбасар ауданы: 111 адам эвакуацияланды, оның ішінде 25 бала (11.04, 14:00, ТЖД аралық дерегі)",
+        "ru": "Атбасарский район: эвакуировано 111 человек, в том числе 25 детей (11.04, 14:00, промежуточные данные ДЧС)",
+        "en": "Atbasar district: 111 people evacuated incl. 25 children (11 Apr, 14:00, interim DChS data)"
+      },
+      "source": "NUR.KZ",
+      "source_date": "2024-04-11",
+      "url": null,
+      "note": {
+        "kk": "Аралық дерек. Сан іздеу нәтижесінде кездеседі, бірақ нақты жарияланым анықталмады.",
+        "ru": "Промежуточные данные. Цифра встречается в поиске, но конкретная публикация не установлена.",
+        "en": "Interim figure. It appears in search results, but the publication could not be identified."
+      },
+      "verification": "NO_LINK",
+      "links": []
+    },
+    {
+      "date": "2024-04-15",
+      "place": "atbasar",
+      "kind": "houses",
+      "text": {
+        "kk": "Атбасар: қалада 127 үй + ауылдарда 35 = 162 үй су басқан",
+        "ru": "Атбасар: подтоплено 127 домов в городе + 35 в сёлах = 162",
+        "en": "Atbasar: 127 houses in town + 35 in villages = 162 flooded"
+      },
+      "source": "24.kz; Orda.kz",
+      "source_date": "2024-04-15",
+      "url": "https://24.kz/kz/zha-aly-tar/kogam/647551-atbasarda-tas-ynnan-zardap-shekkenderge-zha-a-baspana-beriledi",
+      "note": {
+        "kk": "Қаладағы 127 үй расталды; «ауылдардағы 35 үй» табылмады. Кейін аудан әкімі 172 тұрғын үй туралы айтты.",
+        "ru": "127 домов в городе подтверждены; «35 в сёлах» не найдено. Позднее аким района называл 172 жилых дома.",
+        "en": "127 houses in town confirmed; '35 in villages' not found. The district akim later gave 172 houses."
+      },
+      "verification": "PARTIAL",
+      "links": [
+        {
+          "label": "24.kz",
+          "url": "https://24.kz/kz/zha-aly-tar/kogam/647551-atbasarda-tas-ynnan-zardap-shekkenderge-zha-a-baspana-beriledi"
+        }
+      ]
+    },
+    {
+      "date": "2024-04-11",
+      "place": "atbasar",
+      "kind": "forces",
+      "text": {
+        "kk": "Тартылған күштер: 400-ден астам адам және 100 бірлік техника",
+        "ru": "Задействовано более 400 человек и 100 единиц техники",
+        "en": "More than 400 people and 100 vehicles deployed"
+      },
+      "source": "Tengrinews",
+      "source_date": "2024-04-11",
+      "url": null,
+      "note": {
+        "kk": "Сан іздеу нәтижесінде кездеседі, жарияланым анықталмады.",
+        "ru": "Цифра встречается в поиске, публикация не установлена.",
+        "en": "Figure appears in search results; publication not identified."
+      },
+      "verification": "NO_LINK",
+      "links": []
+    },
+    {
+      "date": "2024-04",
+      "place": "region",
+      "kind": "houses",
+      "text": {
+        "kk": "Облыс (ТЖД қорытындысы): 837 тұрғын үй, 19 көпқабатты үй, 5 әлеуметтік нысан; Көкшетау және 5 ауданда жергілікті ТЖ",
+        "ru": "Область (итог ДЧС): 837 жилых домов, 19 многоэтажных, 5 соцобъектов; ЧС местного масштаба в Кокшетау и 5 районах",
+        "en": "Region (DChS total): 837 houses, 19 apartment blocks, 5 social facilities; local emergency in Kokshetau and 5 districts"
+      },
+      "source": "Kazinform",
+      "source_date": "2024-04",
+      "url": null,
+      "note": {
+        "kk": "837 / 19 / 5 сандары бар жарияланым табылмады; әкімдік сандарынан өзгеше (1 267).",
+        "ru": "Публикация с цифрами 837 / 19 / 5 не найдена; расходится с данными акимата (1 267).",
+        "en": "No publication with 837 / 19 / 5 found; differs from the akimat figures (1,267)."
+      },
+      "verification": "NO_LINK",
+      "links": []
+    },
+    {
+      "date": "2024-07-25",
+      "place": "region",
+      "kind": "houses",
+      "text": {
+        "kk": "Облыс: 1 267 үйді су басты, 552-сі тұруға жарамсыз деп танылды; кейін ӨҚМ: 221 тұрғын үй сатып алынды, 715 үйде жөндеу аяқталды",
+        "ru": "Область: подтоплено 1 267 домов, 552 признаны непригодными; позднее МПС РК: приобретён 221 объект жилья, в 715 домах завершён ремонт",
+        "en": "Region: 1,267 houses flooded, 552 declared unfit; later the Ministry of Industry and Construction: 221 homes bought, repairs completed in 715 houses"
+      },
+      "source": "24.kz; gov.kz",
+      "source_date": "2024-07-25",
+      "url": "https://24.kz/kz/zha-aly-tar/kogam/662703-a-mola-oblysynda-tas-ynnan-zardap-shekkenderge-331-j-salynyp-zhatyr",
+      "note": {
+        "kk": "Бастапқы жиынтықта: 218 үй, 2,2 млрд ₸, 26.08.2024 — табылмады. ТЖД жиынтығынан (837) өзгеше.",
+        "ru": "В исходной сводке: 218 домов, 2,2 млрд ₸, 26.08.2024 — не найдено. Расходится с итогом ДЧС (837).",
+        "en": "Desk research had: 218 houses, KZT 2.2 bn, 26.08.2024 — not found. Differs from the DChS total (837)."
+      },
+      "verification": "CORRECTED",
+      "links": [
+        {
+          "label": "24.kz",
+          "url": "https://24.kz/kz/zha-aly-tar/kogam/662703-a-mola-oblysynda-tas-ynnan-zardap-shekkenderge-331-j-salynyp-zhatyr"
+        },
+        {
+          "label": "gov.kz",
+          "url": "https://www.gov.kz/memleket/entities/mps/press/news/details/822701?lang=ru"
+        }
+      ]
+    },
+    {
+      "date": "2024-03-29",
+      "place": "kokshetau",
+      "kind": "houses",
+      "text": {
+        "kk": "Көкшетау (Қылшақты): 16 жеке үй, 29 аула, көпқабатты үйлердің 12 ауласы, балабақшаның 1-қабаты",
+        "ru": "Кокшетау (Кылшакты): 16 частных домов, 29 дворов, 12 дворов многоэтажек, 1-й этаж детского сада",
+        "en": "Kokshetau (Kylshakty): 16 private houses, 29 yards, 12 apartment-block yards, kindergarten ground floor"
+      },
+      "source": "Bizmedia.kz; 24.kz",
+      "source_date": "2024-03-29",
+      "url": "https://bizmedia.kz/2024-03-29-zatopilo-doma-i-detsad-v-kokshetau-iz-za-razliva-reki-kylshakty-proizoshlo-navodnenie/md/",
+      "note": null,
+      "verification": "LINKED",
+      "links": [
+        {
+          "label": "Bizmedia.kz",
+          "url": "https://bizmedia.kz/2024-03-29-zatopilo-doma-i-detsad-v-kokshetau-iz-za-razliva-reki-kylshakty-proizoshlo-navodnenie/md/"
+        },
+        {
+          "label": "24.kz",
+          "url": "https://24.kz/ru/news/incidents/644720-talaya-voda-zatopila-shkolu-detsad-i-zhilye-doma-v-kokshetau"
+        }
+      ]
+    },
+    {
+      "date": "2024-04-18",
+      "place": "kazakhstan",
+      "kind": "evacuation",
+      "text": {
+        "kk": "Қазақстан: су тасқыны басталғаннан бері 117 694 адам құтқарылып, эвакуацияланды (ТЖМ, 18.04.2024, 10:00)",
+        "ru": "Казахстан: с начала паводка спасено и эвакуировано 117 694 человека (МЧС, 18.04.2024, 10:00)",
+        "en": "Kazakhstan: 117,694 people rescued and evacuated since the floods began (Emergency Ministry, 18.04.2024, 10:00)"
+      },
+      "source": "Kapital.kz",
+      "source_date": "2024-04-18",
+      "url": "https://kapital.kz/gosudarstvo/125007/s-nachala-pavodka-iz-zon-podtopleniy-evakuirovali-117-694-cheloveka.html",
+      "note": {
+        "kk": "Бастапқы жиынтықта «117 800» (22.04) — табылмады. 13 мамырға қарай 119 мыңнан асты.",
+        "ru": "В исходной сводке «117 800» (22.04) — не найдено. К 13 мая — свыше 119 тыс.",
+        "en": "Desk research had '117,800' (22.04) — not found. Over 119,000 by 13 May."
+      },
+      "verification": "CORRECTED",
+      "links": [
+        {
+          "label": "Kapital.kz",
+          "url": "https://kapital.kz/gosudarstvo/125007/s-nachala-pavodka-iz-zon-podtopleniy-evakuirovali-117-694-cheloveka.html"
+        }
+      ]
+    },
+    {
+      "date": "2025-04-12",
+      "place": "region",
+      "kind": "access",
+      "text": {
+        "kk": "Ақмола облысы (ТЖМ дерегі): жолдардағы 26 асып төгілу, 5 шайылу, 14 елді мекен көлік қатынасынсыз қалды; 69 үй су басты; 383 адам эвакуацияланды (оның ішінде Атбасар ауданы, А. Құрманов атындағы ауыл)",
+        "ru": "Акмолинская область (данные МЧС): 26 переливов через дороги, 5 размывов, 14 населённых пунктов без транспортного сообщения; подтоплено 69 домов; эвакуировано 383 человека (в т. ч. Атбасарский район, с. им. А. Курманова)",
+        "en": "Akmola region (Emergency Ministry): 26 road overtoppings, 5 washouts, 14 settlements cut off from transport; 69 houses flooded; 383 people evacuated (incl. Atbasar district, Kurmanov village)"
+      },
+      "source": "Ulysmedia",
+      "source_date": "2025-04-12",
+      "url": null,
+      "note": {
+        "kk": "Бұл сандар бар жарияланым табылмады. Басқа хабарламаларда: 8 ауданда 24 елді мекен қатынассыз қалды (күні тексерілмеген). Көлік оқшаулауы — ARGUS тексеретін мәселе.",
+        "ru": "Публикация с этими цифрами не найдена. В других сообщениях: 24 населённых пункта в 8 районах без сообщения (дата не проверена). Транспортная изоляция — то, что проверяет ARGUS.",
+        "en": "No publication with these figures found. Other reports: 24 settlements in 8 districts cut off (date not checked). Transport isolation is what ARGUS checks."
+      },
+      "verification": "NO_LINK",
+      "links": []
+    },
+    {
+      "date": "2025-04",
+      "place": "region",
+      "kind": "houses",
+      "text": {
+        "kk": "2025: су тұрғын үйлерге кірген жалғыз өңір — Ақмола облысы (100-ден астам үй)",
+        "ru": "2025: Акмолинская область — единственный регион, где вода зашла в жилые дома (более 100 домов)",
+        "en": "2025: Akmola was the only region where water entered homes (over 100 houses)"
+      },
+      "source": "Kapital.kz",
+      "source_date": "2025-04",
+      "url": "https://kapital.kz/gosudarstvo/136134/svyshe-100-zhilyh-domov-podtopleno-pavodkami-v-akmolinskoj-oblasti.html",
+      "note": {
+        "kk": "«100-ден астам үй» расталды (Премьер-министр); «жалғыз өңір» расталмады. Жарияланым күнін сілтеме бойынша тексеріңіз.",
+        "ru": "«Более 100 домов» подтверждено (премьер-министр); «единственный регион» не подтверждено. Дату публикации проверьте по ссылке.",
+        "en": "'Over 100 houses' confirmed (Prime Minister); 'the only region' not confirmed. Check the publication date via the link."
+      },
+      "verification": "PARTIAL",
+      "links": [
+        {
+          "label": "Kapital.kz",
+          "url": "https://kapital.kz/gosudarstvo/136134/svyshe-100-zhilyh-domov-podtopleno-pavodkami-v-akmolinskoj-oblasti.html"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-04",
+      "place": "region",
+      "kind": "forecast",
+      "text": {
+        "kk": "Қазгидромет, 2026 болжамы: Астрахан, Бұланды, Аршалы, Целиноград, Атбасар, Ерейментау аудандары және Қосшы қаласы үшін жоғары қауіп",
+        "ru": "Казгидромет, прогноз 2026: высокий риск для Астраханского, Буландынского, Аршалынского, Целиноградского, Атбасарского, Ерейментауского районов и г. Косшы",
+        "en": "Kazhydromet, 2026 outlook: high risk for Astrakhan, Bulandy, Arshaly, Tselinograd, Atbasar, Ereymentau districts and Kosshy"
+      },
+      "source": "Zakon.kz",
+      "source_date": "2026-03-04",
+      "url": "https://www.zakon.kz/obshestvo/6509861-vesna2026-opublikovan-spisok-regionov-kazakhstana-s-vysokim-riskom-pavodkov.html",
+      "note": null,
+      "verification": "LINKED",
+      "links": [
+        {
+          "label": "Zakon.kz",
+          "url": "https://www.zakon.kz/obshestvo/6509861-vesna2026-opublikovan-spisok-regionov-kazakhstana-s-vysokim-riskom-pavodkov.html"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-27",
+      "place": "kazakhstan",
+      "kind": "forces",
+      "text": {
+        "kk": "Қазақстан (ТЖМ): 1 242 су басу қаупі бар елді мекеннің 272-сі үшін қауіп; 39 мың адам, 12 мың техника, 4 мың су сорғыш құрал",
+        "ru": "Казахстан (МЧС): риск для 272 из 1 242 паводкоопасных населённых пунктов; группировка 39 тыс. человек, 12 тыс. ед. техники, 4 тыс. водооткачивающих средств",
+        "en": "Kazakhstan (Emergency Ministry): risk for 272 of 1,242 flood-prone settlements; 39 thousand people, 12 thousand vehicles, 4 thousand pumping units"
+      },
+      "source": "24.kz",
+      "source_date": "2026-03-27",
+      "url": "https://24.kz/ru/news/social/761015-pavodki-2026-v-zone-riska-ostayutsya-272-naseljonnykh-punkta",
+      "note": {
+        "kk": "272, 1 242 және 39 мың адам расталды; техника саны жарияланымдарда 12 мың немесе 18 мың; «4 мың су сорғыш құрал» табылмады.",
+        "ru": "272, 1 242 и 39 тыс. человек подтверждены; техники в публикациях 12 тыс. или 18 тыс.; «4 тыс. водооткачивающих средств» не найдено.",
+        "en": "272, 1,242 and 39,000 people confirmed; equipment is 12,000 or 18,000 depending on the publication; '4,000 pumping units' not found."
+      },
+      "verification": "PARTIAL",
+      "links": [
+        {
+          "label": "24.kz",
+          "url": "https://24.kz/ru/news/social/761015-pavodki-2026-v-zone-riska-ostayutsya-272-naseljonnykh-punkta"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-07",
+      "place": "region",
+      "kind": "access",
+      "text": {
+        "kk": "Ақмола облысы: су тасқынының шыңы; Сабынды маңындағы «Шоптыкөл» бөгеті ішінара бұзылды (қалпына келтірілді); 700 адам, 227 техника, 40 мотопомпа; Ескі Колутон көлік қатынасынсыз",
+        "ru": "Акмолинская область: пик паводка; частичное разрушение плотины «Шоптыколь» у с. Сабынды (восстановлена); 700 человек, 227 ед. техники, 40 мотопомп; Старый Колутон без транспортного сообщения",
+        "en": "Akmola region: flood peak; Shoptykol dam near Sabyndy partly destroyed (restored); 700 people, 227 vehicles, 40 motor pumps; Stary Kolutun cut off from transport"
+      },
+      "source": "Kazinform; International Charter Space and Major Disasters",
+      "source_date": "2026-04-07",
+      "url": "https://www.inform.kz/ru/pavodki-v-kazahstane-gde-sohranyaetsya-risk-podtopleniy-5af4fd",
+      "note": {
+        "kk": "Бөгеттің ішінара бұзылуы 05.04.2026, Қорғалжын ауданы, Сабынды ауылынан 2 км; қалпына келтірілді. «700 адам, 227 техника, 40 мотопомпа» табылмады (Lada.kz: ~170 маман).",
+        "ru": "Частичное разрушение плотины 05.04.2026, Коргалжынский район, в 2 км от с. Сабынды; восстановлена. «700 человек, 227 ед. техники, 40 мотопомп» не найдено (Lada.kz: около 170 специалистов).",
+        "en": "Partial dam failure on 05.04.2026, Korgalzhyn district, 2 km from Sabyndy; restored. '700 people, 227 vehicles, 40 pumps' not found (Lada.kz: about 170 specialists)."
+      },
+      "verification": "PARTIAL",
+      "links": [
+        {
+          "label": "Kazinform",
+          "url": "https://www.inform.kz/ru/pavodki-v-kazahstane-gde-sohranyaetsya-risk-podtopleniy-5af4fd"
+        },
+        {
+          "label": "Disasters Charter",
+          "url": "https://disasterscharter.org/activations/flood-in-kazakhstan-activation-1026-"
+        }
+      ]
+    },
+    {
+      "date": "2026-04",
+      "place": "region",
+      "kind": "level",
+      "text": {
+        "kk": "Есіл: Сергеев су қоймасындағы асып төгілу 1,21-ден 1,0 м-ге дейін азайды (вице-министр Камалов)",
+        "ru": "Есиль: перелив на Сергеевском водохранилище снизился с 1,21 до 1,0 м (вице-министр Камалов)",
+        "en": "Yesil: overflow at the Sergeevskoye reservoir fell from 1.21 to 1.0 m (vice-minister Kamalov)"
+      },
+      "source": "NoFake",
+      "source_date": "2026-04",
+      "url": "https://24.kz/ru/news/social/761703-pereliv-na-sergeevskom-vodokhranilishche-dostig-46-sm",
+      "note": {
+        "kk": "1,21 → 1,0 м мәндері табылмады; 24.kz асып төгілу 46 см-ге жеткенін жазды. Сергеев су қоймасы Солтүстік Қазақстан облысында.",
+        "ru": "Значения 1,21 → 1,0 м не найдены; 24.kz писал о переливе до 46 см. Сергеевское водохранилище — в Северо-Казахстанской области.",
+        "en": "Values 1.21 → 1.0 m not found; 24.kz reported an overflow of up to 46 cm. The Sergeevskoye reservoir is in North Kazakhstan region."
+      },
+      "verification": "DISPUTED",
+      "links": [
+        {
+          "label": "24.kz",
+          "url": "https://24.kz/ru/news/social/761703-pereliv-na-sergeevskom-vodokhranilishche-dostig-46-sm"
+        }
+      ]
+    }
+  ]
+}
