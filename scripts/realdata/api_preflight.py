@@ -7,10 +7,12 @@ import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 import requests
 
 ROOT = Path(__file__).resolve().parents[2]
+OVERPASS_PROBE = quote("[out:json][timeout:20];node(51.80,68.35,51.81,68.36);out ids 1;")
 
 PUBLIC = {
     "open_meteo_flood": "https://flood-api.open-meteo.com/v1/flood?latitude=51.80854&longitude=68.35823&daily=river_discharge&forecast_days=3",
@@ -19,10 +21,10 @@ PUBLIC = {
     "earth_search_landsat": "https://earth-search.aws.element84.com/v1/collections/landsat-c2-l2",
     "planetary_computer_jrc": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/jrc-gsw",
     "planetary_computer_sentinel1_rtc": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc",
-    "openstreetmap_overpass": (
-        "https://overpass-api.de/api/status",
-        "https://overpass.kumi.systems/api/status",
-        "https://overpass.private.coffee/api/status",
+    # A tiny real query (what ARGUS sends), not /api/status, which not every public instance serves.
+    "openstreetmap_overpass": tuple(
+        f"https://{host}/api/interpreter?data={OVERPASS_PROBE}"
+        for host in ("overpass-api.de", "overpass.kumi.systems", "overpass.private.coffee")
     ),
     "copernicus_dem": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N51_00_E068_00_DEM/Copernicus_DSM_COG_10_N51_00_E068_00_DEM.tif",
     "worldpop_2024": "https://worldpop-public-data.soton.ac.uk/GIS/Population/Global_2015_2030/R2025A/2024/KAZ/v1/100m/constrained/kaz_pop_2024_CN_100m_R2025A_v1.tif",
