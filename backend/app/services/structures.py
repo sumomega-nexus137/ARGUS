@@ -40,7 +40,12 @@ KIND_LABEL = {  # kk / ru / en
     "CHANNEL": ("Су бұру арнасы", "Отводной канал", "Drainage channel"),
     "PUMP_STATION": ("Сорғы станциясы", "Насосная станция", "Pump station"),
 }
-OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+# Public Overpass instances, tried in order: the main instance is often overloaded (502 / timeouts).
+OVERPASS_URLS = (
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+)
 OVERPASS_QUERY = """[out:json][timeout:90];
 (
   way["man_made"="dyke"]({bbox});
@@ -121,10 +126,20 @@ def parse_overpass(payload: dict) -> list[dict]:
 def fetch_overpass(bbox: list[float], timeout: float = 120.0) -> dict:
     """Live Overpass query for the area bbox [minx, miny, maxx, maxy] (lon/lat)."""
     q = OVERPASS_QUERY.replace("{bbox}", f"{bbox[1]},{bbox[0]},{bbox[3]},{bbox[2]}")
-    req = urllib.request.Request(OVERPASS_URL, data=urllib.parse.urlencode({"data": q}).encode(),
-                                 headers={"User-Agent": "ARGUS-FloodOps/0.2 (decision support)"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 (fixed public endpoint)
-        return json.loads(resp.read().decode("utf-8"))
+    body = urllib.parse.urlencode({"data": q}).encode()
+    last: Exception | None = None
+    for url in OVERPASS_URLS:
+        req = urllib.request.Request(url, data=body, headers={"User-Agent": "ARGUS-FloodOps/0.2 (decision support)"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 (fixed public endpoints)
+                payload = json.loads(resp.read().decode("utf-8"))
+            if isinstance(payload, dict) and "elements" in payload:
+                return payload
+            last = ValueError(f"{url}: no elements in response")
+        except Exception as exc:  # overloaded / unreachable instance → try the next mirror
+            last = exc
+            log.warning("overpass %s failed: %s", url, exc)
+    raise last or RuntimeError("no Overpass instance configured")
 
 
 def import_records(db: Session, area: OperationalArea, records: list[dict], source: str) -> dict[str, int]:

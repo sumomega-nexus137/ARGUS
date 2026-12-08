@@ -19,7 +19,11 @@ PUBLIC = {
     "earth_search_landsat": "https://earth-search.aws.element84.com/v1/collections/landsat-c2-l2",
     "planetary_computer_jrc": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/jrc-gsw",
     "planetary_computer_sentinel1_rtc": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc",
-    "openstreetmap_overpass": "https://overpass-api.de/api/status",
+    "openstreetmap_overpass": (
+        "https://overpass-api.de/api/status",
+        "https://overpass.kumi.systems/api/status",
+        "https://overpass.private.coffee/api/status",
+    ),
     "copernicus_dem": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N51_00_E068_00_DEM/Copernicus_DSM_COG_10_N51_00_E068_00_DEM.tif",
     "worldpop_2024": "https://worldpop-public-data.soton.ac.uk/GIS/Population/Global_2015_2030/R2025A/2024/KAZ/v1/100m/constrained/kaz_pop_2024_CN_100m_R2025A_v1.tif",
 }
@@ -70,12 +74,25 @@ def probe(url: str) -> dict:
         return {"ok": False, "error": repr(exc), "url": url}
 
 
+def probe_any(urls: str | tuple[str, ...]) -> dict:
+    """One URL, or interchangeable public mirrors of one service: reachable when any mirror answers."""
+    if isinstance(urls, str):
+        return probe(urls)
+    tried = []
+    for url in urls:
+        res = probe(url)
+        tried.append(res)
+        if res.get("ok"):
+            return {**res, "mirrors_tried": tried}
+    return {"ok": False, "url": urls[0], "mirrors_tried": tried}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--output", type=Path, default=ROOT / "data" / "realdata" / "api_readiness.json")
     args = ap.parse_args()
 
-    public = {key: probe(url) for key, url in PUBLIC.items()}
+    public = {key: probe_any(url) for key, url in PUBLIC.items()}
     result = {
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "public_sources": public,

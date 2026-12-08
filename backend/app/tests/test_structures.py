@@ -26,6 +26,26 @@ def test_parse_overpass_kinds_and_units():
     assert recs["node/14"]["kind"] == "PUMP_STATION"
 
 
+def test_overpass_falls_back_to_mirror(monkeypatch):
+    import io
+    import json
+    import urllib.error
+
+    from app.services import structures as st
+
+    calls = []
+
+    def fake_urlopen(req, timeout=None):
+        calls.append(req.full_url)
+        if len(calls) == 1:  # main instance overloaded
+            raise urllib.error.HTTPError(req.full_url, 502, "Bad Gateway", {}, None)
+        return io.BytesIO(json.dumps(OVERPASS).encode())
+
+    monkeypatch.setattr(st.urllib.request, "urlopen", fake_urlopen)
+    assert len(st.fetch_overpass([68.3, 51.7, 68.4, 51.9])["elements"]) == 5
+    assert calls == list(st.OVERPASS_URLS[:2])
+
+
 def test_structures_import_manual_and_checks(client, auth):
     r = client.post("/api/areas/atbasar/structures/import-osm", json={"payload": OVERPASS}, headers=auth("planner"))
     assert r.status_code == 403  # import is a data-admin action
